@@ -28,6 +28,22 @@ def main() -> None:
                 )
                 """
             )
+            connection.execute(
+                """
+                ALTER TABLE acara
+                ADD COLUMN IF NOT EXISTS tiket_terjual INTEGER NOT NULL DEFAULT 0
+                CHECK (tiket_terjual >= 0 AND tiket_terjual <= kapasitas_tiket)
+                """
+            )
+            connection.execute(
+                """
+                CREATE TABLE IF NOT EXISTS pesanan (
+                    id UUID PRIMARY KEY,
+                    acara_id BIGINT NOT NULL REFERENCES acara(id),
+                    kunci_idempotensi VARCHAR(128) NOT NULL UNIQUE
+                )
+                """
+            )
         else:
             connection.execute(
                 """

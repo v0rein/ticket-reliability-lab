@@ -24,6 +24,18 @@ def test_tidak_siap_jika_skema_belum_tersedia(database_url: str) -> None:
     assert response.json() == {"status": "not_ready"}
 
 
+def test_tidak_siap_jika_skema_pesanan_belum_tersedia(
+    client: TestClient, database_url: str
+) -> None:
+    with psycopg.connect(database_url) as connection:
+        connection.execute("DROP TABLE pesanan")
+
+    response = client.get("/readyz")
+
+    assert response.status_code == 503
+    assert response.json() == {"status": "not_ready"}
+
+
 def test_database_menolak_koneksi_lalu_layanan_pulih(
     client: TestClient, database_url: str
 ) -> None:

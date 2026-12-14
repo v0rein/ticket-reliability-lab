@@ -2,11 +2,13 @@
 
 ## Project Overview
 
-Ticket Reliability Lab is a local DevSecOps/SRE portfolio project. Implemented scope: read Acara and report database-backed readiness. Booking, metrics, security CI, and rollback experiments belong to subsequent tickets; do not present them as shipped.
+Ticket Reliability Lab is a local DevSecOps/SRE portfolio project. Implemented scope: read Acara, create/read atomic idempotent Pesanan, and report database-backed readiness. Metrics, security CI, and rollback experiments belong to subsequent tickets; do not present them as shipped.
 
 ## Architecture & Data Flow
 
-FastAPI exposes synchronous HTTP handlers backed by PostgreSQL through psycopg. Requests open a bounded database connection; `/acara` reads ordered Acara rows and `/readyz` verifies the required table columns can be queried. Database failures return a sanitized HTTP 503, not a false empty result.
+FastAPI exposes synchronous HTTP handlers backed by PostgreSQL through psycopg. Requests open a bounded database connection; `/acara` reads ordered Acara rows and `/readyz` verifies the required Acara/Pesanan columns can be queried. Database failures return a sanitized HTTP 503, not a false empty result.
+
+`POST /pesanan` serializes a global idempotency key with a transaction-scoped PostgreSQL advisory lock, then checks stored Pesanan before touching inventory. An atomic guarded update increments tickets sold only below fixed Kapasitas Tiket; the Pesanan and unique key are inserted in the same transaction. Return success only after the connection context commits. Replay returns the original Pesanan without checking remaining capacity; different input with the same key is a conflict. `GET /pesanan/{UUID}` reads the persisted result.
 
 A one-shot Compose bootstrap initializes the table and seeds a stable sample ID before the API starts. PostgreSQL owns persistent data in a named volume; application startup itself does not mutate data. Tests use a separate Compose project and disposable databases.
 
@@ -34,13 +36,13 @@ Read `README.md` before starting or stopping containers, especially its data-del
 
 Use glossary domain terms: Acara, Tiket, Kapasitas Tiket, Pesanan. Python functions use snake_case; models use PascalCase. Keep synchronous psycopg work in synchronous FastAPI handlers, not directly in an async event loop.
 
-Database connections are transaction context managers with connection/statement timeouts. Read `DATABASE_URL` from the environment; avoid production fallback credentials. SQL values are bound parameters; test-only database identifiers use psycopg SQL identifiers. Seed is idempotent and preserves existing rows. Current init is not a schema migration system.
+Database connections are transaction context managers with connection/statement timeouts. Read `DATABASE_URL` from the environment; avoid production fallback credentials. SQL values are bound parameters; test-only database identifiers use psycopg SQL identifiers. Seed is idempotent and preserves existing rows. Init upgrades the initial Acara schema additively and preserves sales; it is not a general schema migration system.
 
 There is no service-layer abstraction, custom DI container, async database stack, or process-local application state. Prefer the existing direct boundary until actual complexity warrants a new seam.
 
 ## Important Files
 
-- `src/ticket_lab/main.py`: Acara response model, HTTP handlers, sanitized database-error response.
+- `src/ticket_lab/main.py`: Acara/Pesanan models, strict booking input/header validation, atomic booking, HTTP handlers, sanitized database errors.
 - `src/ticket_lab/db.py`: connection policy and explicit `init`/`seed` CLI.
 - `compose.yaml`: persistent local runtime, bootstrap, loopback-only API port.
 - `compose.test.yaml`: isolated PostgreSQL and test runner.
@@ -56,7 +58,9 @@ Use Python 3.13 and uv; commit lockfile changes with dependency changes. Docker 
 
 Use pytest and FastAPI TestClient at the HTTP seam with real PostgreSQL, not mocked database behavior or internal call assertions. Tests create unique databases through `TEST_DATABASE_URL`, initialize via the CLI, and clean up only their own databases. Never point that variable at user data.
 
-Run affected test files and static checks after edits. Verify startup, restart persistence, database outage/recovery, and safe shutdown when changing Compose or bootstrap. Never delete the runtime volume to make a test pass. There is no numeric coverage target.
+Run affected test files and static checks after edits. Booking tests use concurrent HTTP clients, real database fault controls, an API subprocess for restart, and a response-dropping HTTP proxy. Assertions stay at the HTTP seam; SQL in tests only prepares data or injects faults. Cover capacity, replay with full inventory, mismatched payloads, commit failure rollback, and uncertain outcomes after response loss.
+
+Verify startup, restart persistence, database outage/recovery, and safe shutdown when changing Compose or bootstrap. Never delete the runtime volume to make a test pass. There is no numeric coverage target.
 
 ## Agent skills
 
