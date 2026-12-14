@@ -2,36 +2,61 @@
 
 ## Project Overview
 
-The workspace was empty before this file was added. Project purpose is not documented; do not infer requirements or technology choices from the directory name.
+Ticket Reliability Lab is a local DevSecOps/SRE portfolio project. Implemented scope: read Acara and report database-backed readiness. Booking, metrics, security CI, and rollback experiments belong to subsequent tickets; do not present them as shipped.
 
 ## Architecture & Data Flow
 
-No application source, entry points, modules, or data flow exist in the inspected workspace. Architecture is not established. When implementation is added, update this section with its actual boundaries and how data moves between them.
+FastAPI exposes synchronous HTTP handlers backed by PostgreSQL through psycopg. Requests open a bounded database connection; `/acara` reads ordered Acara rows and `/readyz` verifies the required table columns can be queried. Database failures return a sanitized HTTP 503, not a false empty result.
+
+A one-shot Compose bootstrap initializes the table and seeds a stable sample ID before the API starts. PostgreSQL owns persistent data in a named volume; application startup itself does not mutate data. Tests use a separate Compose project and disposable databases.
 
 ## Key Directories
 
-`docs/agents/` contains issue-tracker, triage-label, and domain-documentation rules. No application source or test directories exist yet.
+- `src/ticket_lab/`: HTTP application and database CLI.
+- `tests/`: HTTP integration tests against real, isolated PostgreSQL.
+- `.scratch/ticket-reliability-lab/`: approved specification and numbered local tickets.
+- `docs/agents/`: issue-tracker, triage-label, and domain-documentation rules.
 
 ## Development Commands
 
-No build, test, lint, install, or run commands are defined. No manifests or automation scripts were found. Before running development commands, inspect any newly added manifests and use their declared scripts; do not assume commands such as `npm test` exist.
+Read `README.md` before starting or stopping containers, especially its data-deletion warning.
+
+- Run/build: `docker compose up --build --wait`.
+- Check API: `curl --fail http://127.0.0.1:8000/readyz` and `curl --fail http://127.0.0.1:8000/acara`.
+- Install host tooling: `uv sync --frozen`.
+- Typecheck: `uv run --frozen mypy`.
+- Lint: `uv run --frozen ruff check src tests`.
+- Build test image: `docker compose -f compose.test.yaml build tests`.
+- Test: `docker compose -f compose.test.yaml run --rm tests`.
+- Focus one test file: append `uv run --frozen pytest -q tests/test_acara.py` to the test command instead of its default command.
 
 ## Code Conventions & Common Patterns
 
-Formatting, naming, error handling, async behavior, dependency injection, and state management patterns are not established. Follow actual neighboring code and tool configuration once available. Avoid introducing a framework or architectural layer solely to fill these gaps.
+Use glossary domain terms: Acara, Tiket, Kapasitas Tiket, Pesanan. Python functions use snake_case; models use PascalCase. Keep synchronous psycopg work in synchronous FastAPI handlers, not directly in an async event loop.
+
+Database connections are transaction context managers with connection/statement timeouts. Read `DATABASE_URL` from the environment; avoid production fallback credentials. SQL values are bound parameters; test-only database identifiers use psycopg SQL identifiers. Seed is idempotent and preserves existing rows. Current init is not a schema migration system.
+
+There is no service-layer abstraction, custom DI container, async database stack, or process-local application state. Prefer the existing direct boundary until actual complexity warrants a new seam.
 
 ## Important Files
 
-- `AGENTS.md`: repository guidance for AI assistants.
-- No application entry points, key modules, configuration files, README, or other agent instruction files were found.
+- `src/ticket_lab/main.py`: Acara response model, HTTP handlers, sanitized database-error response.
+- `src/ticket_lab/db.py`: connection policy and explicit `init`/`seed` CLI.
+- `compose.yaml`: persistent local runtime, bootstrap, loopback-only API port.
+- `compose.test.yaml`: isolated PostgreSQL and test runner.
+- `Dockerfile`: non-root runtime and development/test build targets.
+- `pyproject.toml`, `uv.lock`: Python dependencies and static/test tooling.
+- `README.md`: runnable setup, seed, restart, outage, shutdown, and QA instructions.
 
 ## Runtime/Tooling Preferences
 
-No runtime version, package manager, lockfile, or tooling constraints are declared. There is no evidence for preferring Bun, Node.js, or another runtime. Establish tooling from project requirements and record the chosen versions and commands when configuration is added.
+Use Python 3.13 and uv; commit lockfile changes with dependency changes. Docker uses Linux containers, PostgreSQL 17, and uv 0.9.8. Runtime/test images install with the frozen lockfile. Compose credentials are explicitly local-only; PostgreSQL has no host port. API binds to host loopback, not all interfaces.
 
 ## Testing & QA
 
-No tests, fixtures, test framework, CI configuration, or coverage targets were found. There is currently no repository-defined verification command. For documentation-only changes, check referenced paths and command claims against available files. When executable code is added, document its actual focused checks and coverage expectations here.
+Use pytest and FastAPI TestClient at the HTTP seam with real PostgreSQL, not mocked database behavior or internal call assertions. Tests create unique databases through `TEST_DATABASE_URL`, initialize via the CLI, and clean up only their own databases. Never point that variable at user data.
+
+Run affected test files and static checks after edits. Verify startup, restart persistence, database outage/recovery, and safe shutdown when changing Compose or bootstrap. Never delete the runtime volume to make a test pass. There is no numeric coverage target.
 
 ## Agent skills
 
