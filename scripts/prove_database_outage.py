@@ -95,6 +95,45 @@ class Experiment:
         args = argparse.Namespace(url=self.api, acara_id=900006, duration=duration, concurrency=4, timeout=3)
         return baseline.run(args, {})
 
+    def booking_state(self) -> dict[str, Any]:
+        state: dict[str, Any] = json.loads(self.dc(
+            "exec", "-T", "postgres", "psql", "-U", "ticket_lab", "-d", "ticket_lab", "-At", "-c",
+            "SELECT json_build_object('sold', tiket_terjual, 'orders', "
+            "(SELECT count(*) FROM pesanan WHERE acara_id=900006)) FROM acara WHERE id=900006"))
+        return state
+
+    def reconcile(self) -> None:
+        uncertain = self.report["incident_traffic"]["uncertain_posts"]
+        assert any(entry["outcome"] == "timeout" for entry in uncertain), "No actual POST timeout exercised"
+        evidence: dict[str, Any] = {"before": self.booking_state(), "entries": []}
+        self.report["reconciliation"] = evidence
+        created = 0
+        for entry in uncertain:
+            key = entry["idempotency_key"]
+            first = self.client.post(self.api + "/pesanan", json=entry["body"], headers={"Idempotency-Key": key})
+            assert first.status_code in (200, 201)
+            order = first.json()
+            assert order["acara_id"] == entry["body"]["acara_id"]
+            replay = self.client.post(self.api + "/pesanan", json=entry["body"], headers={"Idempotency-Key": key})
+            assert replay.status_code == 200 and replay.json() == order
+            read = self.client.get(self.api + "/pesanan/" + order["id"])
+            assert read.status_code == 200 and read.json() == order
+            assert re.fullmatch(r"[0-9a-f]{32}", key)
+            stored = json.loads(self.dc(
+                "exec", "-T", "postgres", "psql", "-U", "ticket_lab", "-d", "ticket_lab", "-At", "-c",
+                "SELECT json_build_object('count',count(*),'id',min(id::text)) FROM pesanan "
+                f"WHERE kunci_idempotensi='{key}' AND acara_id=900006"))
+            assert stored == {"count": 1, "id": order["id"]}
+            created += first.status_code == 201
+            evidence["entries"].append({**entry, "retry_status": first.status_code, "replay_status": replay.status_code, "order": order, "stored": stored})
+        evidence["after"] = self.booking_state()
+        assert evidence["before"]["sold"] == evidence["before"]["orders"]
+        assert evidence["after"]["sold"] == evidence["after"]["orders"]
+        assert evidence["after"]["sold"] - evidence["before"]["sold"] == created
+        assert len({e["order"]["id"] for e in evidence["entries"]}) == len(uncertain)
+        evidence["new_orders"] = created
+        self.save()
+
     def healthy(self, report: dict[str, Any]) -> None:
         target = self.targets["healthy"]
         totals = report["totals"]
@@ -190,6 +229,7 @@ class Experiment:
                 self.restore()
                 self.report["incident_traffic"] = traffic.result(timeout=40)
                 self.save()
+        self.reconcile()
         assert self.request("GET", "/readyz", 200) == {"status": "ready"}
         assert self.request("GET", f"/pesanan/{before['id']}", 200) == before
         assert self.request("POST", "/pesanan", 200, "before-outage") == before

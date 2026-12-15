@@ -93,10 +93,11 @@ def run(args: argparse.Namespace, metadata: dict[str, Any]) -> dict[str, Any]:
     started = time.monotonic()
     deadline = started + args.duration
 
-    def worker() -> tuple[list[dict[str, int]], list[list[float]]]:
+    def worker() -> tuple[list[dict[str, int]], list[list[float]], list[dict[str, Any]]]:
         nonlocal attempts, limit_reached
         counts = [dict.fromkeys(OUTCOMES, 0) for _ in OPERATIONS]
         samples: list[list[float]] = [[], []]
+        uncertain_posts: list[dict[str, Any]] = []
         with httpx.Client(base_url=args.url, timeout=args.timeout, trust_env=False) as client:
             for index in itertools.cycle(range(len(OPERATIONS))):
                 with lock:
@@ -107,12 +108,13 @@ def run(args: argparse.Namespace, metadata: dict[str, Any]) -> dict[str, Any]:
                         break
                     attempts += 1
                 method, route = OPERATIONS[index]
+                key = uuid4().hex if method == "POST" else None
                 request_started = time.monotonic()
                 try:
                     if method == "POST":
                         response = client.post(
                             route, json={"acara_id": args.acara_id},
-                            headers={"Idempotency-Key": uuid4().hex},
+                            headers={"Idempotency-Key": str(key)},
                         )
                     else:
                         response = client.get(route)
@@ -129,10 +131,12 @@ def run(args: argparse.Namespace, metadata: dict[str, Any]) -> dict[str, Any]:
                 except httpx.RequestError:
                     outcome = "connection_error"
                 elapsed = time.monotonic() - request_started
+                if method == "POST" and outcome in ("timeout", "connection_error", "server_error", "unexpected_response"):
+                    uncertain_posts.append({"idempotency_key": key, "body": {"acara_id": args.acara_id}, "outcome": outcome})
                 counts[index][outcome] += 1
                 if outcome == "successes":
                     samples[index].append(elapsed)
-        return counts, samples
+        return counts, samples, uncertain_posts
 
     with ThreadPoolExecutor(max_workers=args.concurrency) as executor:
         results = list(executor.map(lambda _: worker(), range(args.concurrency)))
@@ -171,6 +175,7 @@ def run(args: argparse.Namespace, metadata: dict[str, Any]) -> dict[str, Any]:
         ),
         "operations": operations,
         "totals": totals,
+        "uncertain_posts": [entry for result in results for entry in result[2]],
         "metadata": metadata,
     }
 

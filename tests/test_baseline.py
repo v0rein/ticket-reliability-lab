@@ -45,6 +45,8 @@ def service(mode: str) -> Iterator[str]:
 
         def do_POST(self) -> None:
             body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            if mode == "post_timeout":
+                time.sleep(0.15)
             if mode == "business_rejection":
                 self.reply(409, {"detail": "kapasitas_habis"})
             elif mode == "invalid":
@@ -199,3 +201,18 @@ def test_bad_metadata_and_output_fail_before_traffic(tmp_path: Path) -> None:
     assert not (tmp_path / "report.json").exists()
     result = invoke("http://127.0.0.1:1", tmp_path / "absent" / "report.json")
     assert result.returncode != 0
+
+
+def test_post_timeout_preserves_retriable_key_and_payload(tmp_path: Path) -> None:
+    output = tmp_path / "report.json"
+    with service("post_timeout") as url:
+        result = invoke(url, output)
+    assert result.returncode == 0, result.stderr
+    report = json.loads(output.read_text())
+    uncertain = report["uncertain_posts"]
+    assert len(uncertain) == report["operations"][1]["timeout"] > 0
+    assert len({entry["idempotency_key"] for entry in uncertain}) == len(uncertain)
+    for entry in uncertain:
+        assert len(entry["idempotency_key"]) == 32
+        assert entry["body"] == {"acara_id": 42}
+        assert entry["outcome"] == "timeout"
