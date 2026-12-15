@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Ticket Reliability Lab is a local DevSecOps/SRE portfolio project. Implemented scope: atomic idempotent Acara/Pesanan API, readiness, bounded HTTP metrics, JSON logs, local monitoring dashboard, and a measured local workload baseline. Security CI and full rollback experiments belong to subsequent tickets.
+Ticket Reliability Lab is a local DevSecOps/SRE portfolio project. Implemented scope: atomic idempotent Acara/Pesanan API, readiness, HTTP metrics, JSON logs, local monitoring/baseline, and gated GitHub Actions/GHCR releases. Full deployment/rollback experiments belong to subsequent tickets.
 
 ## Architecture & Data Flow
 
@@ -54,11 +54,15 @@ There is no service-layer abstraction, custom DI container, async database stack
 - `compose.test.yaml`: isolated PostgreSQL and test runner.
 - `Dockerfile`: non-root runtime and development/test build targets.
 - `pyproject.toml`, `uv.lock`: Python dependencies and static/test tooling.
+- `.github/workflows/ci.yml`: read-only quality/security gates, isolated rejection fixtures, trusted-main image publishing.
+- `docs/security-ci.md`: scanner policy, evidence, registry visibility/cost constraints, and digest-based image retrieval.
 - `README.md`: runnable setup, seed, restart, outage, shutdown, and QA instructions.
 
 ## Runtime/Tooling Preferences
 
-Use Python 3.13 and uv; commit lockfile changes with dependency changes. Docker uses Linux containers, PostgreSQL 17, and uv 0.9.8. Runtime/test images install with the frozen lockfile. Compose credentials are explicitly local-only; PostgreSQL has no host port. API binds to host loopback, not all interfaces.
+Use Python 3.13 and a security-patched uv (at least 0.13.4); commit lockfile changes with dependency changes. Docker pins Python 3.13 Alpine and uv 0.13.15 for builder/tests. The non-root runtime contains the installed venv and logging config, without uv, pip, or build caches. Compose uses PostgreSQL 17, local-only credentials, no database host port, and a loopback API port.
+
+GitHub repository: `v0rein/ticket-reliability-lab`; issues remain local Markdown. Use standard hosted Ubuntu runners, not self-hosted or larger runners. Scanner containers and checkout action are pinned. Only the trusted-main release job gets `packages:write`; PR and fixture runs must never publish. Keep fixtures scanned, never suppress HIGH/CRITICAL findings wholesale, and verify images by registry digest plus source revision.
 
 ## Testing & QA
 

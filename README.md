@@ -1,14 +1,14 @@
 # Ticket Reliability Lab
 
-API pemesanan tiket untuk eksperimen DevSecOps/SRE lokal. Implementasi saat ini mencakup Acara/Pesanan yang atomik dan idempoten, metrics, log JSON, dashboard, serta baseline beban lokal. CI keamanan dan eksperimen rilis/rollback lengkap berada pada tiket berikutnya.
+API pemesanan tiket untuk eksperimen DevSecOps/SRE lokal. Implementasi mencakup Acara/Pesanan yang atomik dan idempoten, observability/baseline lokal, serta workflow CI keamanan dan penerbitan image rilis. Deployment dan rollback lengkap berada pada tiket berikutnya.
 
 ## Prasyarat
 
 - Docker Desktop dengan Linux containers dan Docker Compose v2; daemon harus berjalan.
 - Port lokal 8000, 3000, 9090, dan 9093 tersedia. Semua port host hanya dipublikasikan ke `127.0.0.1`; PostgreSQL tidak membuka port host.
-- Untuk tooling Python di host: Python 3.13 dan uv. Dependency dikunci dalam `uv.lock`; Docker menggunakan uv 0.9.8.
+- Untuk tooling Python di host: Python 3.13 dan uv yang sudah mendapat patch keamanan (minimal 0.13.4). Dependency dikunci dalam `uv.lock`; builder/test Docker memakai uv 0.13.15, sedangkan runtime tidak membawa uv atau pip.
 
-Tidak memerlukan cloud atau kredensial eksternal. Build pertama memerlukan internet untuk image dan dependency. Kredensial PostgreSQL dalam Compose hanya untuk lab lokal, bukan deployment produksi.
+Mode development lokal tidak memerlukan cloud atau kredensial eksternal. Build pertama memerlukan internet untuk image dan dependency. Kredensial PostgreSQL dalam Compose hanya untuk lab lokal, bukan deployment produksi. CI dan penerbitan rilis memakai GitHub Actions serta GHCR.
 
 ## Jalankan dan periksa
 
@@ -144,6 +144,12 @@ Rasio keberhasilan klien memakai seluruh percobaan valid sebagai denominator, te
 `reports/baseline.json` adalah hasil pengukuran, `reports/targets.json` membekukan target dan kriteria sehat beserta hash baseline sebelum fault injection, dan `reports/alert-proof.json` mencatat bukti alert serta pemulihan. Nilainya hanya berlaku untuk mesin, traffic, dan jendela lokal yang dicatat; bukan uptime produksi/bulanan.
 
 Untuk mengulang proof singkat: pastikan baseline/target sudah tersimpan dan aturan Prometheus sudah dimuat, jalankan traffic valid, catat waktu UTC, hentikan PostgreSQL, lalu amati alert firing di API Prometheus dan Alertmanager. Selalu hidupkan PostgreSQL kembali, periksa `/readyz`, jalankan traffic sehat sesuai target, dan tunggu alert resolved. Catat waktu mulai gangguan, firing pertama yang teramati, penerimaan Alertmanager, dan konfirmasi sehat; jangan menyamakan waktu awal pending dengan waktu firing. Rincian perintah, kriteria, dan hasil yang benar-benar diamati terdapat dalam `reports/README.md`.
+
+## CI keamanan dan image rilis
+
+Kode publik: [v0rein/ticket-reliability-lab](https://github.com/v0rein/ticket-reliability-lab). [Workflow CI](https://github.com/v0rein/ticket-reliability-lab/actions/workflows/ci.yml) memisahkan quality, pemindaian keamanan, dan penerbitan image. PR tidak mendapat izin publikasi; hanya main tanpa fixture yang dapat menerbitkan setelah seluruh gerbang lulus.
+
+Lihat [panduan CI keamanan](docs/security-ci.md) untuk kebijakan secret/dependency, dua eksperimen penolakan yang terisolasi, versi scanner/database dalam job summary, serta cara mengambil dan memverifikasi image berdasarkan digest. Penerbitan ke registry tidak melakukan deployment otomatis ke mesin lokal.
 
 ## Test HTTP dengan PostgreSQL terisolasi
 
