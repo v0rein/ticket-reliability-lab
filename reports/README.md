@@ -102,3 +102,7 @@ Waktu deteksi/pemulihan pengulangan boleh berbeda. Proof ini menguji jalur alert
 `deployment-proof.json` adalah output self-check host `scripts/prove_deployment.py`. Laporan mencatat image/revisi aktual, hasil HTTP Pesanan dan retry, identitas PostgreSQL/volume, hash skema, serta penolakan image dan deployment tidak sehat. Perintah pengulangan terdapat di [runbook deployment](../docs/deployment.md).
 
 Proof memakai dua image CI dengan kode API/skema yang sama. Ini membuktikan pergantian image dan persistensi pada skema tersebut, bukan keamanan rollback untuk migrasi yang memutus kompatibilitas. Proyek proof terpisah dari baseline/monitoring; volume proof dipertahankan setelah penghentian dan namanya dicatat di laporan.
+
+## Eksperimen PostgreSQL terputus
+
+`database-outage.json` mencatat baseline image saat eksperimen, target yang dibekukan sebelum fault, traffic klien, metrics/log/alert nyata, waktu deteksi/pemulihan, dan pemeriksaan Pesanan/retry setelah pemulihan. Pengulangan dan batas cleanup terdapat di [runbook database terputus](../docs/database-outage.md). Bukti ini terpisah dari proof alert awal dan tidak menimpa baseline historis.

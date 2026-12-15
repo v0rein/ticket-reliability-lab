@@ -163,6 +163,16 @@ uv run --frozen python scripts/deploy.py "$API_IMAGE"
 
 Proof host dengan Docker nyata menjalankan pergantian image, pembacaan/retry Pesanan, pemeriksaan skema/volume, dan kasus kegagalan. Perintah lengkap serta batas kompatibilitas terdapat di runbook; rollback API bukan pemulihan database.
 
+## Eksperimen database terputus
+
+[Runbook gangguan PostgreSQL](docs/database-outage.md) menjalankan traffic, fault injection, alert, dan pemulihan pada proyek Compose unik. Target sehat dibekukan sebelum gangguan; bukti HTTP, metrics/log, timestamp alert, dan retry Pesanan disimpan dalam laporan.
+
+```sh
+uv run --frozen python scripts/prove_database_outage.py --output reports/database-outage.json
+```
+
+Eksperimen mempertahankan volume dan tidak menargetkan stack development. Hasil gagal tetap dilaporkan; ini bukan restore backup atau jaminan high availability.
+
 ## Test HTTP dengan PostgreSQL terisolasi
 
 ```sh

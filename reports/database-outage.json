@@ -1,0 +1,2147 @@
+{
+  "success": true,
+  "started_at": "2026-12-15T07:10:00.145625+00:00",
+  "project": "ticket-lab-db-proof-0cdb7fa1158b411ebf11d8ffa15a313f",
+  "environment": {
+    "API_IMAGE": "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+    "API_PORT": "53631",
+    "PROMETHEUS_PORT": "53632",
+    "ALERTMANAGER_PORT": "53633"
+  },
+  "http": [
+    {
+      "at": "2026-12-15T07:10:10.067781+00:00",
+      "method": "POST",
+      "path": "/pesanan",
+      "status": 201,
+      "body": {
+        "id": "a0d18aa6-5b86-4460-a889-bf6e8b581cf2",
+        "acara_id": 900007
+      }
+    },
+    {
+      "at": "2026-12-15T07:10:19.864547+00:00",
+      "method": "GET",
+      "path": "/readyz",
+      "status": 503,
+      "body": {
+        "status": "not_ready"
+      }
+    },
+    {
+      "at": "2026-12-15T07:10:22.992805+00:00",
+      "method": "POST",
+      "path": "/pesanan",
+      "status": 503,
+      "body": {
+        "status": "not_ready"
+      }
+    },
+    {
+      "at": "2026-12-15T07:10:45.371025+00:00",
+      "method": "GET",
+      "path": "/readyz",
+      "status": 200,
+      "body": {
+        "status": "ready"
+      }
+    },
+    {
+      "at": "2026-12-15T07:10:45.382231+00:00",
+      "method": "GET",
+      "path": "/pesanan/a0d18aa6-5b86-4460-a889-bf6e8b581cf2",
+      "status": 200,
+      "body": {
+        "id": "a0d18aa6-5b86-4460-a889-bf6e8b581cf2",
+        "acara_id": 900007
+      }
+    },
+    {
+      "at": "2026-12-15T07:10:45.398781+00:00",
+      "method": "POST",
+      "path": "/pesanan",
+      "status": 200,
+      "body": {
+        "id": "a0d18aa6-5b86-4460-a889-bf6e8b581cf2",
+        "acara_id": 900007
+      }
+    },
+    {
+      "at": "2026-12-15T07:10:45.421602+00:00",
+      "method": "POST",
+      "path": "/pesanan",
+      "status": 201,
+      "body": {
+        "id": "dc933996-e9d0-452c-aa65-105e3eba482d",
+        "acara_id": 900007
+      }
+    },
+    {
+      "at": "2026-12-15T07:10:45.447744+00:00",
+      "method": "POST",
+      "path": "/pesanan",
+      "status": 200,
+      "body": {
+        "id": "dc933996-e9d0-452c-aa65-105e3eba482d",
+        "acara_id": 900007
+      }
+    },
+    {
+      "at": "2026-12-15T07:10:45.470069+00:00",
+      "method": "GET",
+      "path": "/pesanan/dc933996-e9d0-452c-aa65-105e3eba482d",
+      "status": 200,
+      "body": {
+        "id": "dc933996-e9d0-452c-aa65-105e3eba482d",
+        "acara_id": 900007
+      }
+    },
+    {
+      "at": "2026-12-15T07:10:45.485987+00:00",
+      "method": "POST",
+      "path": "/pesanan",
+      "status": 409,
+      "body": {
+        "detail": "kapasitas_habis"
+      }
+    },
+    {
+      "at": "2026-12-15T07:10:49.781382+00:00",
+      "method": "GET",
+      "path": "/pesanan/a0d18aa6-5b86-4460-a889-bf6e8b581cf2",
+      "status": 200,
+      "body": {
+        "id": "a0d18aa6-5b86-4460-a889-bf6e8b581cf2",
+        "acara_id": 900007
+      }
+    },
+    {
+      "at": "2026-12-15T07:10:49.791925+00:00",
+      "method": "POST",
+      "path": "/pesanan",
+      "status": 200,
+      "body": {
+        "id": "dc933996-e9d0-452c-aa65-105e3eba482d",
+        "acara_id": 900007
+      }
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-db-proof-0cdb7fa1158b411ebf11d8ffa15a313f",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.database-experiment.yaml",
+        "ps",
+        "-a",
+        "-q"
+      ],
+      "at": "2026-12-15T07:10:00.281361+00:00",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-db-proof-0cdb7fa1158b411ebf11d8ffa15a313f",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.database-experiment.yaml",
+        "up",
+        "-d",
+        "--wait",
+        "postgres"
+      ],
+      "at": "2026-12-15T07:10:03.414768+00:00",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-db-proof-0cdb7fa1158b411ebf11d8ffa15a313f",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.database-experiment.yaml",
+        "run",
+        "--rm",
+        "--no-deps",
+        "bootstrap"
+      ],
+      "at": "2026-12-15T07:10:05.148719+00:00",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-db-proof-0cdb7fa1158b411ebf11d8ffa15a313f",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.database-experiment.yaml",
+        "up",
+        "-d",
+        "--wait",
+        "api",
+        "prometheus",
+        "alertmanager"
+      ],
+      "at": "2026-12-15T07:10:08.843901+00:00",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-db-proof-0cdb7fa1158b411ebf11d8ffa15a313f",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.database-experiment.yaml",
+        "ps",
+        "-a",
+        "-q",
+        "postgres"
+      ],
+      "at": "2026-12-15T07:10:09.015735+00:00",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "6a4927ac67fdc2c123cc2951687308ae965d4b497ebe932a92a5f83aeb1df445"
+      ],
+      "at": "2026-12-15T07:10:09.074332+00:00",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "info",
+        "--format",
+        "{\"cpus\":{{.NCPU}},\"memory_bytes\":{{.MemTotal}},\"version\":\"{{.ServerVersion}}\"}"
+      ],
+      "at": "2026-12-15T07:10:09.380156+00:00",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-db-proof-0cdb7fa1158b411ebf11d8ffa15a313f",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.database-experiment.yaml",
+        "ps",
+        "-q",
+        "api"
+      ],
+      "at": "2026-12-15T07:10:09.748037+00:00",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "a320edcc65183ede8671ca077cf1eca9ca4363522896cc53832dba650c732ab9"
+      ],
+      "at": "2026-12-15T07:10:09.808363+00:00",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-db-proof-0cdb7fa1158b411ebf11d8ffa15a313f",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.database-experiment.yaml",
+        "exec",
+        "-T",
+        "postgres",
+        "psql",
+        "-U",
+        "ticket_lab",
+        "-d",
+        "ticket_lab",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-c",
+        "INSERT INTO acara (id,nama,kapasitas_tiket) VALUES (900006,'Outage Load',100000),(900007,'Outage Correctness',2)"
+      ],
+      "at": "2026-12-15T07:10:10.028991+00:00",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-db-proof-0cdb7fa1158b411ebf11d8ffa15a313f",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.database-experiment.yaml",
+        "exec",
+        "-T",
+        "postgres",
+        "psql",
+        "-U",
+        "ticket_lab",
+        "-d",
+        "ticket_lab",
+        "-At",
+        "-c",
+        "SELECT json_build_object('acara', (SELECT count(*) FROM acara), 'pesanan', (SELECT count(*) FROM pesanan), 'database_bytes', pg_database_size(current_database()), 'load_capacity',100000,'correctness_capacity',2)"
+      ],
+      "at": "2026-12-15T07:10:10.287104+00:00",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-db-proof-0cdb7fa1158b411ebf11d8ffa15a313f",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.database-experiment.yaml",
+        "stop",
+        "postgres"
+      ],
+      "at": "2026-12-15T07:10:15.874769+00:00",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-db-proof-0cdb7fa1158b411ebf11d8ffa15a313f",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.database-experiment.yaml",
+        "logs",
+        "--no-log-prefix",
+        "--tail",
+        "200",
+        "api"
+      ],
+      "at": "2026-12-15T07:10:24.198278+00:00",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-db-proof-0cdb7fa1158b411ebf11d8ffa15a313f",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.database-experiment.yaml",
+        "start",
+        "--wait",
+        "--wait-timeout",
+        "45",
+        "postgres"
+      ],
+      "at": "2026-12-15T07:10:26.045458+00:00",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-db-proof-0cdb7fa1158b411ebf11d8ffa15a313f",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.database-experiment.yaml",
+        "ps",
+        "-a",
+        "-q",
+        "postgres"
+      ],
+      "at": "2026-12-15T07:10:47.701282+00:00",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "6a4927ac67fdc2c123cc2951687308ae965d4b497ebe932a92a5f83aeb1df445"
+      ],
+      "at": "2026-12-15T07:10:47.758360+00:00",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-db-proof-0cdb7fa1158b411ebf11d8ffa15a313f",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.database-experiment.yaml",
+        "ps",
+        "-a",
+        "-q",
+        "postgres"
+      ],
+      "at": "2026-12-15T07:10:49.969455+00:00",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-db-proof-0cdb7fa1158b411ebf11d8ffa15a313f",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.database-experiment.yaml",
+        "ps",
+        "-a",
+        "-q",
+        "postgres"
+      ],
+      "at": "2026-12-15T07:10:50.147543+00:00",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "6a4927ac67fdc2c123cc2951687308ae965d4b497ebe932a92a5f83aeb1df445"
+      ],
+      "at": "2026-12-15T07:10:50.213793+00:00",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-db-proof-0cdb7fa1158b411ebf11d8ffa15a313f",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.database-experiment.yaml",
+        "down"
+      ],
+      "at": "2026-12-15T07:10:51.460652+00:00",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "volume",
+        "inspect",
+        "ticket-lab-db-proof-0cdb7fa1158b411ebf11d8ffa15a313f_postgres_data"
+      ],
+      "at": "2026-12-15T07:10:51.541150+00:00",
+      "exit": 0
+    }
+  ],
+  "scope": "Local temporary database outage; no production HA claim",
+  "database_before": {
+    "id": "6a4927ac67fdc2c123cc2951687308ae965d4b497ebe932a92a5f83aeb1df445",
+    "volumes": [
+      "ticket-lab-db-proof-0cdb7fa1158b411ebf11d8ffa15a313f_postgres_data"
+    ]
+  },
+  "docker": {
+    "cpus": 20,
+    "memory_bytes": 8181673984,
+    "version": "29.10.1"
+  },
+  "machine": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.13"
+  },
+  "image": {
+    "reference": "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+    "id": "sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+    "revision": "fede5e153e1ed606456fdd9a8be5d296ec36e447"
+  },
+  "dataset_before": {
+    "acara": 3,
+    "pesanan": 1,
+    "database_bytes": 7911091,
+    "load_capacity": 100000,
+    "correctness_capacity": 2
+  },
+  "baseline": {
+    "started_at_utc": "2026-12-15T07:10:10.287170+00:00",
+    "ended_at_utc": "2026-12-15T07:10:15.302760+00:00",
+    "actual_duration_seconds": 5.015579200000502,
+    "parameters": {
+      "url": "http://127.0.0.1:53631",
+      "acara_id": 900006,
+      "duration_seconds": 5,
+      "concurrency": 4,
+      "timeout_seconds": 3,
+      "mix": "Each worker alternates GET /acara then POST /pesanan; no retries.",
+      "max_attempts": 100000
+    },
+    "operation_limit_reached": false,
+    "success_ratio_denominator": "All attempts, including business rejections, timeouts, connection errors, server errors, and unexpected responses.",
+    "latency_method": "Exact nearest-rank percentiles of all successful attempts; failures excluded from latency only.",
+    "baseline_eligible": true,
+    "operations": [
+      {
+        "method": "GET",
+        "route": "/acara",
+        "attempts": 497,
+        "successes": 497,
+        "timeout": 0,
+        "connection_error": 0,
+        "server_error": 0,
+        "business_rejection": 0,
+        "unexpected_response": 0,
+        "success_ratio": 1.0,
+        "successful_latency_seconds": {
+          "sample_count": 497,
+          "p50": 0.01494779996573925,
+          "p95": 0.03180900000734255,
+          "p99": 0.042137600015848875
+        }
+      },
+      {
+        "method": "POST",
+        "route": "/pesanan",
+        "attempts": 495,
+        "successes": 495,
+        "timeout": 0,
+        "connection_error": 0,
+        "server_error": 0,
+        "business_rejection": 0,
+        "unexpected_response": 0,
+        "success_ratio": 1.0,
+        "successful_latency_seconds": {
+          "sample_count": 495,
+          "p50": 0.02081970003200695,
+          "p95": 0.040319800027646124,
+          "p99": 0.06519310001749545
+        }
+      }
+    ],
+    "totals": {
+      "attempts": 992,
+      "successes": 992,
+      "timeout": 0,
+      "connection_error": 0,
+      "server_error": 0,
+      "business_rejection": 0,
+      "unexpected_response": 0,
+      "success_ratio": 1.0,
+      "successful_latency_seconds": {
+        "sample_count": 992,
+        "p50": 0.018576800008304417,
+        "p95": 0.035264300007838756,
+        "p99": 0.054987700015772134
+      }
+    },
+    "metadata": {}
+  },
+  "frozen": {
+    "at": "2026-12-15T07:10:15.306368+00:00",
+    "targets": {
+      "frozen_at_utc": "2026-12-14T21:48:28.922Z",
+      "baseline_sha256": "9ae8e072fd191207ed1eb9ac1e78e0bf659b09a6959568a061baa9336883fd4a",
+      "baseline_file": "reports/baseline.json",
+      "scope": "Local experiment only; no monthly/production availability claim",
+      "derivation": {
+        "baseline_success_ratio": 1,
+        "baseline_p95_seconds": 0.022202399966772646,
+        "latency_budget": "4x observed client p95, rounded up to 10ms, with 50ms floor for local scheduling noise",
+        "success_budget": "Observed baseline 100%; permit at most 1% failed valid attempts in a bounded verification window, not a production SLO"
+      },
+      "healthy": {
+        "success_ratio_min": 0.99,
+        "successful_latency_p95_seconds_max": 0.09,
+        "business_rejection_max": 0,
+        "unexpected_response_max": 0,
+        "both_operations_observed": true,
+        "verification_duration_seconds": 2,
+        "concurrency": 4,
+        "timeout_seconds": 3,
+        "api_ready": true,
+        "prometheus_ticket_lab_alerts_firing": 0,
+        "alertmanager_ticket_lab_alerts_active": 0
+      },
+      "alerts": {
+        "request_failure_ratio_max": 0.01,
+        "successful_response_p95_seconds_max": 0.09,
+        "rate_window_seconds": 10,
+        "for_seconds": 2,
+        "scrape_seconds": 1,
+        "evaluation_seconds": 1,
+        "alert_name_for_fault_proof": "TicketLabRequestFailures"
+      },
+      "fault_plan": {
+        "type": "Stop local PostgreSQL while real GET /acara and POST /pesanan traffic continues",
+        "acara_id": 900003,
+        "traffic_concurrency": 4,
+        "observation_timeout_seconds": 30,
+        "recovery_observation_timeout_seconds": 30,
+        "cleanup": "Always start PostgreSQL again; retain its named volume and all Pesanan",
+        "detection_clock": "Elapsed monotonic seconds from completed stop command to first externally observed Prometheus firing; report Alertmanager acceptance separately",
+        "recovery_clock": "Elapsed monotonic seconds from completed stop command until healthy traffic window and both alert APIs have cleared"
+      },
+      "alert_rules_sha256": "2c3934661890a571db10b86e409b270876f7942b34c09382950dad9532966a6d",
+      "rules_recorded_at_utc": "2026-12-14T21:49:46.321Z"
+    },
+    "baseline_sha256": "dbbc31c5796ce50688f45e73662ea6601f411580a1613177743f7c8563e60ac4",
+    "rules_sha256": "2c3934661890a571db10b86e409b270876f7942b34c09382950dad9532966a6d"
+  },
+  "metrics_before": "# HELP ticket_lab_http_requests_total Completed user HTTP requests, excluding readiness and metrics requests.\n# TYPE ticket_lab_http_requests_total counter\nticket_lab_http_requests_total{method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 496.0\nticket_lab_http_requests_total{method=\"GET\",outcome=\"success\",route=\"/acara\"} 497.0\n# HELP ticket_lab_http_requests_created Completed user HTTP requests, excluding readiness and metrics requests.\n# TYPE ticket_lab_http_requests_created gauge\nticket_lab_http_requests_created{method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 1.797318610066273e+09\nticket_lab_http_requests_created{method=\"GET\",outcome=\"success\",route=\"/acara\"} 1.7973186103422468e+09\n# HELP ticket_lab_http_request_duration_seconds User HTTP request duration in seconds, excluding readiness and metrics requests.\n# TYPE ticket_lab_http_request_duration_seconds histogram\nticket_lab_http_request_duration_seconds_bucket{le=\"0.005\",method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 0.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.01\",method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 0.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.025\",method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 417.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.05\",method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 488.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.1\",method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 496.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.25\",method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 496.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.5\",method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 496.0\nticket_lab_http_request_duration_seconds_bucket{le=\"1.0\",method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 496.0\nticket_lab_http_request_duration_seconds_bucket{le=\"2.5\",method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 496.0\nticket_lab_http_request_duration_seconds_bucket{le=\"5.0\",method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 496.0\nticket_lab_http_request_duration_seconds_bucket{le=\"+Inf\",method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 496.0\nticket_lab_http_request_duration_seconds_count{method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 496.0\nticket_lab_http_request_duration_seconds_sum{method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 10.386959115916397\nticket_lab_http_request_duration_seconds_bucket{le=\"0.005\",method=\"GET\",outcome=\"success\",route=\"/acara\"} 0.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.01\",method=\"GET\",outcome=\"success\",route=\"/acara\"} 30.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.025\",method=\"GET\",outcome=\"success\",route=\"/acara\"} 470.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.05\",method=\"GET\",outcome=\"success\",route=\"/acara\"} 496.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.1\",method=\"GET\",outcome=\"success\",route=\"/acara\"} 497.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.25\",method=\"GET\",outcome=\"success\",route=\"/acara\"} 497.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.5\",method=\"GET\",outcome=\"success\",route=\"/acara\"} 497.0\nticket_lab_http_request_duration_seconds_bucket{le=\"1.0\",method=\"GET\",outcome=\"success\",route=\"/acara\"} 497.0\nticket_lab_http_request_duration_seconds_bucket{le=\"2.5\",method=\"GET\",outcome=\"success\",route=\"/acara\"} 497.0\nticket_lab_http_request_duration_seconds_bucket{le=\"5.0\",method=\"GET\",outcome=\"success\",route=\"/acara\"} 497.0\nticket_lab_http_request_duration_seconds_bucket{le=\"+Inf\",method=\"GET\",outcome=\"success\",route=\"/acara\"} 497.0\nticket_lab_http_request_duration_seconds_count{method=\"GET\",outcome=\"success\",route=\"/acara\"} 497.0\nticket_lab_http_request_duration_seconds_sum{method=\"GET\",outcome=\"success\",route=\"/acara\"} 7.2149417399123195\n# HELP ticket_lab_http_request_duration_seconds_created User HTTP request duration in seconds, excluding readiness and metrics requests.\n# TYPE ticket_lab_http_request_duration_seconds_created gauge\nticket_lab_http_request_duration_seconds_created{method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 1.797318610066298e+09\nticket_lab_http_request_duration_seconds_created{method=\"GET\",outcome=\"success\",route=\"/acara\"} 1.797318610342268e+09\n# HELP ticket_lab_database_errors_total Database errors handled by the API, including readiness requests.\n# TYPE ticket_lab_database_errors_total counter\nticket_lab_database_errors_total 0.0\n# HELP ticket_lab_database_errors_created Database errors handled by the API, including readiness requests.\n# TYPE ticket_lab_database_errors_created gauge\nticket_lab_database_errors_created 1.7973186066982954e+09\n",
+  "stop_requested_at": "2026-12-15T07:10:15.334220+00:00",
+  "fault_started_at": "2026-12-15T07:10:15.874785+00:00",
+  "detection": {
+    "prometheus": {
+      "at": "2026-12-15T07:10:24.043858+00:00",
+      "seconds": 8.169086800015066,
+      "alerts": [
+        {
+          "labels": {
+            "alertname": "TicketLabRequestFailures",
+            "job": "ticket-lab",
+            "severity": "warning"
+          },
+          "annotations": {
+            "description": "Local 10s response window; client network failures require the workload report.",
+            "summary": "More than 1% of observed server responses are failures"
+          },
+          "state": "firing",
+          "activeAt": "2026-12-15T07:10:21.88770908Z",
+          "value": "4.169651767956382e-02"
+        }
+      ]
+    },
+    "alertmanager": {
+      "at": "2026-12-15T07:10:24.043875+00:00",
+      "seconds": 8.169094700017013,
+      "alerts": [
+        {
+          "annotations": {
+            "description": "Local 10s response window; client network failures require the workload report.",
+            "summary": "More than 1% of observed server responses are failures"
+          },
+          "endsAt": "2026-12-15T07:14:23.887Z",
+          "fingerprint": "17c054692b0d5515",
+          "receivers": [
+            {
+              "name": "local-ui"
+            }
+          ],
+          "startsAt": "2026-12-15T07:10:23.887Z",
+          "status": {
+            "inhibitedBy": [],
+            "mutedBy": [],
+            "silencedBy": [],
+            "state": "active"
+          },
+          "updatedAt": "2026-12-15T07:10:23.893Z",
+          "generatorURL": "http://41629833f707:9090/graph?g0.expr=sum%28rate%28ticket_lab_http_requests_total%7Boutcome%3D~%22server_error%7Cunexpected_response%22%7D%5B10s%5D%29%29+%2F+clamp_min%28sum%28rate%28ticket_lab_http_requests_total%7Boutcome%3D~%22success%7Cserver_error%7Cunexpected_response%22%7D%5B10s%5D%29%29%2C+0.001%29+%3E+0.01&g0.tab=1",
+          "labels": {
+            "alertname": "TicketLabRequestFailures",
+            "job": "ticket-lab",
+            "severity": "warning"
+          }
+        }
+      ]
+    }
+  },
+  "metrics_during": "# HELP ticket_lab_http_requests_total Completed user HTTP requests, excluding readiness and metrics requests.\n# TYPE ticket_lab_http_requests_total counter\nticket_lab_http_requests_total{method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 509.0\nticket_lab_http_requests_total{method=\"GET\",outcome=\"success\",route=\"/acara\"} 513.0\nticket_lab_http_requests_total{method=\"POST\",outcome=\"server_error\",route=\"/pesanan\"} 48.0\nticket_lab_http_requests_total{method=\"GET\",outcome=\"server_error\",route=\"/acara\"} 47.0\n# HELP ticket_lab_http_requests_created Completed user HTTP requests, excluding readiness and metrics requests.\n# TYPE ticket_lab_http_requests_created gauge\nticket_lab_http_requests_created{method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 1.797318610066273e+09\nticket_lab_http_requests_created{method=\"GET\",outcome=\"success\",route=\"/acara\"} 1.7973186103422468e+09\nticket_lab_http_requests_created{method=\"POST\",outcome=\"server_error\",route=\"/pesanan\"} 1.7973186155709548e+09\nticket_lab_http_requests_created{method=\"GET\",outcome=\"server_error\",route=\"/acara\"} 1.797318615572015e+09\n# HELP ticket_lab_http_request_duration_seconds User HTTP request duration in seconds, excluding readiness and metrics requests.\n# TYPE ticket_lab_http_request_duration_seconds histogram\nticket_lab_http_request_duration_seconds_bucket{le=\"0.005\",method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 0.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.01\",method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 0.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.025\",method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 420.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.05\",method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 501.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.1\",method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 509.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.25\",method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 509.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.5\",method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 509.0\nticket_lab_http_request_duration_seconds_bucket{le=\"1.0\",method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 509.0\nticket_lab_http_request_duration_seconds_bucket{le=\"2.5\",method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 509.0\nticket_lab_http_request_duration_seconds_bucket{le=\"5.0\",method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 509.0\nticket_lab_http_request_duration_seconds_bucket{le=\"+Inf\",method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 509.0\nticket_lab_http_request_duration_seconds_count{method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 509.0\nticket_lab_http_request_duration_seconds_sum{method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 10.762017386907246\nticket_lab_http_request_duration_seconds_bucket{le=\"0.005\",method=\"GET\",outcome=\"success\",route=\"/acara\"} 0.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.01\",method=\"GET\",outcome=\"success\",route=\"/acara\"} 30.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.025\",method=\"GET\",outcome=\"success\",route=\"/acara\"} 480.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.05\",method=\"GET\",outcome=\"success\",route=\"/acara\"} 512.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.1\",method=\"GET\",outcome=\"success\",route=\"/acara\"} 513.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.25\",method=\"GET\",outcome=\"success\",route=\"/acara\"} 513.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.5\",method=\"GET\",outcome=\"success\",route=\"/acara\"} 513.0\nticket_lab_http_request_duration_seconds_bucket{le=\"1.0\",method=\"GET\",outcome=\"success\",route=\"/acara\"} 513.0\nticket_lab_http_request_duration_seconds_bucket{le=\"2.5\",method=\"GET\",outcome=\"success\",route=\"/acara\"} 513.0\nticket_lab_http_request_duration_seconds_bucket{le=\"5.0\",method=\"GET\",outcome=\"success\",route=\"/acara\"} 513.0\nticket_lab_http_request_duration_seconds_bucket{le=\"+Inf\",method=\"GET\",outcome=\"success\",route=\"/acara\"} 513.0\nticket_lab_http_request_duration_seconds_count{method=\"GET\",outcome=\"success\",route=\"/acara\"} 513.0\nticket_lab_http_request_duration_seconds_sum{method=\"GET\",outcome=\"success\",route=\"/acara\"} 7.548391503900348\nticket_lab_http_request_duration_seconds_bucket{le=\"0.005\",method=\"POST\",outcome=\"server_error\",route=\"/pesanan\"} 4.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.01\",method=\"POST\",outcome=\"server_error\",route=\"/pesanan\"} 40.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.025\",method=\"POST\",outcome=\"server_error\",route=\"/pesanan\"} 42.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.05\",method=\"POST\",outcome=\"server_error\",route=\"/pesanan\"} 42.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.1\",method=\"POST\",outcome=\"server_error\",route=\"/pesanan\"} 42.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.25\",method=\"POST\",outcome=\"server_error\",route=\"/pesanan\"} 42.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.5\",method=\"POST\",outcome=\"server_error\",route=\"/pesanan\"} 42.0\nticket_lab_http_request_duration_seconds_bucket{le=\"1.0\",method=\"POST\",outcome=\"server_error\",route=\"/pesanan\"} 42.0\nticket_lab_http_request_duration_seconds_bucket{le=\"2.5\",method=\"POST\",outcome=\"server_error\",route=\"/pesanan\"} 43.0\nticket_lab_http_request_duration_seconds_bucket{le=\"5.0\",method=\"POST\",outcome=\"server_error\",route=\"/pesanan\"} 48.0\nticket_lab_http_request_duration_seconds_bucket{le=\"+Inf\",method=\"POST\",outcome=\"server_error\",route=\"/pesanan\"} 48.0\nticket_lab_http_request_duration_seconds_count{method=\"POST\",outcome=\"server_error\",route=\"/pesanan\"} 48.0\nticket_lab_http_request_duration_seconds_sum{method=\"POST\",outcome=\"server_error\",route=\"/pesanan\"} 17.96825891901244\nticket_lab_http_request_duration_seconds_bucket{le=\"0.005\",method=\"GET\",outcome=\"server_error\",route=\"/acara\"} 11.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.01\",method=\"GET\",outcome=\"server_error\",route=\"/acara\"} 39.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.025\",method=\"GET\",outcome=\"server_error\",route=\"/acara\"} 40.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.05\",method=\"GET\",outcome=\"server_error\",route=\"/acara\"} 40.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.1\",method=\"GET\",outcome=\"server_error\",route=\"/acara\"} 40.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.25\",method=\"GET\",outcome=\"server_error\",route=\"/acara\"} 40.0\nticket_lab_http_request_duration_seconds_bucket{le=\"0.5\",method=\"GET\",outcome=\"server_error\",route=\"/acara\"} 40.0\nticket_lab_http_request_duration_seconds_bucket{le=\"1.0\",method=\"GET\",outcome=\"server_error\",route=\"/acara\"} 40.0\nticket_lab_http_request_duration_seconds_bucket{le=\"2.5\",method=\"GET\",outcome=\"server_error\",route=\"/acara\"} 43.0\nticket_lab_http_request_duration_seconds_bucket{le=\"5.0\",method=\"GET\",outcome=\"server_error\",route=\"/acara\"} 47.0\nticket_lab_http_request_duration_seconds_bucket{le=\"+Inf\",method=\"GET\",outcome=\"server_error\",route=\"/acara\"} 47.0\nticket_lab_http_request_duration_seconds_count{method=\"GET\",outcome=\"server_error\",route=\"/acara\"} 47.0\nticket_lab_http_request_duration_seconds_sum{method=\"GET\",outcome=\"server_error\",route=\"/acara\"} 18.813370461008162\n# HELP ticket_lab_http_request_duration_seconds_created User HTTP request duration in seconds, excluding readiness and metrics requests.\n# TYPE ticket_lab_http_request_duration_seconds_created gauge\nticket_lab_http_request_duration_seconds_created{method=\"POST\",outcome=\"success\",route=\"/pesanan\"} 1.797318610066298e+09\nticket_lab_http_request_duration_seconds_created{method=\"GET\",outcome=\"success\",route=\"/acara\"} 1.797318610342268e+09\nticket_lab_http_request_duration_seconds_created{method=\"POST\",outcome=\"server_error\",route=\"/pesanan\"} 1.7973186155709796e+09\nticket_lab_http_request_duration_seconds_created{method=\"GET\",outcome=\"server_error\",route=\"/acara\"} 1.797318615572046e+09\n# HELP ticket_lab_database_errors_total Database errors handled by the API, including readiness requests.\n# TYPE ticket_lab_database_errors_total counter\nticket_lab_database_errors_total 99.0\n# HELP ticket_lab_database_errors_created Database errors handled by the API, including readiness requests.\n# TYPE ticket_lab_database_errors_created gauge\nticket_lab_database_errors_created 1.7973186066982954e+09\n",
+  "log_evidence": [
+    {
+      "timestamp": "2026-12-15T07:10:15.569480+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.569871+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.569978+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.570288+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.571006+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.014628026001446415
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.571583+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.572092+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.014097824001510162
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.572653+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.008094760996755213
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.573220+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.022194208002474625
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.580287+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.580436+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.580626+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.580758+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.581545+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.007490161005989648
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.582206+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.008260393995442428
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.582493+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.008008966004126705
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.582754+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.007943779004563112
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.588182+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.589889+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.006829688994912431
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.590343+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.590451+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.590554+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.591295+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.006818551002652384
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.591842+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.006316752995189745
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.592341+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.0074213939951732755
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.597620+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.597912+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.599519+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.006351563999487553
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.600048+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.007567799999378622
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.600233+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.600842+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.601426+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.007884266997280065
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.601687+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.006768120998458471
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.607706+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.608015+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.608119+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.608778+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.008040524000534788
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.609079+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.609402+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.00712863100488903
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.609720+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.00659917900338769
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.610001+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.006403172999853268
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.615212+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.615343+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.616247+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.616330+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.617009+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.004816151995328255
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.617505+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.007222173000627663
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.617767+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.005993693004711531
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.617997+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.00720390700007556
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.626136+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.626551+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.626808+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.627674+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.009372722000989597
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.627974+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.628321+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.007759783999063075
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.628675+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.0075368809993960895
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.629150+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.009163669994450174
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.633099+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.634140+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.004428786000062246
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.634836+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.635899+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.0065964440000243485
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.638477+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.638771+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.640457+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.007449516000633594
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.641111+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.008354538003914058
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.641431+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.641538+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.642780+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.004854323000472505
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.643136+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.005997988999297377
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.647515+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.647632+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.648831+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.004918259000987746
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.649197+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.649533+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.005910469997616019
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.649707+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.650155+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.007246312001370825
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.650581+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.005765952002548147
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.654795+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.655514+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.656481+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.0053051330032758415
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.656989+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.006270940997637808
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.657273+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.657374+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.657949+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.004901262000203133
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.658465+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.005274960996757727
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.662836+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.663415+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.663813+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.663909+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.664823+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.006238271998881828
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.665124+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.006446057996072341
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.665342+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.0055563409987371415
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.665549+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.006176180999318603
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.670857+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.672420+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.004515398002695292
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.672877+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.672965+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.673077+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.673701+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.005217383994022384
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.674268+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.004669654001190793
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.674731+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.008323432004544884
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.677960+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.678943+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.0038896010009921156
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.679283+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.679369+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.679441+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.680010+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.004617434999090619
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.680441+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.003982248003012501
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.680882+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.006497864000266418
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.685039+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.685221+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.685964+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.0042866440053330734
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.686295+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.005251055998087395
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.686488+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.686731+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.687344+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.004649643000448123
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.687792+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.005272731003060471
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.692159+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.692333+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.692466+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.692630+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.693698+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.0037589019993902184
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.694182+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.005359214002965018
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.694432+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.006524106996948831
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.694665+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.006248161000257824
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.698718+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.699237+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.700944+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.005985545001749415
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.701362+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.005047250997449737
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.702484+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.702577+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.704159+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.00800278400129173
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.705122+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.00693821300228592
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.706385+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.707328+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.709070+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.006788214006519411
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.709684+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.006499044000520371
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.710000+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.710131+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.713474+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.006542111004819162
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.714034+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.007775696001772303
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.715019+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.715379+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.716534+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.005459243999212049
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.717296+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.006790439998439979
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.718545+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.719925+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.005345168996427674
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.721492+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.723961+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.006501989999378566
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.724485+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.724596+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.725443+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.726742+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.005640160998154897
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.727172+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.00708236300124554
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.727543+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.009310841000115033
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.727735+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.728268+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.0032422069998574443
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.731472+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.734279+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.005704463001166005
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.734711+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.734831+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.734924+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.735790+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.00539605400263099
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.736085+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.004950184003973845
+    },
+    {
+      "timestamp": "2026-12-15T07:10:15.736551+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 0.007451751000189688
+    },
+    {
+      "timestamp": "2026-12-15T07:10:17.738357+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:17.739390+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 2.0026182729998254
+    },
+    {
+      "timestamp": "2026-12-15T07:10:17.740278+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:17.741099+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 2.002170109997678
+    },
+    {
+      "timestamp": "2026-12-15T07:10:17.741682+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:17.741765+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:17.742437+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 2.0043002759994124
+    },
+    {
+      "timestamp": "2026-12-15T07:10:17.743248+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 2.004245834003086
+    },
+    {
+      "timestamp": "2026-12-15T07:10:19.863396+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:20.672113+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:20.872313+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:20.872441+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:20.872542+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:20.872672+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:20.873147+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 3.1318664939972223
+    },
+    {
+      "timestamp": "2026-12-15T07:10:20.873571+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 3.1299761129994295
+    },
+    {
+      "timestamp": "2026-12-15T07:10:20.873699+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 3.129183353004919
+    },
+    {
+      "timestamp": "2026-12-15T07:10:20.873793+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 3.1309399449964985
+    },
+    {
+      "timestamp": "2026-12-15T07:10:22.991555+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:22.992006+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 3.1261114430017187
+    },
+    {
+      "timestamp": "2026-12-15T07:10:23.896628+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:23.896826+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:23.896926+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:23.897429+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 3.1412238480043015
+    },
+    {
+      "timestamp": "2026-12-15T07:10:23.897998+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 3.1422397639980773
+    },
+    {
+      "timestamp": "2026-12-15T07:10:23.898131+00:00",
+      "event": "http_request",
+      "method": "POST",
+      "route": "/pesanan",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 3.1429440139982034
+    },
+    {
+      "timestamp": "2026-12-15T07:10:23.898202+00:00",
+      "event": "database_error"
+    },
+    {
+      "timestamp": "2026-12-15T07:10:23.898611+00:00",
+      "event": "http_request",
+      "method": "GET",
+      "route": "/acara",
+      "status": 503,
+      "outcome": "server_error",
+      "duration_seconds": 3.142684228994767
+    },
+    {
+      "timestamp": "2026-12-15T07:10:24.004300+00:00",
+      "event": "database_error"
+    }
+  ],
+  "database_restored_at": "2026-12-15T07:10:26.045486+00:00",
+  "incident_traffic": {
+    "started_at_utc": "2026-12-15T07:10:15.334172+00:00",
+    "ended_at_utc": "2026-12-15T07:10:45.354322+00:00",
+    "actual_duration_seconds": 30.020136400009505,
+    "parameters": {
+      "url": "http://127.0.0.1:53631",
+      "acara_id": 900006,
+      "duration_seconds": 30,
+      "concurrency": 4,
+      "timeout_seconds": 3,
+      "mix": "Each worker alternates GET /acara then POST /pesanan; no retries.",
+      "max_attempts": 100000
+    },
+    "operation_limit_reached": false,
+    "success_ratio_denominator": "All attempts, including business rejections, timeouts, connection errors, server errors, and unexpected responses.",
+    "latency_method": "Exact nearest-rank percentiles of all successful attempts; failures excluded from latency only.",
+    "baseline_eligible": false,
+    "operations": [
+      {
+        "method": "GET",
+        "route": "/acara",
+        "attempts": 1724,
+        "successes": 1677,
+        "timeout": 4,
+        "connection_error": 0,
+        "server_error": 43,
+        "business_rejection": 0,
+        "unexpected_response": 0,
+        "success_ratio": 0.972737819025522,
+        "successful_latency_seconds": {
+          "sample_count": 1677,
+          "p50": 0.016671999997925013,
+          "p95": 0.0321179999737069,
+          "p99": 0.04259570001158863
+        }
+      },
+      {
+        "method": "POST",
+        "route": "/pesanan",
+        "attempts": 1721,
+        "successes": 1674,
+        "timeout": 4,
+        "connection_error": 0,
+        "server_error": 43,
+        "business_rejection": 0,
+        "unexpected_response": 0,
+        "success_ratio": 0.9726902963393376,
+        "successful_latency_seconds": {
+          "sample_count": 1674,
+          "p50": 0.02326709998305887,
+          "p95": 0.047277199977543205,
+          "p99": 0.11425700003746897
+        }
+      }
+    ],
+    "totals": {
+      "attempts": 3445,
+      "successes": 3351,
+      "timeout": 8,
+      "connection_error": 0,
+      "server_error": 86,
+      "business_rejection": 0,
+      "unexpected_response": 0,
+      "success_ratio": 0.9727140783744558,
+      "successful_latency_seconds": {
+        "sample_count": 3351,
+        "p50": 0.020403900009114295,
+        "p95": 0.040895900048781186,
+        "p99": 0.060510799987241626
+      }
+    },
+    "metadata": {}
+  },
+  "recovery": {
+    "started_at_utc": "2026-12-15T07:10:45.486014+00:00",
+    "ended_at_utc": "2026-12-15T07:10:47.503134+00:00",
+    "actual_duration_seconds": 2.017111500026658,
+    "parameters": {
+      "url": "http://127.0.0.1:53631",
+      "acara_id": 900006,
+      "duration_seconds": 2,
+      "concurrency": 4,
+      "timeout_seconds": 3,
+      "mix": "Each worker alternates GET /acara then POST /pesanan; no retries.",
+      "max_attempts": 100000
+    },
+    "operation_limit_reached": false,
+    "success_ratio_denominator": "All attempts, including business rejections, timeouts, connection errors, server errors, and unexpected responses.",
+    "latency_method": "Exact nearest-rank percentiles of all successful attempts; failures excluded from latency only.",
+    "baseline_eligible": true,
+    "operations": [
+      {
+        "method": "GET",
+        "route": "/acara",
+        "attempts": 172,
+        "successes": 172,
+        "timeout": 0,
+        "connection_error": 0,
+        "server_error": 0,
+        "business_rejection": 0,
+        "unexpected_response": 0,
+        "success_ratio": 1.0,
+        "successful_latency_seconds": {
+          "sample_count": 172,
+          "p50": 0.017393400019500405,
+          "p95": 0.03209410002455115,
+          "p99": 0.03507660003378987
+        }
+      },
+      {
+        "method": "POST",
+        "route": "/pesanan",
+        "attempts": 171,
+        "successes": 171,
+        "timeout": 0,
+        "connection_error": 0,
+        "server_error": 0,
+        "business_rejection": 0,
+        "unexpected_response": 0,
+        "success_ratio": 1.0,
+        "successful_latency_seconds": {
+          "sample_count": 171,
+          "p50": 0.024631100008264184,
+          "p95": 0.04440979997161776,
+          "p99": 0.05129289999604225
+        }
+      }
+    ],
+    "totals": {
+      "attempts": 343,
+      "successes": 343,
+      "timeout": 0,
+      "connection_error": 0,
+      "server_error": 0,
+      "business_rejection": 0,
+      "unexpected_response": 0,
+      "success_ratio": 1.0,
+      "successful_latency_seconds": {
+        "sample_count": 343,
+        "p50": 0.0218608999857679,
+        "p95": 0.04005339997820556,
+        "p99": 0.047901200014166534
+      }
+    },
+    "metadata": {}
+  },
+  "resolved": {
+    "prometheus": [],
+    "alertmanager": []
+  },
+  "healthy_at": "2026-12-15T07:10:47.510184+00:00",
+  "time_to_recover_seconds": 31.635419500002172,
+  "database_after": {
+    "id": "6a4927ac67fdc2c123cc2951687308ae965d4b497ebe932a92a5f83aeb1df445",
+    "volumes": [
+      "ticket-lab-db-proof-0cdb7fa1158b411ebf11d8ffa15a313f_postgres_data"
+    ]
+  },
+  "post_cleanup_traffic": {
+    "started_at_utc": "2026-12-15T07:10:47.758635+00:00",
+    "ended_at_utc": "2026-12-15T07:10:49.770553+00:00",
+    "actual_duration_seconds": 2.011907600041013,
+    "parameters": {
+      "url": "http://127.0.0.1:53631",
+      "acara_id": 900006,
+      "duration_seconds": 2,
+      "concurrency": 4,
+      "timeout_seconds": 3,
+      "mix": "Each worker alternates GET /acara then POST /pesanan; no retries.",
+      "max_attempts": 100000
+    },
+    "operation_limit_reached": false,
+    "success_ratio_denominator": "All attempts, including business rejections, timeouts, connection errors, server errors, and unexpected responses.",
+    "latency_method": "Exact nearest-rank percentiles of all successful attempts; failures excluded from latency only.",
+    "baseline_eligible": true,
+    "operations": [
+      {
+        "method": "GET",
+        "route": "/acara",
+        "attempts": 212,
+        "successes": 212,
+        "timeout": 0,
+        "connection_error": 0,
+        "server_error": 0,
+        "business_rejection": 0,
+        "unexpected_response": 0,
+        "success_ratio": 1.0,
+        "successful_latency_seconds": {
+          "sample_count": 212,
+          "p50": 0.015043199993669987,
+          "p95": 0.020476399979088455,
+          "p99": 0.025322799978312105
+        }
+      },
+      {
+        "method": "POST",
+        "route": "/pesanan",
+        "attempts": 210,
+        "successes": 210,
+        "timeout": 0,
+        "connection_error": 0,
+        "server_error": 0,
+        "business_rejection": 0,
+        "unexpected_response": 0,
+        "success_ratio": 1.0,
+        "successful_latency_seconds": {
+          "sample_count": 210,
+          "p50": 0.021201399969868362,
+          "p95": 0.02992389997234568,
+          "p99": 0.06224830000428483
+        }
+      }
+    ],
+    "totals": {
+      "attempts": 422,
+      "successes": 422,
+      "timeout": 0,
+      "connection_error": 0,
+      "server_error": 0,
+      "business_rejection": 0,
+      "unexpected_response": 0,
+      "success_ratio": 1.0,
+      "successful_latency_seconds": {
+        "sample_count": 422,
+        "p50": 0.018256000010296702,
+        "p95": 0.027357100043445826,
+        "p99": 0.05095100001199171
+      }
+    },
+    "metadata": {}
+  },
+  "retained_database": {
+    "id": "6a4927ac67fdc2c123cc2951687308ae965d4b497ebe932a92a5f83aeb1df445",
+    "volumes": [
+      "ticket-lab-db-proof-0cdb7fa1158b411ebf11d8ffa15a313f_postgres_data"
+    ]
+  },
+  "cleanup": {
+    "at": "2026-12-15T07:10:51.541203+00:00",
+    "containers_stopped": true,
+    "volume_deleted": false
+  },
+  "completed_at": "2026-12-15T07:10:51.541570+00:00"
+}

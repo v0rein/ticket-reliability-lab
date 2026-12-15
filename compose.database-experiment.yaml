@@ -1,0 +1,65 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: ticket_lab
+      POSTGRES_PASSWORD: ticket_lab_local_only
+      POSTGRES_DB: ticket_lab
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ticket_lab -d ticket_lab"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+  bootstrap:
+    image: ${API_IMAGE:?Set API_IMAGE to the canonical immutable GHCR digest}
+    environment:
+      DATABASE_URL: postgresql://ticket_lab:ticket_lab_local_only@postgres:5432/ticket_lab
+    command: ["sh", "-c", "python -m ticket_lab.db init && python -m ticket_lab.db seed"]
+
+  api:
+    image: ${API_IMAGE:?Set API_IMAGE to the canonical immutable GHCR digest}
+    environment:
+      DATABASE_URL: postgresql://ticket_lab:ticket_lab_local_only@postgres:5432/ticket_lab
+    ports:
+      - "127.0.0.1:${API_PORT:?Set API_PORT}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=3)"]
+      interval: 1s
+      timeout: 4s
+      retries: 30
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yaml
+      - --storage.tsdb.retention.time=2h
+    volumes:
+      - ./monitoring/prometheus:/etc/prometheus:ro
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PORT:?Set PROMETHEUS_PORT}:9090"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:9090/-/ready"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+  alertmanager:
+    image: prom/alertmanager:v0.35.1
+    command:
+      - --config.file=/etc/alertmanager/alertmanager.yaml
+      - --cluster.listen-address=
+    volumes:
+      - ./monitoring/alertmanager:/etc/alertmanager:ro
+    ports:
+      - "127.0.0.1:${ALERTMANAGER_PORT:?Set ALERTMANAGER_PORT}:9093"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:9093/-/ready"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  postgres_data:

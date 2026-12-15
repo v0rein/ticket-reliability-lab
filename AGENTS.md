@@ -57,6 +57,8 @@ There is no service-layer abstraction, custom DI container, async database stack
 - `scripts/deploy.py`: API-only image replacement, readiness and actual before/after JSONL audit.
 - `scripts/prove_deployment.py`: host Docker/HTTP self-check for image swaps, schema compatibility, Pesanan persistence, and failure recovery.
 - `docs/deployment.md`: operator prerequisites, explicit rollback, data checks, and limits.
+- `scripts/prove_database_outage.py`, `compose.database-experiment.yaml`: isolated real database outage/recovery self-check using HTTP, workload and monitoring APIs.
+- `docs/database-outage.md`: fault timing, frozen healthy criteria, retry correctness and cleanup boundaries.
 - `Dockerfile`: non-root runtime and development/test build targets.
 - `pyproject.toml`, `uv.lock`: Python dependencies and static/test tooling.
 - `.github/workflows/ci.yml`: read-only quality/security gates, isolated rejection fixtures, trusted-main image publishing.
@@ -82,6 +84,8 @@ Validate dashboard queries against real Prometheus data and look at the rendered
 Verify startup, restart persistence, database outage/recovery, and safe shutdown when changing Compose or bootstrap. Never delete the runtime volume to make a test pass. There is no numeric coverage target.
 
 Release proof runs on the host through the public deploy CLI and HTTP, not inside the regular test container, because it needs Docker CLI access and real CI images. It creates its own project, compares PostgreSQL container/volume and schema identity across swaps, and checks Pesanan/replay through HTTP. Never point it at a user project or delete retained data to repair a deployment. Mutable tags are not release identities; OCI labels are not cryptographic attestations.
+
+Database outage experiments must freeze targets before stopping the owned database, restore that same container on failure paths, and retain client transport errors in workload denominators. Successful recovery requires old Pesanan/replay correctness, bounded healthy traffic, and cleared Prometheus/Alertmanager alerts, not just a running database.
 
 ## Agent skills
 
