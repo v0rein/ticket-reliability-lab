@@ -1,0 +1,81 @@
+{
+  "targets_frozen_at_utc": "2026-12-14T21:48:28.922Z",
+  "alert_rules_sha256": "2c3934661890a571db10b86e409b270876f7942b34c09382950dad9532966a6d",
+  "scope": "Bounded local alert plumbing proof, not full ticket06/07 experiments",
+  "before": {
+    "prometheus": [],
+    "alertmanager": []
+  },
+  "traffic": {
+    "success": 242,
+    "server_error": 20,
+    "business_rejection": 0,
+    "unexpected_response": 0,
+    "timeout": 0,
+    "connection_error": 0
+  },
+  "observation_interval_seconds": 0.25,
+  "fault_requested_at_utc": "2026-12-14T21:50:49.846Z",
+  "fault_started_at_utc": "2026-12-14T21:50:50.447Z",
+  "prometheus_firing_at_utc": "2026-12-14T21:51:01.089Z",
+  "time_to_detect_seconds": 10.642457000000402,
+  "prometheus_firing_snapshot": [
+    {
+      "labels": {
+        "alertname": "TicketLabRequestFailures",
+        "job": "ticket-lab",
+        "severity": "warning"
+      },
+      "annotations": {
+        "description": "Local 10s response window; client network failures require the workload report.",
+        "summary": "More than 1% of observed server responses are failures"
+      },
+      "state": "firing",
+      "activeAt": "2026-12-14T21:50:58.88770908Z",
+      "value": "1e+00"
+    }
+  ],
+  "alertmanager_received_at_utc": "2026-12-14T21:51:01.089Z",
+  "time_to_alertmanager_seconds": 10.642490500000305,
+  "alertmanager_firing_snapshot": [
+    {
+      "annotations": {
+        "description": "Local 10s response window; client network failures require the workload report.",
+        "summary": "More than 1% of observed server responses are failures"
+      },
+      "endsAt": "2026-12-14T21:55:00.887Z",
+      "fingerprint": "17c054692b0d5515",
+      "receivers": [
+        {
+          "name": "local-ui"
+        }
+      ],
+      "startsAt": "2026-12-14T21:51:00.887Z",
+      "status": {
+        "inhibitedBy": [],
+        "mutedBy": [],
+        "silencedBy": [],
+        "state": "active"
+      },
+      "updatedAt": "2026-12-14T21:51:00.894Z",
+      "generatorURL": "http://84d91dd4f2c0:9090/graph?g0.expr=sum%28rate%28ticket_lab_http_requests_total%7Boutcome%3D~%22server_error%7Cunexpected_response%22%7D%5B10s%5D%29%29+%2F+clamp_min%28sum%28rate%28ticket_lab_http_requests_total%7Boutcome%3D~%22success%7Cserver_error%7Cunexpected_response%22%7D%5B10s%5D%29%29%2C+0.001%29+%3E+0.01&g0.tab=1",
+      "labels": {
+        "alertname": "TicketLabRequestFailures",
+        "job": "ticket-lab",
+        "severity": "warning"
+      }
+    }
+  ],
+  "restore_requested_at_utc": "2026-12-14T21:51:01.089Z",
+  "database_restored_at_utc": "2026-12-14T21:51:04.272Z",
+  "healthy_traffic_window_finished_at_utc": "2026-12-14T21:51:06.843Z",
+  "recovery_report": "reports/recovery.json",
+  "alerts_resolved_at_utc": "2026-12-14T21:51:10.903Z",
+  "time_to_recover_seconds": 20.456050900000147,
+  "after": {
+    "prometheus": [],
+    "alertmanager": []
+  },
+  "finished_at_utc": "2026-12-14T21:51:10.994Z",
+  "passed": true
+}

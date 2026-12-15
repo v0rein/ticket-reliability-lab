@@ -1,0 +1,46 @@
+{
+  "frozen_at_utc": "2026-12-14T21:48:28.922Z",
+  "baseline_sha256": "9ae8e072fd191207ed1eb9ac1e78e0bf659b09a6959568a061baa9336883fd4a",
+  "baseline_file": "reports/baseline.json",
+  "scope": "Local experiment only; no monthly/production availability claim",
+  "derivation": {
+    "baseline_success_ratio": 1,
+    "baseline_p95_seconds": 0.022202399966772646,
+    "latency_budget": "4x observed client p95, rounded up to 10ms, with 50ms floor for local scheduling noise",
+    "success_budget": "Observed baseline 100%; permit at most 1% failed valid attempts in a bounded verification window, not a production SLO"
+  },
+  "healthy": {
+    "success_ratio_min": 0.99,
+    "successful_latency_p95_seconds_max": 0.09,
+    "business_rejection_max": 0,
+    "unexpected_response_max": 0,
+    "both_operations_observed": true,
+    "verification_duration_seconds": 2,
+    "concurrency": 4,
+    "timeout_seconds": 3,
+    "api_ready": true,
+    "prometheus_ticket_lab_alerts_firing": 0,
+    "alertmanager_ticket_lab_alerts_active": 0
+  },
+  "alerts": {
+    "request_failure_ratio_max": 0.01,
+    "successful_response_p95_seconds_max": 0.09,
+    "rate_window_seconds": 10,
+    "for_seconds": 2,
+    "scrape_seconds": 1,
+    "evaluation_seconds": 1,
+    "alert_name_for_fault_proof": "TicketLabRequestFailures"
+  },
+  "fault_plan": {
+    "type": "Stop local PostgreSQL while real GET /acara and POST /pesanan traffic continues",
+    "acara_id": 900003,
+    "traffic_concurrency": 4,
+    "observation_timeout_seconds": 30,
+    "recovery_observation_timeout_seconds": 30,
+    "cleanup": "Always start PostgreSQL again; retain its named volume and all Pesanan",
+    "detection_clock": "Elapsed monotonic seconds from completed stop command to first externally observed Prometheus firing; report Alertmanager acceptance separately",
+    "recovery_clock": "Elapsed monotonic seconds from completed stop command until healthy traffic window and both alert APIs have cleared"
+  },
+  "alert_rules_sha256": "2c3934661890a571db10b86e409b270876f7942b34c09382950dad9532966a6d",
+  "rules_recorded_at_utc": "2026-12-14T21:49:46.321Z"
+}

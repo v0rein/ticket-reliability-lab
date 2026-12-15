@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Ticket Reliability Lab is a local DevSecOps/SRE portfolio project. Implemented scope: read Acara, create/read atomic idempotent Pesanan, and report database-backed readiness. Metrics, security CI, and rollback experiments belong to subsequent tickets; do not present them as shipped.
+Ticket Reliability Lab is a local DevSecOps/SRE portfolio project. Implemented scope: atomic idempotent Acara/Pesanan API, readiness, bounded HTTP metrics, JSON logs, local monitoring dashboard, and a measured local workload baseline. Security CI and full rollback experiments belong to subsequent tickets.
 
 ## Architecture & Data Flow
 
@@ -16,6 +16,9 @@ A one-shot Compose bootstrap initializes the table and seeds a stable sample ID 
 
 - `src/ticket_lab/`: HTTP application and database CLI.
 - `tests/`: HTTP integration tests against real, isolated PostgreSQL.
+- `scripts/`: bounded workload CLI; strict typing applies here as well.
+- `monitoring/`: Prometheus scrape/alert rules, Alertmanager, native Grafana provisioning.
+- `reports/`: observed local baseline, frozen experiment targets, environment metadata, and alert proof. Never invent values.
 - `.scratch/ticket-reliability-lab/`: approved specification and numbered local tickets.
 - `docs/agents/`: issue-tracker, triage-label, and domain-documentation rules.
 
@@ -27,7 +30,7 @@ Read `README.md` before starting or stopping containers, especially its data-del
 - Check API: `curl --fail http://127.0.0.1:8000/readyz` and `curl --fail http://127.0.0.1:8000/acara`.
 - Install host tooling: `uv sync --frozen`.
 - Typecheck: `uv run --frozen mypy`.
-- Lint: `uv run --frozen ruff check src tests`.
+- Lint: `uv run --frozen ruff check src scripts tests`.
 - Build test image: `docker compose -f compose.test.yaml build tests`.
 - Test: `docker compose -f compose.test.yaml run --rm tests`.
 - Focus one test file: append `uv run --frozen pytest -q tests/test_acara.py` to the test command instead of its default command.
@@ -43,6 +46,9 @@ There is no service-layer abstraction, custom DI container, async database stack
 ## Important Files
 
 - `src/ticket_lab/main.py`: Acara/Pesanan models, strict booking input/header validation, atomic booking, HTTP handlers, sanitized database errors.
+- `src/ticket_lab/telemetry.py`: pure ASGI metrics and allowlisted JSON request logging.
+- `src/ticket_lab/logging.json`: JSON system logs; raw Uvicorn access logs disabled.
+- `scripts/baseline.py`: closed-loop HTTP workload, client-attempt denominator and success-only latency.
 - `src/ticket_lab/db.py`: connection policy and explicit `init`/`seed` CLI.
 - `compose.yaml`: persistent local runtime, bootstrap, loopback-only API port.
 - `compose.test.yaml`: isolated PostgreSQL and test runner.
@@ -59,6 +65,10 @@ Use Python 3.13 and uv; commit lockfile changes with dependency changes. Docker 
 Use pytest and FastAPI TestClient at the HTTP seam with real PostgreSQL, not mocked database behavior or internal call assertions. Tests create unique databases through `TEST_DATABASE_URL`, initialize via the CLI, and clean up only their own databases. Never point that variable at user data.
 
 Run affected test files and static checks after edits. Booking tests use concurrent HTTP clients, real database fault controls, an API subprocess for restart, and a response-dropping HTTP proxy. Assertions stay at the HTTP seam; SQL in tests only prepares data or injects faults. Cover capacity, replay with full inventory, mismatched payloads, commit failure rollback, and uncertain outcomes after response loss.
+
+Telemetry labels use route templates, bounded methods and fixed outcomes, never raw paths, identifiers, keys, or headers. Probe/scrape traffic is excluded from user request totals. Server response success is not end-to-end client success: retain timeout/network failures in workload reports. Metrics use one process per API container; adding workers requires a different aggregation strategy.
+
+Validate dashboard queries against real Prometheus data and look at the rendered Grafana surface. Keep no-data distinguishable from healthy zero errors. Freeze baseline-derived targets before fault injection; preserve failed results and restore the environment in all failure paths.
 
 Verify startup, restart persistence, database outage/recovery, and safe shutdown when changing Compose or bootstrap. Never delete the runtime volume to make a test pass. There is no numeric coverage target.
 

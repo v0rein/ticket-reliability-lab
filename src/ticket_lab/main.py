@@ -4,11 +4,14 @@ from uuid import UUID, uuid4
 import psycopg
 from fastapi import FastAPI, Header, HTTPException, Request, Response
 from fastapi.responses import JSONResponse
+from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from pydantic import BaseModel, ConfigDict, Field
 
 from ticket_lab.db import connect
+from ticket_lab.telemetry import REGISTRY, HttpTelemetry, database_error
 
 app = FastAPI(title="Ticket Reliability Lab")
+app.add_middleware(HttpTelemetry)
 
 
 class Acara(BaseModel):
@@ -30,6 +33,7 @@ class Pesanan(BaseModel):
 
 @app.exception_handler(psycopg.Error)
 def database_unavailable(request: Request, error: psycopg.Error) -> JSONResponse:
+    database_error()
     return JSONResponse(status_code=503, content={"status": "not_ready"})
 
 
@@ -109,6 +113,11 @@ def baca_pesanan(pesanan_id: UUID) -> Pesanan:
     if row is None:
         raise HTTPException(status_code=404, detail="pesanan_tidak_ditemukan")
     return Pesanan(id=row[0], acara_id=row[1])
+
+
+@app.get("/metrics", include_in_schema=False)
+def metrics() -> Response:
+    return Response(generate_latest(REGISTRY), headers={"Content-Type": CONTENT_TYPE_LATEST})
 
 
 @app.get("/readyz")

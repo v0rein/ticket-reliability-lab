@@ -1,0 +1,36 @@
+groups:
+  - name: ticket-lab-local
+    interval: 1s
+    rules:
+      - alert: TicketLabRequestFailures
+        expr: |
+          sum(rate(ticket_lab_http_requests_total{outcome=~"server_error|unexpected_response"}[10s]))
+          /
+          clamp_min(sum(rate(ticket_lab_http_requests_total{outcome=~"success|server_error|unexpected_response"}[10s])), 0.001)
+          > 0.01
+        for: 2s
+        labels:
+          severity: warning
+          job: ticket-lab
+        annotations:
+          summary: More than 1% of observed server responses are failures
+          description: Local 10s response window; client network failures require the workload report.
+      - alert: TicketLabSlowResponses
+        expr: |
+          histogram_quantile(0.95, sum by (le) (rate(ticket_lab_http_request_duration_seconds_bucket{outcome="success"}[10s])))
+          > 0.09
+        for: 2s
+        labels:
+          severity: warning
+          job: ticket-lab
+        annotations:
+          summary: Successful response p95 exceeds the local 90ms budget
+          description: Budget frozen from the recorded baseline before fault injection; no production SLO claim.
+      - alert: TicketLabUnavailable
+        expr: up{job="ticket-lab"} == 0
+        for: 2s
+        labels:
+          severity: warning
+        annotations:
+          summary: Prometheus cannot scrape the API
+          description: Check the API process and local scrape connectivity before interpreting missing request metrics.

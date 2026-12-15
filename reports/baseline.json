@@ -1,0 +1,131 @@
+{
+  "started_at_utc": "2026-12-14T21:47:33.864532+00:00",
+  "ended_at_utc": "2026-12-14T21:47:38.871180+00:00",
+  "actual_duration_seconds": 5.006520700000692,
+  "parameters": {
+    "url": "http://127.0.0.1:8000",
+    "acara_id": 900003,
+    "duration_seconds": 5.0,
+    "concurrency": 4,
+    "timeout_seconds": 3.0,
+    "mix": "Each worker alternates GET /acara then POST /pesanan; no retries.",
+    "max_attempts": 100000
+  },
+  "operation_limit_reached": false,
+  "success_ratio_denominator": "All attempts, including business rejections, timeouts, connection errors, server errors, and unexpected responses.",
+  "latency_method": "Exact nearest-rank percentiles of all successful attempts; failures excluded from latency only.",
+  "baseline_eligible": true,
+  "operations": [
+    {
+      "method": "GET",
+      "route": "/acara",
+      "attempts": 672,
+      "successes": 672,
+      "timeout": 0,
+      "connection_error": 0,
+      "server_error": 0,
+      "business_rejection": 0,
+      "unexpected_response": 0,
+      "success_ratio": 1.0,
+      "successful_latency_seconds": {
+        "sample_count": 672,
+        "p50": 0.010801299999002367,
+        "p95": 0.01702690002275631,
+        "p99": 0.020319200004450977
+      }
+    },
+    {
+      "method": "POST",
+      "route": "/pesanan",
+      "attempts": 670,
+      "successes": 670,
+      "timeout": 0,
+      "connection_error": 0,
+      "server_error": 0,
+      "business_rejection": 0,
+      "unexpected_response": 0,
+      "success_ratio": 1.0,
+      "successful_latency_seconds": {
+        "sample_count": 670,
+        "p50": 0.016360400011762977,
+        "p95": 0.024578699958510697,
+        "p99": 0.031802000012248755
+      }
+    }
+  ],
+  "totals": {
+    "attempts": 1342,
+    "successes": 1342,
+    "timeout": 0,
+    "connection_error": 0,
+    "server_error": 0,
+    "business_rejection": 0,
+    "unexpected_response": 0,
+    "success_ratio": 1.0,
+    "successful_latency_seconds": {
+      "sample_count": 1342,
+      "p50": 0.014248999999836087,
+      "p95": 0.022202399966772646,
+      "p99": 0.029088700015563518
+    }
+  },
+  "metadata": {
+    "machine": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu": "13th Gen Intel(R) Core(TM) i7-13700H",
+      "host_memory_bytes": 16890519552
+    },
+    "docker": {
+      "engine_version": "29.10.1",
+      "logical_cpus": 20,
+      "memory_bytes": 8181673984
+    },
+    "images": [
+      {
+        "tag": "ticket-lab:dev",
+        "id": "sha256:181a5a484ba591680edac47efa830497dc92a280398f0cf75299b7b250ba78ea"
+      },
+      {
+        "tag": "postgres:17",
+        "id": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+      },
+      {
+        "tag": "prom/prometheus:v3.17.0",
+        "id": "sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c"
+      },
+      {
+        "tag": "prom/alertmanager:v0.35.1",
+        "id": "sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36"
+      },
+      {
+        "tag": "grafana/grafana:13.4.0",
+        "id": "sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2"
+      }
+    ],
+    "source_sha256": {
+      "src/ticket_lab/main.py": "4182ce4101e879d6167900b4f9a4187a97db25b856a5439197928aa993d83e42",
+      "src/ticket_lab/db.py": "f33ad8acb59c478260cecbeb240ab15ac8e2089aa27c3e614a5c0c97cac8cd36",
+      "src/ticket_lab/telemetry.py": "6ab2c6a8e8024e414c773ab9f0cb52278e33283051e088d420761b5e065df6b5",
+      "src/ticket_lab/logging.json": "cdd9ab74ed391ccc83b6a86e36ee546ae5c2b578ad72cbef404dd97b1b41db5f",
+      "Dockerfile": "89ca6eff83dd45b218d06fc3b5c49b8fb1aeaddb5748d46f842464b64f35f2f4",
+      "uv.lock": "390b47775cbe8561d89531cad6f2022f11a3ceb3fe570526667a0a457f1a7163",
+      "compose.yaml": "a1656ea317657801f8cb7f32cee37644cbe06f2a219b6a8f47b97ec0323ffdd9"
+    },
+    "dataset_before": {
+      "acara_rows": 2,
+      "pesanan_rows": 2,
+      "database_bytes": 7911091,
+      "baseline_acara_id": 900003,
+      "baseline_capacity": 100000,
+      "baseline_tickets_sold": 0
+    },
+    "conditions": {
+      "scope": "local closed-loop experiment, not production availability",
+      "api_workers": 1,
+      "monitoring_scrape_seconds": 1,
+      "other_activity": "Local Docker Desktop and editor/browser; no claim of an otherwise idle machine",
+      "warmup": "HTTP /acara and successful Prometheus scrape before measured run",
+      "baseline_source_commit_parent": "0b466a86ced739a01bdeb656011b2b6790653d20"
+    }
+  }
+}

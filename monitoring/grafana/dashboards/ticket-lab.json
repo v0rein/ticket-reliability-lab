@@ -1,0 +1,228 @@
+{
+  "id": null,
+  "uid": "ticket-lab",
+  "title": "Ticket Reliability Lab",
+  "description": "Operator view of server-observed request impact for the Ticket Reliability Lab. Client timeout and network failures are visible only in the baseline runner JSON report. No data is not evidence of health; run the workload and check the Prometheus scrape before interpreting empty panels.",
+  "tags": ["local"],
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "time": { "from": "now-15m", "to": "now" },
+  "timepicker": {},
+  "editable": false,
+  "graphTooltip": 0,
+  "links": [],
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": { "type": "grafana", "uid": "-- Grafana --" },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Server response success (%)",
+      "description": "Server-response-only ratio: successful 2xx responses / all server responses (2xx, 5xx, and unexpected 3xx). Redirects and other unexpected replies count as unsuccessful. Known business rejections (routed 404/409) and other 4xx are excluded. Client timeout and network failures are not observable in server metrics; use the baseline runner JSON report for the client-attempt denominator. Empty data means no observations or scrape, not 100% success.",
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "h": 10, "w": 16, "x": 0, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "color": { "mode": "fixed", "fixedColor": "#2E7D32" },
+          "custom": { "drawStyle": "line", "lineInterpolation": "smooth", "lineWidth": 2, "fillOpacity": 12, "showPoints": "never", "spanNulls": false }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "single", "sort": "none" }
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "editorMode": "code",
+          "expr": "100 * sum(rate(ticket_lab_http_requests_total{outcome=\"success\"}[5m])) / sum(rate(ticket_lab_http_requests_total{outcome=~\"success|server_error|unexpected_response\"}[5m]))",
+          "legendFormat": "successful server responses",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "transparent": false
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Successful response latency",
+      "description": "Request duration histogram includes successful (2xx) responses only. Quantiles describe observed server response time; client timeouts and connection failures are not included. No samples produce no line.",
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "h": 10, "w": 8, "x": 16, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "custom": { "drawStyle": "line", "lineInterpolation": "smooth", "lineWidth": 2, "fillOpacity": 0, "showPoints": "never", "spanNulls": false }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "p50" },
+            "properties": [
+              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#2E7D32" } },
+              { "id": "custom.lineWidth", "value": 2 },
+              { "id": "custom.lineStyle", "value": { "fill": "solid" } }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "p95" },
+            "properties": [
+              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#B36B00" } },
+              { "id": "custom.lineWidth", "value": 2 },
+              { "id": "custom.lineStyle", "value": { "fill": "dash", "dash": [8, 4] } }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "p99" },
+            "properties": [
+              { "id": "color", "value": { "mode": "fixed", "fixedColor": "#3478C0" } },
+              { "id": "custom.lineWidth", "value": 2 },
+              { "id": "custom.lineStyle", "value": { "fill": "dash", "dash": [2, 4] } }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "multi", "sort": "none" }
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "editorMode": "code",
+          "expr": "histogram_quantile(0.50, sum by (le) (rate(ticket_lab_http_request_duration_seconds_bucket{outcome=\"success\"}[5m])))",
+          "legendFormat": "p50",
+          "range": true,
+          "refId": "A"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "editorMode": "code",
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(ticket_lab_http_request_duration_seconds_bucket{outcome=\"success\"}[5m])))",
+          "legendFormat": "p95",
+          "range": true,
+          "refId": "B"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "editorMode": "code",
+          "expr": "histogram_quantile(0.99, sum by (le) (rate(ticket_lab_http_request_duration_seconds_bucket{outcome=\"success\"}[5m])))",
+          "legendFormat": "p99",
+          "range": true,
+          "refId": "C"
+        }
+      ],
+      "transparent": false
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Database errors / second",
+      "description": "Rate of database errors counted by the API. Empty data means there is no sampled series or scrape; it does not assert zero errors.",
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 10 },
+      "fieldConfig": {
+        "defaults": { "unit": "reqps", "color": { "mode": "fixed", "fixedColor": "#C43C39" }, "custom": { "drawStyle": "line", "lineWidth": 2, "fillOpacity": 8, "showPoints": "never", "spanNulls": false } },
+        "overrides": []
+      },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom", "showLegend": false }, "tooltip": { "mode": "single", "sort": "none" } },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "editorMode": "code",
+          "expr": "rate(ticket_lab_database_errors_total[5m])",
+          "legendFormat": "database errors/s",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "transparent": false
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "HTTP request rate by outcome",
+      "description": "Server-observed HTTP requests per second, separated by outcome. Client timeout and network failures have no server request series and must be read from baseline runner JSON.",
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 10 },
+      "fieldConfig": {
+        "defaults": { "unit": "reqps", "custom": { "drawStyle": "line", "lineWidth": 2, "fillOpacity": 8, "showPoints": "never", "spanNulls": false } },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "success" },
+            "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "#2E7D32" } }]
+          },
+          {
+            "matcher": { "id": "byName", "options": "server_error" },
+            "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "#C43C39" } }]
+          },
+          {
+            "matcher": { "id": "byName", "options": "business_rejection" },
+            "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "#B36B00" } }]
+          },
+          {
+            "matcher": { "id": "byName", "options": "invalid_request" },
+            "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "#72777F" } }]
+          },
+          {
+            "matcher": { "id": "byName", "options": "unexpected_response" },
+            "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "#8A63B8" } }]
+          }
+        ]
+      },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "none" } },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "editorMode": "code",
+          "expr": "sum by (outcome) (rate(ticket_lab_http_requests_total[5m]))",
+          "legendFormat": "{{outcome}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "transparent": false
+    },
+    {
+      "id": 5,
+      "type": "table",
+      "title": "Firing Prometheus alerts",
+      "description": "Raw active firing alert series from Prometheus. An empty table means no firing ALERTS series is currently returned; check Prometheus scrape and rule evaluation if expected alerts are absent.",
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 10 },
+      "fieldConfig": { "defaults": {}, "overrides": [] },
+      "options": { "showHeader": true, "cellHeight": "sm", "footer": { "show": false, "reducer": ["lastNotNull"], "countRows": false, "fields": "" } },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "editorMode": "code",
+          "expr": "ALERTS{alertstate=\"firing\"}",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "{{alertname}}",
+          "refId": "A"
+        }
+      ],
+      "transparent": false
+    }
+  ],
+  "liveNow": false,
+  "weekStart": ""
+}

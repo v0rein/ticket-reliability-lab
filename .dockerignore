@@ -1,4 +1,6 @@
 .git
+.impeccable
+reports
 .scratch
 .venv
 **/__pycache__

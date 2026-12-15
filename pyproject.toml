@@ -10,6 +10,7 @@ dependencies = [
     "fastapi",
     "uvicorn",
     "psycopg[binary]",
+    "prometheus-client",
 ]
 
 [dependency-groups]
@@ -28,10 +29,10 @@ testpaths = ["tests"]
 
 [tool.mypy]
 python_version = "3.13"
-files = ["src"]
+files = ["src", "scripts"]
 strict = true
 
 [tool.ruff]
 target-version = "py313"
 src = ["src", "tests"]
-include = ["src/**/*.py", "tests/**/*.py"]
+include = ["src/**/*.py", "scripts/**/*.py", "tests/**/*.py"]

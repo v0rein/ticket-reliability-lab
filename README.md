@@ -1,11 +1,11 @@
 # Ticket Reliability Lab
 
-API pemesanan tiket untuk eksperimen DevSecOps/SRE lokal. Implementasi saat ini mencakup daftar Acara, pembuatan/pembacaan Pesanan yang atomik dan idempoten, serta pemeriksaan kesiapan. Observability dan eksperimen reliability berikutnya belum tersedia.
+API pemesanan tiket untuk eksperimen DevSecOps/SRE lokal. Implementasi saat ini mencakup Acara/Pesanan yang atomik dan idempoten, metrics, log JSON, dashboard, serta baseline beban lokal. CI keamanan dan eksperimen rilis/rollback lengkap berada pada tiket berikutnya.
 
 ## Prasyarat
 
 - Docker Desktop dengan Linux containers dan Docker Compose v2; daemon harus berjalan.
-- Port lokal 8000 tersedia. API hanya dipublikasikan ke `127.0.0.1`; PostgreSQL tidak membuka port host.
+- Port lokal 8000, 3000, 9090, dan 9093 tersedia. Semua port host hanya dipublikasikan ke `127.0.0.1`; PostgreSQL tidak membuka port host.
 - Untuk tooling Python di host: Python 3.13 dan uv. Dependency dikunci dalam `uv.lock`; Docker menggunakan uv 0.9.8.
 
 Tidak memerlukan cloud atau kredensial eksternal. Build pertama memerlukan internet untuk image dan dependency. Kredensial PostgreSQL dalam Compose hanya untuk lab lokal, bukan deployment produksi.
@@ -95,6 +95,56 @@ docker compose down
 
 Perintah tersebut menghentikan dan menghapus container/network proyek, tetapi mempertahankan named volume. Menjalankan setup lagi memakai data yang sama. **Jangan menambahkan `--volumes` atau `-v` kecuali memang ingin menghapus seluruh data lab.**
 
+## Observability lokal
+
+`docker compose up --build --wait` juga menjalankan:
+
+- Grafana: `http://127.0.0.1:3000/d/ticket-lab/` dengan dashboard terprovisi dan akses lokal anonim sebagai Viewer.
+- Prometheus: `http://127.0.0.1:9090/`, scrape setiap satu detik.
+- Alertmanager: `http://127.0.0.1:9093/`, penerimaan alert melalui UI/API lokal. Tidak ada pengiriman email atau Slack.
+- Metrics aplikasi: `http://127.0.0.1:8000/metrics`.
+- Log JSON: `docker compose logs --no-log-prefix api`.
+
+Dashboard memakai komponen Grafana bawaan: keberhasilan respons server, latency sukses p50/p95/p99, error database, traffic per outcome, dan alert aktif. Gunakan time picker dan refresh Grafana; data kosong berarti belum ada observasi atau scrape bermasalah, bukan layanan sehat.
+
+Rasio dashboard adalah keberhasilan respons server, dengan 3xx/5xx sebagai kegagalan dan penolakan bisnis/input tidak sah dipisahkan. **Timeout atau koneksi gagal pada klien hanya terhitung lengkap dalam laporan beban**, bukan rasio respons server. Histogram dashboard memperkirakan quantile dari bucket; laporan beban memakai percentile nearest-rank dari latency klien yang sukses.
+
+Label metrics hanya method terbatas, template route, dan outcome tetap. Path UUID mentah, query, header, body, identitas Pesanan, dan kunci idempotensi tidak menjadi label atau log request. Error database tercatat sebagai event tersanitasi tanpa pesan exception. Log sistem Uvicorn hanya menyimpan metadata, bukan traceback yang mungkin sensitif. In-process metrics membutuhkan satu worker, sesuai Compose; jangan menambah worker tanpa strategi agregasi.
+
+Prometheus menyimpan riwayat lokal dua jam selama container hidup. Dashboard diprovisi ulang dari konfigurasi; `down` tidak mempertahankan riwayat metrics atau perubahan UI Grafana. Volume PostgreSQL tetap dipertahankan.
+
+Versi monitoring dipatok dari rilis upstream: [Prometheus 3.17.0](https://github.com/prometheus/prometheus/releases/tag/v3.17.0), [Alertmanager 0.35.1](https://github.com/prometheus/alertmanager/releases/tag/v0.35.1), dan [Grafana 13.4.0](https://github.com/grafana/grafana/releases/tag/v13.4.0). Ini bukan klaim bahwa image sudah diaudit keamanan.
+
+## Baseline dan target eksperimen
+
+Tooling beban berjalan dari host dengan dependency development:
+
+```sh
+uv sync --frozen
+```
+
+Siapkan Acara khusus berkapasitas besar; jangan menggunakan Acara demo kecil atau mereset penjualan agar hasil terlihat sehat. Contoh Acara lab yang terpisah:
+
+```sh
+docker compose exec -T postgres psql -U ticket_lab -d ticket_lab -v ON_ERROR_STOP=1 -c "INSERT INTO acara (id, nama, kapasitas_tiket) VALUES (900003, 'Baseline Lokal', 100000) ON CONFLICT (id) DO NOTHING"
+```
+
+Pastikan sisa kapasitas masih cukup sebelum pengukuran ulang. Buat direktori output jika belum ada, lalu jalankan beban singkat:
+
+```sh
+uv run --frozen python scripts/baseline.py --url http://127.0.0.1:8000 --acara-id 900003 --duration 5 --concurrency 4 --timeout 3 --output reports/baseline.json --metadata reports/environment.json
+```
+
+`reports/environment.json` menyimpan hanya informasi mesin, resource Docker, identitas image, jumlah data awal, dan kondisi pengujian yang tidak sensitif. Sesuaikan metadata saat lingkungan berubah. File output diganti saat menjalankan ulang; simpan hasil sebelumnya dengan nama lain jika masih diperlukan sebagai bukti.
+
+Setiap worker memakai koneksi HTTP persisten, bergantian `GET /acara` dan `POST /pesanan`, dengan kunci baru untuk tiap pemesanan dan tanpa retry otomatis. Durasi aktual mencakup request yang masih berjalan setelah batas penjadwalan. Maksimum 100.000 percobaan; semua hasil tetap masuk laporan.
+
+Rasio keberhasilan klien memakai seluruh percobaan valid sebagai denominator, termasuk timeout, koneksi gagal, error server, penolakan bisnis, dan respons tak sesuai kontrak. Penolakan bisnis dilaporkan terpisah dan membuat baseline tidak layak. `baseline_eligible` juga membutuhkan kedua operasi berhasil, seluruh percobaan sukses, dan batas percobaan tidak terlampaui. Gagal baseline bukan alasan menyembunyikan hasil atau mengubah target setelah insiden.
+
+`reports/baseline.json` adalah hasil pengukuran, `reports/targets.json` membekukan target dan kriteria sehat beserta hash baseline sebelum fault injection, dan `reports/alert-proof.json` mencatat bukti alert serta pemulihan. Nilainya hanya berlaku untuk mesin, traffic, dan jendela lokal yang dicatat; bukan uptime produksi/bulanan.
+
+Untuk mengulang proof singkat: pastikan baseline/target sudah tersimpan dan aturan Prometheus sudah dimuat, jalankan traffic valid, catat waktu UTC, hentikan PostgreSQL, lalu amati alert firing di API Prometheus dan Alertmanager. Selalu hidupkan PostgreSQL kembali, periksa `/readyz`, jalankan traffic sehat sesuai target, dan tunggu alert resolved. Catat waktu mulai gangguan, firing pertama yang teramati, penerimaan Alertmanager, dan konfirmasi sehat; jangan menyamakan waktu awal pending dengan waktu firing. Rincian perintah, kriteria, dan hasil yang benar-benar diamati terdapat dalam `reports/README.md`.
+
 ## Test HTTP dengan PostgreSQL terisolasi
 
 ```sh
@@ -113,6 +163,8 @@ Menjalankan satu file test:
 docker compose -f compose.test.yaml run --rm tests uv run --frozen pytest -q tests/test_acara.py
 docker compose -f compose.test.yaml run --rm tests uv run --frozen pytest -q tests/test_readiness.py
 docker compose -f compose.test.yaml run --rm tests uv run --frozen pytest -q tests/test_pesanan.py
+docker compose -f compose.test.yaml run --rm tests uv run --frozen pytest -q tests/test_telemetry.py
+docker compose -f compose.test.yaml run --rm tests uv run --frozen pytest -q tests/test_baseline.py
 ```
 
 ## Pemeriksaan statis
@@ -120,7 +172,7 @@ docker compose -f compose.test.yaml run --rm tests uv run --frozen pytest -q tes
 ```sh
 uv sync --frozen
 uv run --frozen mypy
-uv run --frozen ruff check src tests
+uv run --frozen ruff check src scripts tests
 ```
 
 Tidak ada target coverage numerik. Fokus test: perilaku HTTP yang terlihat pengguna dengan PostgreSQL nyata. Terminologi domain terdapat dalam `GLOSSARY.md`; issue tetap memakai Markdown lokal.
