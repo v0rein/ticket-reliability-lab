@@ -246,6 +246,11 @@ class Experiment:
         data = scan_path.read_bytes()
         parsed: Any = json.loads(data)
         assert isinstance(parsed, dict), "Trivy report is not a JSON object"
+        assert parsed.get("ArtifactType") == "container_image", "Trivy report is not a container image scan"
+        artifact_name: Any = parsed.get("ArtifactName")
+        assert artifact_name == self.broken_image, (
+            f"Trivy report ArtifactName {artifact_name!r} does not match --broken-image {self.broken_image}"
+        )
         results_any: Any = parsed.get("Results")
         assert isinstance(results_any, list), "Trivy report missing Results list; refusing broken-release proof"
         high = 0
@@ -268,7 +273,7 @@ class Experiment:
         )
         self.report["image_scan"] = {
             "path": str(self.image_scan), "sha256": hashlib.sha256(data).hexdigest(),
-            "high": 0, "critical": 0, "total_findings": total,
+            "artifact_name": artifact_name, "high": 0, "critical": 0, "total_findings": total,
         }
 
     def inspect_images(self) -> None:

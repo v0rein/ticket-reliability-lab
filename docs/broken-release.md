@@ -35,7 +35,7 @@ docker run --rm \
   --format=json --output=/evidence/broken-image-trivy.json
 ```
 
-Jangan melanjutkan bila Trivy menemukan HIGH/CRITICAL. Script proof menghitung `Results[].Vulnerabilities[]` dari JSON tersebut, merekam path, sha256 berkas, jumlah HIGH/CRITICAL, dan total temuan, lalu gagal sebelum operasi Docker bila HIGH atau CRITICAL bukan nol. Gitleaks tetap dijalankan sebagai scan workspace oleh job security CI; proof lokal ini tidak menggantikannya.
+Jangan melanjutkan bila Trivy menemukan HIGH/CRITICAL. Script proof menghitung `Results[].Vulnerabilities[]` dari JSON tersebut, merekam path, sha256 berkas, `ArtifactName` yang harus sama dengan `--broken-image`, jumlah HIGH/CRITICAL, dan total temuan, lalu gagal sebelum operasi Docker bila HIGH atau CRITICAL bukan nol. Gitleaks tetap dijalankan sebagai scan workspace oleh job security CI; proof lokal ini tidak menggantikannya.
 
 ## Menjalankan proof
 
