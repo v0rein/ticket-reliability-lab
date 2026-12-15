@@ -27,6 +27,10 @@ def now() -> str:
     return datetime.now(UTC).isoformat()
 
 
+def progress(message: str) -> None:
+    print(f"[{now()}] {message}", file=sys.stderr, flush=True)
+
+
 def image_argument(value: str) -> str:
     if not re.fullmatch(r"ghcr\.io/v0rein/ticket-reliability-lab@sha256:[0-9a-f]{64}", value):
         raise argparse.ArgumentTypeError("Use a canonical GHCR sha256 image")
@@ -331,9 +335,11 @@ class Experiment:
         assert not self.dc("ps", "-a", "-q").strip(), "Generated project already exists"
         self.owned = True
         self.save()
+        progress(f"validated scan and labels; broken image {self.broken_image}")
         self.dc("up", "-d", "--wait", "postgres")
         self.dc("run", "--rm", "--no-deps", "bootstrap")
         self.dc("up", "-d", "--wait", "api", "prometheus", "alertmanager")
+        progress(f"isolated stack ready at 127.0.0.1:{self.api_port} (project {self.project})")
         self.report["database_before"] = self.database()
         self.dc("exec", "-T", "postgres", "psql", "-U", "ticket_lab", "-d", "ticket_lab", "-v", "ON_ERROR_STOP=1", "-c",
                 "INSERT INTO acara (id,nama,kapasitas_tiket) VALUES (900008,'Broken Release Load',100000),(900009,'Broken Release Correctness',2)")
@@ -343,6 +349,11 @@ class Experiment:
         self.report["baseline"] = baseline_report
         self.save()
         self.healthy(baseline_report)
+        baseline_totals: Any = baseline_report["totals"]
+        progress(
+            f"baseline traffic healthy: {baseline_totals['successes']}/{baseline_totals['attempts']} attempts, "
+            f"p95 {baseline_totals['successful_latency_seconds']['p95'] * 1000:.1f} ms"
+        )
         targets_response = self.client.get(self.prom + "/api/v1/targets")
         targets_response.raise_for_status()
         assert any(t["health"] == "up" for t in targets_response.json()["data"]["activeTargets"])
@@ -380,7 +391,14 @@ class Experiment:
                 assert self.request("POST", "/pesanan", 503, acara_id=900009, key="during-broken-release") == {"detail": "controlled_broken_release"}
                 assert self.request("GET", "/readyz", 200) == {"status": "ready"}
                 assert self.request("GET", f"/pesanan/{before_order['id']}", 200) == before_order
+                progress("controlled fault active: POST /pesanan -> 503 controlled_broken_release; /readyz 200; prior Pesanan intact")
                 self.wait_alerts(True)
+                detection_now: Any = self.report["detection"]
+                progress(
+                    "TicketLabRequestFailures firing: "
+                    f"Prometheus {detection_now['prometheus']['seconds']:.2f}s, "
+                    f"Alertmanager {detection_now['alertmanager']['seconds']:.2f}s after broken deploy"
+                )
                 metrics_during_response = self.client.get(self.api + "/metrics")
                 metrics_during_response.raise_for_status()
                 self.report["metrics_during"] = metrics_during_response.text
@@ -391,6 +409,10 @@ class Experiment:
                 self.save()
         incident_totals_any: Any = self.report["incident_traffic"]["totals"]
         assert incident_totals_any["server_error"] > 0, "Incident traffic observed no server_error POST"
+        progress(
+            f"incident traffic: {incident_totals_any['successes']}/{incident_totals_any['attempts']} success, "
+            f"server_error {incident_totals_any['server_error']}, connection_error {incident_totals_any['connection_error']}"
+        )
         self.report["rollback_requested_at"] = now()
         rollback_requested_clock = time.monotonic()
         rollback_exit, rollback_payload = self.deploy_helper(self.good_image, experiment=False)
@@ -408,6 +430,7 @@ class Experiment:
         assert rollback_after.get("image_id") == self.good_image_id
         self.broken_active = False
         self.save()
+        progress(f"explicit rollback to good image completed in {self.report['rollback_seconds']:.2f}s")
         assert self.request("GET", "/readyz", 200) == {"status": "ready"}
         assert self.request("GET", f"/pesanan/{before_order['id']}", 200) == before_order
         assert self.request("POST", "/pesanan", 200, acara_id=900009, key="before-broken-release") == before_order
@@ -416,12 +439,18 @@ class Experiment:
         assert self.request("GET", f"/pesanan/{during_order['id']}", 200) == during_order
         assert before_order["id"] != during_order["id"]
         assert self.request("POST", "/pesanan", 409, acara_id=900009, key="third-broken-release") == {"detail": "kapasitas_habis"}
+        progress("post-rollback data checks: prior Pesanan readable and replay 200; new key 201; capacity 2 full -> third 409")
         recovery_report: dict[str, Any] = self.workload(2, "recovery")
         self.report["recovery"] = recovery_report
         self.healthy(recovery_report)
         self.report["resolved"] = self.wait_alerts(False)
         healthy_clock = time.monotonic()
         self.report["healthy_at"] = now()
+        recovery_totals: Any = recovery_report["totals"]
+        progress(
+            f"healthy after rollback in {time.monotonic() - rollback_completed_clock:.2f}s: "
+            f"recovery {recovery_totals['successes']}/{recovery_totals['attempts']} attempts, alerts resolved"
+        )
         detection_any: Any = self.report["detection"]
         assert isinstance(detection_any, dict) and len(detection_any) == 2
         detection_seconds_values: list[float] = []
@@ -435,6 +464,11 @@ class Experiment:
         self.report["time_to_healthy_from_fault_seconds"] = healthy_clock - self.fault_clock
         self.save()
         self.reconcile()
+        reconciled: Any = self.report["reconciliation"]
+        progress(
+            f"reconciled {len(reconciled['entries'])} uncertain POSTs: each key one row, new orders {reconciled['new_orders']}, "
+            f"sold/orders {reconciled['before']['orders']} -> {reconciled['after']['orders']}"
+        )
         self.report["database_after"] = self.database()
         assert self.report["database_after"] == self.report["database_before"]
         post_cleanup_report: dict[str, Any] = self.workload(2, "cleanup")
@@ -484,6 +518,7 @@ class Experiment:
                     inspected: dict[str, Any] = inspected_any[0]
                     assert inspected["Name"] == volume
                 self.report["cleanup"] = {"at": now(), "containers_stopped": True, "volume_deleted": False, "volumes": volumes}
+                progress(f"cleanup: containers stopped; PostgreSQL volume retained ({', '.join(volumes) or 'none'})")
         finally:
             self.client.close()
 

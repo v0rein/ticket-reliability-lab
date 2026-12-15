@@ -42,6 +42,10 @@ gh run view RUN_ID --log-failed
 
 Ganti RUN_ID dengan angka run yang ingin diperiksa. Exit nonzero untuk eksperimen penolakan memang diharapkan; itu bukan alasan mengabaikan kegagalan run normal.
 
+## Bukti run aktual
+
+Ringkasan yang diamati pada 2026-12-15 UTC beserta tautan dan penyebab penolakan ada di [reports/ci-evidence.md](../reports/ci-evidence.md). Run normal lulus terbaru: [49470259198](https://github.com/v0rein/ticket-reliability-lab/actions/runs/49470259198) (quality/security/release sukses, image digest `84abb90f…6f450`, revisi `fede5e15…`). Dua run `workflow_dispatch` terpisah ditolak oleh pemeriksaan yang dimaksud: [49468170331](https://github.com/v0rein/ticket-reliability-lab/actions/runs/49468170331) (`security_fixture=secret`, Gitleaks `leaks found: 1`) dan [49468170429](https://github.com/v0rein/ticket-reliability-lab/actions/runs/49468170429) (`security_fixture=dependency`, Trivy keluar `1` untuk `Django==2.2.0`); keduanya melewati quality, gagal di security, dan tidak menjalankan release. Log/summary mentah ada pada run GitHub Actions; ringkasan repo ini tidak menggantikan `gh run view` untuk run baru.
+
 ## Bukti dan perubahan database advisori
 
 Log dan job summary merekam commit, jenis fixture, status tiap gerbang, versi scanner, temuan yang disanitasi, dan metadata database Trivy bila scanner sudah mengunduhnya. Secret/Match mentah tidak dicetak dalam ringkasan. Jika suatu tahap tidak berjalan, summary menyatakannya, bukan mengklaim scanner lulus.

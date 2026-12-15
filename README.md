@@ -1,6 +1,8 @@
 # Ticket Reliability Lab
 
-API pemesanan tiket untuk eksperimen DevSecOps/SRE lokal. Implementasi mencakup Acara/Pesanan yang atomik dan idempoten, observability/baseline lokal, CI keamanan, serta deployment dan rollback API dengan image rilis beridentitas tetap. Eksperimen insiden rilis rusak lengkap berada pada tiket berikutnya.
+API pemesanan tiket untuk eksperimen DevSecOps/SRE lokal. Implementasi mencakup Acara/Pesanan yang atomik dan idempoten, observability/baseline lokal, CI keamanan, deployment dan rollback API beridentitas digest, eksperimen gangguan PostgreSQL, serta eksperimen rilis rusak terkontrol dengan deteksi alert dan rollback. Semua eksperimen berjalan lokal dan terisolasi, bukan klaim uptime produksi.
+
+Panduan reviewer dan indeks bukti: [docs/portfolio.md](docs/portfolio.md). Bukti JSON dan catatan eksekusi ada di [reports/README.md](reports/README.md), run CI di [reports/ci-evidence.md](reports/ci-evidence.md), postmortem insiden rilis rusak di [docs/postmortem-broken-release.md](docs/postmortem-broken-release.md), rekaman demo di [docs/demo.md](docs/demo.md), dan hasil verifikasi panduan akhir di [reports/verification.md](reports/verification.md).
 
 ## Prasyarat
 
@@ -184,7 +186,7 @@ uv run --frozen python scripts/prove_broken_release.py \
   --output reports/broken-release.json
 ```
 
-Laporan mencatat dampak request, waktu deteksi alert, durasi rollback, waktu layanan sehat kembali, retry Pesanan tanpa duplikasi, dan identitas volume database yang dipertahankan.
+Laporan mencatat dampak request, waktu deteksi alert, durasi rollback, waktu layanan sehat kembali, retry Pesanan tanpa duplikasi, dan identitas volume database yang dipertahankan. Rekaman eksekusi nyata dan cara memutarnya ada di [docs/demo.md](docs/demo.md) (`docs/demo/broken-release.cast`); analisis dampak, timeline, penyebab, pemulihan, dan pencegahan ada di [postmortem](docs/postmortem-broken-release.md). Ringkasan angka aktual dan indeks seluruh bukti ada di [docs/portfolio.md](docs/portfolio.md) dan [reports/README.md](reports/README.md).
 
 ## Test HTTP dengan PostgreSQL terisolasi
 
@@ -206,6 +208,7 @@ docker compose -f compose.test.yaml run --rm tests uv run --frozen pytest -q tes
 docker compose -f compose.test.yaml run --rm tests uv run --frozen pytest -q tests/test_pesanan.py
 docker compose -f compose.test.yaml run --rm tests uv run --frozen pytest -q tests/test_telemetry.py
 docker compose -f compose.test.yaml run --rm tests uv run --frozen pytest -q tests/test_baseline.py
+docker compose -f compose.test.yaml run --rm tests uv run --frozen pytest -q tests/test_broken_release.py
 ```
 
 ## Pemeriksaan statis

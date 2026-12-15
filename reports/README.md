@@ -1,6 +1,6 @@
 # Baseline lokal dan proof alert
 
-Semua hasil di sini berasal dari traffic HTTP dan layanan monitoring lokal yang berjalan, bukan uptime produksi atau proyeksi bulanan. File JSON adalah bukti utama; pembulatan di tabel hanya untuk dibaca manusia.
+Semua hasil di sini berasal dari traffic HTTP dan layanan monitoring lokal yang berjalan, bukan uptime produksi atau proyeksi bulanan. File JSON adalah bukti utama; pembulatan di tabel hanya untuk dibaca manusia. Indeks lengkap ada di [panduan portofolio](../docs/portfolio.md); interpretasi insiden rilis rusak ada di [postmortem](../docs/postmortem-broken-release.md), rekaman nyatanya di [docs/demo.md](../docs/demo.md), dan hasil eksekusi ulang panduan akhir di [verification.md](verification.md).
 
 ## Lingkungan dan sumber bukti
 
@@ -95,7 +95,7 @@ Traffic proof mencatat 242 respons sukses dan 20 error server, tanpa timeout, ko
 
 6. Bandingkan hasil dengan target yang sudah dibekukan, lalu periksa kedua API alert sampai clear, maksimal 30 detik. Recovery memerlukan traffic sehat dan alert resolved, bukan sekadar database hidup atau traffic berhenti. Simpan hasil gagal apa adanya.
 
-Waktu deteksi/pemulihan pengulangan boleh berbeda. Proof ini menguji jalur alert singkat; investigasi database dan rollback rilis yang lengkap tetap berada pada tiket 06 dan 07.
+Waktu deteksi/pemulihan pengulangan boleh berbeda. Proof ini menguji jalur alert singkat; investigasi database dan rollback rilis lengkap tercatat pada bagian eksperimen di bawah serta [docs/database-outage.md](../docs/database-outage.md) dan [docs/broken-release.md](../docs/broken-release.md).
 
 ## Proof deployment dan rollback API
 
@@ -106,3 +106,31 @@ Proof memakai dua image CI dengan kode API/skema yang sama. Ini membuktikan perg
 ## Eksperimen PostgreSQL terputus
 
 `database-outage.json` mencatat baseline image saat eksperimen, target yang dibekukan sebelum fault, traffic klien, metrics/log/alert nyata, waktu deteksi/pemulihan, dan pemeriksaan Pesanan/retry setelah pemulihan. Pengulangan dan batas cleanup terdapat di [runbook database terputus](../docs/database-outage.md). Bukti ini terpisah dari proof alert awal dan tidak menimpa baseline historis.
+
+Hasil aktual run final 2026-12-15 UTC: 3.000 percobaan valid, 2.934 sukses, 58 `server_error`, 8 timeout; alert teramati 8,17 detik setelah PostgreSQL berhenti; pemulihan lengkap termasuk traffic sehat dan alert resolved 48,06 detik; 33 POST tidak pasti direkonsiliasi menjadi tepat satu Pesanan per kunci (terjual/Pesanan 1.764 → 1.797); container dihentikan dengan `volume_deleted: false`.
+
+## Eksperimen rilis rusak
+
+`broken-release.json` adalah output final `scripts/prove_broken_release.py` yang juga direkam di [docs/demo/broken-release.cast](../docs/demo/broken-release.cast). Image baik yang dipakai adalah digest CI `ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450` (revisi `fede5e15…`); image rusak adalah ID lokal `sha256:7ebd15f9dd4f716f512d9b23cc85ab1a3226d39072ea1a3991f65edd44534d66` berlabel `io.ticket-lab.experiment=broken-release`, bukan image CI. Scan Trivy image rusak: 0 HIGH, 0 CRITICAL, 0 temuan; `ArtifactName` laporan scan cocok dengan ID image rusak.
+
+- Lingkungan/proyek: proyek Compose terisolasi `ticket-lab-broken-proof-711d1bd84b9d47a2860ab417435ae622`, port loopback acak, satu worker API, image monitoring/database terpatok di Compose.
+- Parameter: baseline 5 detik concurrency 4 (Acara `900008` kapasitas 100.000); traffic insiden 25 detik concurrency 2 tanpa retry; recovery/pasca-cleanup 2 detik concurrency 4; timeout 3 detik. Target sehat (≥99% sukses, p95 sukses ≤90 ms, tanpa penolakan bisnis/respons tak sesuai, kedua operasi teramati, alert clear, ready) dibekukan sebelum fault; hash `monitoring/prometheus/alerts.yaml` `2c3934661890…` sama dengan `targets.json` dan eksperimen database.
+- Hasil aktual:
+
+| Ukuran | Hasil |
+| --- | --- |
+| Baseline (5 detik, c4) | 868/868 sukses (100%), p95 40,0 ms |
+| Traffic insiden (25 detik, c2) | 4.958 percobaan: 1.966 sukses (39,65%), 1.847 `server_error`, 1.145 `connection_error`, 0 timeout |
+| Deteksi `TicketLabRequestFailures` | 1,34 detik setelah deploy rusak selesai; teramati di Prometheus firing dan Alertmanager active |
+| Rollback eksplisit ke image baik | selesai 6,83 detik; image sebelum/sesudah dan revisi tercatat di `broken_deploy`/`rollback_deploy` |
+| Waktu sehat | 3,20 detik setelah rollback selesai; 26,55 detik setelah fault mulai; recovery 384/384 sukses, alert clear |
+| Pemeriksaan Pesanan/kapasitas | Pesanan sebelum insiden tetap terbaca dan replay `200` identitas sama; kunci baru `201`; Acara kapasitas 2 penuh → kunci ketiga `409 kapasitas_habis` |
+| Rekonsiliasi | 2.420 POST tidak pasti menjadi tepat satu baris per kunci; Pesanan/terjual 682 → 3.102 (+2.420); audit salah ID = 0 |
+| Database/cleanup | ID database sebelum = sesudah `e578086b…`; container dihentikan, `volume_deleted: false`, volume `ticket-lab-broken-proof-711d…_postgres_data` dipertahankan |
+
+Koneksi gagal pada traffic insiden tercatat agregat bersama penggantian container API dan tidak diklaim semuanya berasal dari route `503`; seluruh percobaan tetap masuk denominator. Pengulangan, persistensi evidence, dan batas cleanup ada di [runbook rilis rusak](../docs/broken-release.md). Angka ini hanya berlaku untuk jendela lokal tersebut, bukan uptime produksi; analisis lengkap ada di [postmortem](../docs/postmortem-broken-release.md).
+
+## Bukti CI dan verifikasi panduan
+
+- [ci-evidence.md](ci-evidence.md) merangkum run GitHub Actions publik yang diamati: run normal lulus ([49470259198](https://github.com/v0rein/ticket-reliability-lab/actions/runs/49470259198)) dengan image digest `84abb90f…6f450`, penolakan fixture secret ([49468170331](https://github.com/v0rein/ticket-reliability-lab/actions/runs/49468170331)) oleh Gitleaks (`leaks found: 1`), dan penolakan fixture dependency ([49468170429](https://github.com/v0rein/ticket-reliability-lab/actions/runs/49468170429)) oleh Trivy. `docs/security-ci.md` menjelaskan kebijakan, pin scanner, biaya/batas GitHub, dan cara mengulang.
+- [verification.md](verification.md) mencatat perintah dan hasil nyata saat menjalankan ulang setup/smoke dari proyek Compose terisolasi memakai panduan akhir, verifikasi dashboard Grafana/aturan alert, baseline singkat, serta test correctness setelah eksperimen. Sumber bukti utama tetap file JSON di direktori ini, bukan angka yang diperkirakan.

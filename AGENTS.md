@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Ticket Reliability Lab is a local DevSecOps/SRE portfolio project. Implemented scope: atomic idempotent Acara/Pesanan API, readiness, HTTP metrics, JSON logs, local monitoring/baseline, gated GitHub Actions/GHCR releases, and explicit API deployment/rollback preserving PostgreSQL data. Full broken-release incident experiments belong to subsequent tickets.
+Ticket Reliability Lab is a local DevSecOps/SRE portfolio project: an atomic idempotent Acara/Pesanan API, readiness, HTTP metrics, JSON logs, local monitoring/baseline, gated GitHub Actions/GHCR releases, explicit API deployment/rollback preserving PostgreSQL data, and isolated database-outage and controlled broken-release experiments. Evidence, postmortem, and a recorded demo live under `reports/` and `docs/`. Results are local loopback measurements, not production uptime or monthly SLOs.
 
 ## Architecture & Data Flow
 
@@ -12,19 +12,22 @@ FastAPI exposes synchronous HTTP handlers backed by PostgreSQL through psycopg. 
 
 A one-shot Compose bootstrap initializes the table and seeds a stable sample ID before the API starts. PostgreSQL owns persistent data in a named volume; application startup itself does not mutate data. Tests use a separate Compose project and disposable databases.
 
+Host proof CLIs create unique Compose projects and loopback ports from `compose.release.yaml` or `compose.database-experiment.yaml`, drive real HTTP traffic, inject real faults, and verify recovery by HTTP plus read-only PostgreSQL audits. The controlled broken image is built locally from a good CI digest, carries `io.ticket-lab.experiment=broken-release`, is scanned before use, and is never published; `scripts/deploy.py` only accepts it with `--experiment-image` on a `ticket-lab-broken-proof-*` project.
+
 ## Key Directories
 
 - `src/ticket_lab/`: HTTP application and database CLI.
-- `tests/`: HTTP integration tests against real, isolated PostgreSQL.
-- `scripts/`: bounded workload and host-side release/proof CLIs; strict typing applies here as well.
-- `monitoring/`: Prometheus scrape/alert rules, Alertmanager, native Grafana provisioning.
-- `reports/`: observed local baseline, frozen experiment targets, environment metadata, and alert proof. Never invent values.
+- `tests/`: HTTP integration tests against real, isolated PostgreSQL, plus broken-release gate/route tests.
+- `scripts/`: bounded workload, deploy CLI, and host-side proof CLIs; strict typing applies here as well.
+- `experiments/`: local broken-release image Dockerfile and route wrapper; not part of the runtime image.
+- `monitoring/`: Prometheus scrape/alert rules, Alertmanager, native Grafana provisioning and dashboard.
+- `reports/`: observed local baseline, frozen targets, environment metadata, alert/deployment/database-outage/broken-release proofs, CI evidence index, and final guide verification. Never invent values.
+- `docs/`: deployment, security CI, database-outage, and broken-release runbooks; portfolio guide, postmortem, demo guide/recording; `docs/agents/` rules.
 - `.scratch/ticket-reliability-lab/`: approved specification and numbered local tickets.
-- `docs/agents/`: issue-tracker, triage-label, and domain-documentation rules.
 
 ## Development Commands
 
-Read `README.md` before starting or stopping containers, especially its data-deletion warning.
+Read `README.md` before starting or stopping containers, especially its data-deletion warning. Full command set and expected outputs are in README and `docs/portfolio.md`.
 
 - Run/build: `docker compose up --build --wait`.
 - Check API: `curl --fail http://127.0.0.1:8000/readyz` and `curl --fail http://127.0.0.1:8000/acara`.
@@ -35,6 +38,10 @@ Read `README.md` before starting or stopping containers, especially its data-del
 - Test: `docker compose -f compose.test.yaml run --rm tests`.
 - Focus one test file: append `uv run --frozen pytest -q tests/test_acara.py` to the test command instead of its default command.
 - Deploy/rollback: follow `docs/deployment.md`, then run `uv run --frozen python scripts/deploy.py "$API_IMAGE"`. The same command with the previous healthy digest performs rollback; no database lifecycle commands run inside it.
+- Deployment proof: `uv run --frozen python scripts/prove_deployment.py --before-image "$A" --candidate-image "$B" --output reports/deployment-proof.json` after checking digests in `docs/deployment.md`.
+- Database-outage proof: `uv run --frozen python scripts/prove_database_outage.py --output reports/database-outage.json`; fault timing, frozen criteria, and cleanup are in `docs/database-outage.md`.
+- Broken-release proof: build/scan the local experiment image per `docs/broken-release.md`, then run `uv run --frozen python scripts/prove_broken_release.py --broken-image "$BROKEN_ID" --image-scan "$SCAN_DIR/broken-image-trivy.json" --output reports/broken-release.json`.
+- Demo cast playback: `asciinema play docs/demo/broken-release.cast` (see `docs/demo.md`).
 
 ## Code Conventions & Common Patterns
 
@@ -44,6 +51,8 @@ Database connections are transaction context managers with connection/statement 
 
 There is no service-layer abstraction, custom DI container, async database stack, or process-local application state. Prefer the existing direct boundary until actual complexity warrants a new seam.
 
+Proof and experiment scripts freeze targets/rules before fault injection, assert fail-closed gates, record actual failures with non-zero exit, and clean up only their own project with `down` without `-v`. Do not inject metrics/logs or alter targets after a fault to make a result pass.
+
 ## Important Files
 
 - `src/ticket_lab/main.py`: Acara/Pesanan models, strict booking input/header validation, atomic booking, HTTP handlers, sanitized database errors.
@@ -51,25 +60,24 @@ There is no service-layer abstraction, custom DI container, async database stack
 - `src/ticket_lab/logging.json`: JSON system logs; raw Uvicorn access logs disabled.
 - `scripts/baseline.py`: closed-loop HTTP workload, client-attempt denominator and success-only latency.
 - `src/ticket_lab/db.py`: connection policy and explicit `init`/`seed` CLI.
-- `compose.yaml`: persistent local runtime, bootstrap, loopback-only API port.
-- `compose.test.yaml`: isolated PostgreSQL and test runner.
-- `compose.release.yaml`: isolated persistent release stack; no source build or monitoring dependency.
-- `scripts/deploy.py`: API-only image replacement, readiness and actual before/after JSONL audit.
-- `scripts/prove_deployment.py`: host Docker/HTTP self-check for image swaps, schema compatibility, Pesanan persistence, and failure recovery.
-- `docs/deployment.md`: operator prerequisites, explicit rollback, data checks, and limits.
-- `scripts/prove_database_outage.py`, `compose.database-experiment.yaml`: isolated real database outage/recovery self-check using HTTP, workload and monitoring APIs.
-- `docs/database-outage.md`: fault timing, frozen healthy criteria, retry correctness and cleanup boundaries.
-- `Dockerfile`: non-root runtime and development/test build targets.
-- `pyproject.toml`, `uv.lock`: Python dependencies and static/test tooling.
+- `compose.yaml`: persistent local runtime, bootstrap, loopback-only API port, monitoring stack.
+- `compose.test.yaml`, `compose.release.yaml`, `compose.database-experiment.yaml`: isolated tests, persistent release stack, and isolated experiment stack.
+- `scripts/deploy.py`: API-only image replacement, digest/label validation, experiment gate, readiness and actual before/after JSONL audit.
+- `scripts/prove_deployment.py`, `scripts/prove_database_outage.py`, `scripts/prove_broken_release.py`: host Docker/HTTP self-checks; broken-release proof binds Trivy `ArtifactName` to the broken image ID.
+- `experiments/Dockerfile.broken`, `experiments/broken_release.py`: local experiment image that wraps only `POST /pesanan`; never published.
+- `monitoring/prometheus/alerts.yaml`, `monitoring/grafana/dashboards/ticket-lab.json`: alert rules and provisioned dashboard used in experiments/evidence.
+- `docs/deployment.md`, `docs/security-ci.md`, `docs/database-outage.md`, `docs/broken-release.md`: operator/CI runbooks with limits and repeat commands.
+- `docs/portfolio.md`, `docs/postmortem-broken-release.md`, `docs/demo.md`, `reports/README.md`, `reports/ci-evidence.md`, `reports/verification.md`: reviewer index, incident analysis, demo recording guide, CI/evidence summaries.
 - `.github/workflows/ci.yml`: read-only quality/security gates, isolated rejection fixtures, trusted-main image publishing.
-- `docs/security-ci.md`: scanner policy, evidence, registry visibility/cost constraints, and digest-based image retrieval.
-- `README.md`: runnable setup, seed, restart, outage, shutdown, and QA instructions.
+- `Dockerfile`, `pyproject.toml`, `uv.lock`: runtime/test build targets, Python dependencies, static/test tooling.
 
 ## Runtime/Tooling Preferences
 
 Use Python 3.13 and a security-patched uv (at least 0.13.4); commit lockfile changes with dependency changes. Docker pins Python 3.13 Alpine and uv 0.13.15 for builder/tests. The non-root runtime contains the installed venv and logging config, without uv, pip, or build caches. Compose uses PostgreSQL 17, local-only credentials, no database host port, and a loopback API port.
 
-GitHub repository: `v0rein/ticket-reliability-lab`; issues remain local Markdown. Use standard hosted Ubuntu runners, not self-hosted or larger runners. Scanner containers and checkout action are pinned. Only the trusted-main release job gets `packages:write`; PR and fixture runs must never publish. Keep fixtures scanned, never suppress HIGH/CRITICAL findings wholesale, and verify images by registry digest plus source revision.
+GitHub repository: `v0rein/ticket-reliability-lab`; issues remain local Markdown. Use standard hosted Ubuntu runners, not self-hosted or larger runners. Scanner containers and checkout action are pinned. Only the trusted-main release job gets `packages:write`; PR and fixture runs must never publish. Keep fixtures scanned, never suppress HIGH/CRITICAL findings wholesale, and verify images by registry digest plus source revision. GitHub Actions/GHCR cost limits and package visibility are documented in `docs/security-ci.md`.
+
+Render host proof scripts without `-O` or `PYTHONOPTIMIZE`; they require assertions active and Docker CLI access on the local engine. Never point experiments or proof scripts at a user project or delete retained volumes.
 
 ## Testing & QA
 
@@ -87,16 +95,4 @@ Release proof runs on the host through the public deploy CLI and HTTP, not insid
 
 Database outage experiments must freeze targets before stopping the owned database, restore that same container on failure paths, and retain client transport errors in workload denominators. Successful recovery requires old Pesanan/replay correctness, bounded healthy traffic, and cleared Prometheus/Alertmanager alerts, not just a running database.
 
-## Agent skills
-
-### Issue tracker
-
-Issues and specs use local Markdown under `.scratch/<feature-slug>/`. See `docs/agents/issue-tracker.md`.
-
-### Triage labels
-
-Use the five default triage roles as local issue status strings. See `docs/agents/triage-labels.md`.
-
-### Domain docs
-
-Single-context: root `GLOSSARY.md` and `docs/adr/`. See `docs/agents/domain.md`.
+Broken-release experiments must use the labelled local experiment image and Trivy report bound to that image ID, freeze targets/rules before fault, and record failure/detection/rollback/healthy/data checks without hiding failed outcomes. Demo recordings are captured from real runs; label controlled faults as experiment behavior, not normal application failures. Preserve historical evidence before rerunning a proof that overwrites a report path.
