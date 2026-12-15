@@ -173,6 +173,19 @@ uv run --frozen python scripts/prove_database_outage.py --output reports/databas
 
 Eksperimen mempertahankan volume dan tidak menargetkan stack development. Hasil gagal tetap dilaporkan; ini bukan restore backup atau jaminan high availability.
 
+## Eksperimen rilis rusak
+
+[Runbook rilis rusak](docs/broken-release.md) membangun image eksperimen lokal dari image baik yang sama, memaksakan `POST /pesanan` menjadi `503` hanya pada image itu, lalu menjalankan traffic, alert, rollback eksplisit, dan pemeriksaan Pesanan. Image rusak diberi label `io.ticket-lab.experiment=broken-release`, tidak dipublish, dan tetap dipindai Trivy sebelum dipakai. `scripts/deploy.py` hanya menerima image ID lokal tersebut dengan `--experiment-image` pada proyek `ticket-lab-broken-proof-*`.
+
+```sh
+uv run --frozen python scripts/prove_broken_release.py \
+  --broken-image "$BROKEN_ID" \
+  --image-scan "$SCAN_DIR/broken-image-trivy.json" \
+  --output reports/broken-release.json
+```
+
+Laporan mencatat dampak request, waktu deteksi alert, durasi rollback, waktu layanan sehat kembali, retry Pesanan tanpa duplikasi, dan identitas volume database yang dipertahankan.
+
 ## Test HTTP dengan PostgreSQL terisolasi
 
 ```sh

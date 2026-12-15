@@ -11,12 +11,16 @@ from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
 IMAGE_PATTERN = re.compile(r"ghcr\.io/v0rein/ticket-reliability-lab@sha256:[0-9a-f]{64}")
+LOCAL_IMAGE_PATTERN = re.compile(r"sha256:[0-9a-f]{64}")
 REVISION_PATTERN = re.compile(r"[0-9a-fA-F]{40}")
 SOURCE = "https://github.com/v0rein/ticket-reliability-lab"
 
 
-def image_argument(value: str) -> str:
-    if not IMAGE_PATTERN.fullmatch(value):
+def image_argument(value: str, experiment_image: bool = False) -> str:
+    if experiment_image:
+        if not LOCAL_IMAGE_PATTERN.fullmatch(value):
+            raise argparse.ArgumentTypeError("experiment IMAGE must be a local sha256:64hex image ID")
+    elif not IMAGE_PATTERN.fullmatch(value):
         raise argparse.ArgumentTypeError("IMAGE must be the canonical GHCR repository with a sha256 digest")
     return value
 
@@ -25,6 +29,13 @@ def project_argument(value: str) -> str:
     if not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", value):
         raise argparse.ArgumentTypeError("project must contain lowercase letters, digits, hyphens or underscores")
     return value
+
+
+def validate_deployment(target: str, project: str, experiment_image: bool) -> None:
+    image_argument(target, experiment_image)
+    project_argument(project)
+    if experiment_image and not project.startswith("ticket-lab-broken-proof-"):
+        raise argparse.ArgumentTypeError("experiment images require a ticket-lab-broken-proof- project")
 
 
 def positive_int(value: str) -> int:
@@ -94,7 +105,8 @@ def api_state(compose: list[str], environment: dict[str, str]) -> dict[str, Any]
     }
 
 
-def release_identity(target: str) -> tuple[str, str]:
+def release_identity(target: str, experiment_image: bool = False) -> tuple[str, str]:
+    image_argument(target, experiment_image)
     inspected = subprocess.run(
         ["docker", "image", "inspect", target], check=True,
         stdout=subprocess.PIPE, text=True,
@@ -103,10 +115,13 @@ def release_identity(target: str) -> tuple[str, str]:
     if not isinstance(data, list) or len(data) != 1 or not isinstance(data[0], dict):
         raise ValueError("Docker returned invalid image inspection data")
     image = data[0]
-    digests = image.get("RepoDigests")
-    if not isinstance(digests, list) or target not in digests:
-        raise ValueError("Pulled image RepoDigests does not contain the exact target")
+    if not experiment_image:
+        digests = image.get("RepoDigests")
+        if not isinstance(digests, list) or target not in digests:
+            raise ValueError("Pulled image RepoDigests does not contain the exact target")
     labels = image["Config"].get("Labels") or {}
+    if experiment_image and labels.get("io.ticket-lab.experiment") != "broken-release":
+        raise ValueError("Local image lacks the broken-release experiment label")
     if labels.get("org.opencontainers.image.source") != SOURCE:
         raise ValueError("Pulled image has an unexpected OCI source")
     revision = labels.get("org.opencontainers.image.revision")
@@ -115,6 +130,8 @@ def release_identity(target: str) -> tuple[str, str]:
     image_id = image["Id"]
     if not isinstance(image_id, str) or not image_id:
         raise ValueError("Pulled image lacks a Docker image ID")
+    if experiment_image and image_id != target:
+        raise ValueError("Local image ID does not match the exact target")
     return image_id, revision
 
 
@@ -128,13 +145,17 @@ def error_message(error: OSError | subprocess.CalledProcessError | ValueError | 
     return str(error)
 
 
-def deploy(target: str, project: str, port: int, wait_timeout: int) -> dict[str, Any]:
+def deploy(
+    target: str, project: str, port: int, wait_timeout: int, experiment_image: bool = False,
+) -> dict[str, Any]:
+    validate_deployment(target, project, experiment_image)
     environment = {**os.environ, "API_IMAGE": target, "API_PORT": str(port)}
     compose = ["docker", "compose", "-p", project, "-f", str(ROOT / "compose.release.yaml")]
     journal_path = ROOT / ".scratch" / "ticket-reliability-lab" / "deployments" / f"{project}.jsonl"
     result: dict[str, Any] = {
         "event": "completed", "attempt_id": str(uuid4()), "started_at": timestamp(),
         "target": target, "project": project, "port": port,
+        "experiment_image": experiment_image,
         "before": None, "after": None, "result": "failure",
         "failure_phase": None, "error": None, "journal": str(journal_path),
     }
@@ -149,10 +170,11 @@ def deploy(target: str, project: str, port: int, wait_timeout: int) -> dict[str,
         phase = "journal"
         append_record(journal, {**result, "event": "start", "result": None})
         started = True
-        phase = "pull"
-        subprocess.run(["docker", "pull", target], check=True, stdout=sys.stderr)
+        if not experiment_image:
+            phase = "pull"
+            subprocess.run(["docker", "pull", target], check=True, stdout=sys.stderr)
         phase = "validate_image"
-        image_id, revision = release_identity(target)
+        image_id, revision = release_identity(target, experiment_image)
         phase = "replace"
         subprocess.run(
             [*compose, "up", "-d", "--no-deps", "--no-build", "--pull", "never",
@@ -198,12 +220,17 @@ def deploy(target: str, project: str, port: int, wait_timeout: int) -> dict[str,
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Explicitly replace only the local release API image.")
-    parser.add_argument("image", type=image_argument)
+    parser.add_argument("image")
+    parser.add_argument("--experiment-image", action="store_true")
     parser.add_argument("--project", type=project_argument, default="ticket-lab-release")
     parser.add_argument("--port", type=port_argument, default=8001)
     parser.add_argument("--wait-timeout", type=positive_int, default=45)
     args = parser.parse_args()
-    result = deploy(args.image, args.project, args.port, args.wait_timeout)
+    try:
+        validate_deployment(args.image, args.project, args.experiment_image)
+    except argparse.ArgumentTypeError as error:
+        parser.error(str(error))
+    result = deploy(args.image, args.project, args.port, args.wait_timeout, args.experiment_image)
     print(json.dumps(result, allow_nan=False))
     sys.exit(0 if result["result"] == "success" else 1)
 

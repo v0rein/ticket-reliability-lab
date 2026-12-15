@@ -91,8 +91,8 @@ class Experiment:
         data = json.loads(self.command("docker", "inspect", container_id))[0]
         return {"id": data["Id"], "volumes": [m["Name"] for m in data["Mounts"] if m["Type"] == "volume"]}
 
-    def workload(self, duration: int) -> dict[str, Any]:
-        args = argparse.Namespace(url=self.api, acara_id=900006, duration=duration, concurrency=4, timeout=3)
+    def workload(self, duration: int, prefix: str) -> dict[str, Any]:
+        args = argparse.Namespace(url=self.api, acara_id=900006, duration=duration, concurrency=4, timeout=3, key_prefix=prefix)
         return baseline.run(args, {})
 
     def booking_state(self) -> dict[str, Any]:
@@ -109,7 +109,7 @@ class Experiment:
         self.report["reconciliation"] = evidence
         created = 0
         for entry in uncertain:
-            key = entry["idempotency_key"]
+            key = entry["idempotency_ref"]
             first = self.client.post(self.api + "/pesanan", json=entry["body"], headers={"Idempotency-Key": key})
             assert first.status_code in (200, 201)
             order = first.json()
@@ -118,7 +118,7 @@ class Experiment:
             assert replay.status_code == 200 and replay.json() == order
             read = self.client.get(self.api + "/pesanan/" + order["id"])
             assert read.status_code == 200 and read.json() == order
-            assert re.fullmatch(r"[0-9a-f]{32}", key)
+            assert re.fullmatch(r"incident-\d{6}", key)
             stored = json.loads(self.dc(
                 "exec", "-T", "postgres", "psql", "-U", "ticket_lab", "-d", "ticket_lab", "-At", "-c",
                 "SELECT json_build_object('count',count(*),'id',min(id::text)) FROM pesanan "
@@ -198,7 +198,7 @@ class Experiment:
             "SELECT json_build_object('acara', (SELECT count(*) FROM acara), 'pesanan', "
             "(SELECT count(*) FROM pesanan), 'database_bytes', pg_database_size(current_database()), "
             "'load_capacity',100000,'correctness_capacity',2)"))
-        self.report["baseline"] = self.workload(5)
+        self.report["baseline"] = self.workload(5, "baseline")
         self.save()
         self.healthy(self.report["baseline"])
         targets = self.client.get(self.prom + "/api/v1/targets")
@@ -210,7 +210,7 @@ class Experiment:
         self.report["metrics_before"] = self.client.get(self.api + "/metrics").text
         self.save()
         with ThreadPoolExecutor(max_workers=1) as executor:
-            traffic = executor.submit(self.workload, 30)
+            traffic = executor.submit(self.workload, 30, "incident")
             try:
                 self.report["stop_requested_at"] = now()
                 self.stopped = True
@@ -238,7 +238,7 @@ class Experiment:
         assert self.request("GET", f"/pesanan/{during['id']}", 200) == during
         assert before["id"] != during["id"]
         assert self.request("POST", "/pesanan", 409, "third-outage") == {"detail": "kapasitas_habis"}
-        self.report["recovery"] = self.workload(2)
+        self.report["recovery"] = self.workload(2, "recovery")
         self.healthy(self.report["recovery"])
         self.report["resolved"] = self.wait_alerts(False)
         self.report["healthy_at"] = now()
@@ -250,7 +250,7 @@ class Experiment:
         assert re.search(r'ticket_lab_database_errors_total [1-9]', metrics)
         assert 'outcome="server_error"' in metrics
         assert self.report["incident_traffic"]["totals"]["server_error"] > 0
-        self.report["post_cleanup_traffic"] = self.workload(2)
+        self.report["post_cleanup_traffic"] = self.workload(2, "cleanup")
         self.healthy(self.report["post_cleanup_traffic"])
         assert self.request("GET", f"/pesanan/{before['id']}", 200) == before
         assert self.request("POST", "/pesanan", 200, "during-outage") == during

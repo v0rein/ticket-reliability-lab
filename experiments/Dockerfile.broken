@@ -1,0 +1,6 @@
+ARG GOOD_IMAGE=ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450
+FROM ${GOOD_IMAGE}
+COPY experiments/broken_release.py /app/broken_release.py
+USER app
+LABEL io.ticket-lab.experiment=broken-release
+CMD ["uvicorn", "broken_release:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log", "--log-config", "/app/logging.json"]

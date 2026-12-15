@@ -21,6 +21,7 @@ RUN uv sync --frozen --no-dev --no-editable --no-cache
 FROM builder AS tests
 COPY --chown=app:app tests ./tests
 COPY --chown=app:app scripts ./scripts
+COPY --chown=app:app experiments ./experiments
 RUN uv sync --frozen --no-cache
 CMD ["uv", "run", "--frozen", "pytest", "-q"]
 

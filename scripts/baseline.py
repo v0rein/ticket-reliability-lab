@@ -2,6 +2,7 @@ import argparse
 import itertools
 import json
 import math
+import re
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -9,7 +10,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
-from uuid import UUID, uuid4
+from uuid import UUID
 
 import httpx
 
@@ -108,7 +109,8 @@ def run(args: argparse.Namespace, metadata: dict[str, Any]) -> dict[str, Any]:
                         break
                     attempts += 1
                 method, route = OPERATIONS[index]
-                key = uuid4().hex if method == "POST" else None
+                prefix_obj: Any = getattr(args, "key_prefix", "load")
+                key = f"{prefix_obj}-{attempts:06d}" if method == "POST" else None
                 request_started = time.monotonic()
                 try:
                     if method == "POST":
@@ -132,7 +134,7 @@ def run(args: argparse.Namespace, metadata: dict[str, Any]) -> dict[str, Any]:
                     outcome = "connection_error"
                 elapsed = time.monotonic() - request_started
                 if method == "POST" and outcome in ("timeout", "connection_error", "server_error", "unexpected_response"):
-                    uncertain_posts.append({"idempotency_key": key, "body": {"acara_id": args.acara_id}, "outcome": outcome})
+                    uncertain_posts.append({"idempotency_ref": key, "body": {"acara_id": args.acara_id}, "outcome": outcome})
                 counts[index][outcome] += 1
                 if outcome == "successes":
                     samples[index].append(elapsed)
@@ -189,6 +191,10 @@ def main() -> None:
     parser.add_argument("--timeout", type=positive_float, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument(
+        "--key-prefix", default="load",
+        help="Synthetic idempotency-key prefix, unique per workload invocation",
+    )
+    parser.add_argument(
         "--metadata", type=Path,
         help="JSON object containing only non-secret machine, image, dataset, and test conditions",
     )
@@ -206,6 +212,8 @@ def main() -> None:
         parser.error("--url must be an HTTP(S) origin without credentials, path, query, or fragment")
     if args.concurrency > 128 or args.acara_id > 9223372036854775807:
         parser.error("--concurrency must be <= 128 and --acara-id <= 9223372036854775807")
+    if not re.fullmatch(r"[a-z][a-z0-9-]{0,15}", args.key_prefix):
+        parser.error("--key-prefix must match [a-z][a-z0-9-]{0,15}")
     metadata: dict[str, Any] = {}
     if args.metadata:
         metadata = json.loads(args.metadata.read_text(encoding="utf-8"))

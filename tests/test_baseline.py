@@ -1,4 +1,5 @@
 import json
+import re
 import socket
 import subprocess
 import sys
@@ -211,8 +212,8 @@ def test_post_timeout_preserves_retriable_key_and_payload(tmp_path: Path) -> Non
     report = json.loads(output.read_text())
     uncertain = report["uncertain_posts"]
     assert len(uncertain) == report["operations"][1]["timeout"] > 0
-    assert len({entry["idempotency_key"] for entry in uncertain}) == len(uncertain)
+    assert len({entry["idempotency_ref"] for entry in uncertain}) == len(uncertain)
     for entry in uncertain:
-        assert len(entry["idempotency_key"]) == 32
+        assert re.fullmatch(r"load-\d{6}", entry["idempotency_ref"])
         assert entry["body"] == {"acara_id": 42}
         assert entry["outcome"] == "timeout"
