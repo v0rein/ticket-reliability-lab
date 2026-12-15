@@ -5,6 +5,7 @@
 **Blocked by:** None (can start immediately).
 
 **Status:** ready-for-agent
+**Implemented:** `98761e3`
 
 - [ ] Python, FastAPI, dan PostgreSQL berjalan melalui Docker Compose dengan konfigurasi lokal yang terdokumentasi dan tanpa biaya cloud wajib.
 - [ ] Data Acara contoh dengan Kapasitas Tiket tetap tersedia melalui API. Data contoh dapat disiapkan ulang tanpa menggandakan Acara secara tidak sengaja.

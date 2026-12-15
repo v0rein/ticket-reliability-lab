@@ -5,6 +5,7 @@
 **Blocked by:** 02: Pesan Tiket secara atomik dan idempoten.
 
 **Status:** ready-for-agent
+**Implemented:** `f9622b3`
 
 - [ ] Prometheus, Grafana, dan Alertmanager berjalan bersama layanan lokal; metrics API dan log JSON dapat diamati.
 - [ ] Dashboard menampilkan keberhasilan request, latency, dan error database; secret dan data sensitif tidak masuk log atau label metrics. Identitas Pesanan dan kunci idempotensi tidak menjadi label metrics dengan cardinality tak terbatas.

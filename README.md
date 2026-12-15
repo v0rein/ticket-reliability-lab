@@ -209,6 +209,7 @@ docker compose -f compose.test.yaml run --rm tests uv run --frozen pytest -q tes
 docker compose -f compose.test.yaml run --rm tests uv run --frozen pytest -q tests/test_telemetry.py
 docker compose -f compose.test.yaml run --rm tests uv run --frozen pytest -q tests/test_baseline.py
 docker compose -f compose.test.yaml run --rm tests uv run --frozen pytest -q tests/test_broken_release.py
+docker compose -f compose.test.yaml run --rm tests uv run --frozen pytest -q tests/test_docs_links.py
 ```
 
 ## Pemeriksaan statis
@@ -217,6 +218,7 @@ docker compose -f compose.test.yaml run --rm tests uv run --frozen pytest -q tes
 uv sync --frozen
 uv run --frozen mypy
 uv run --frozen ruff check src scripts tests
+uv run --frozen python scripts/check_docs.py
 ```
 
 Tidak ada target coverage numerik. Fokus test: perilaku HTTP yang terlihat pengguna dengan PostgreSQL nyata. Terminologi domain terdapat dalam `GLOSSARY.md`; issue tetap memakai Markdown lokal.

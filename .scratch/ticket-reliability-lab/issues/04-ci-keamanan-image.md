@@ -5,6 +5,7 @@
 **Blocked by:** 02: Pesan Tiket secara atomik dan idempoten.
 
 **Status:** ready-for-agent
+**Implemented:** `d21bca4`, `fede5e1`
 
 - [ ] Repository GitHub milik pengguna terhubung dan GitHub Actions menjalankan test perilaku aplikasi dengan PostgreSQL terisolasi, pemeriksaan keamanan, dan build image. Periksa akses serta batas akun sebelum memakai layanan berbayar; jangan mengasumsikan remote atau kredensial sudah ada.
 - [ ] Kebijakan secret dan dependency rentan memiliki kriteria penolakan eksplisit; pipeline normal lulus tanpa mengabaikan temuan secara menyeluruh.

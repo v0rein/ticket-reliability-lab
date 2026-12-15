@@ -5,6 +5,7 @@
 **Blocked by:** 04: Validasi perubahan dan hasilkan image rilis.
 
 **Status:** ready-for-agent
+**Implemented:** `1ed70c1`
 
 - [ ] Perintah deployment lokal menerima atau memilih identitas image tetap yang lulus CI dan mencatat versi sebelum serta sesudah deployment.
 - [ ] Kesiapan API diperiksa setelah deployment; kondisi tidak sehat tidak dilaporkan sebagai deployment sukses.

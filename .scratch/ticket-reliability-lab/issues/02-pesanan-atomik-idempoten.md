@@ -5,6 +5,7 @@
 **Blocked by:** 01: Lihat Acara melalui layanan lokal.
 
 **Status:** ready-for-agent
+**Implemented:** `0b466a8`
 
 - [ ] API menyediakan pembuatan Pesanan dan pembacaan Pesanan berdasarkan identitasnya, dengan input dan respons yang terdokumentasi.
 - [ ] Validasi menolak input tidak sah dan Acara yang tidak ada tanpa mencatat Pesanan atau mengurangi kapasitas.

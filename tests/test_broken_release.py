@@ -70,3 +70,61 @@ def test_deploy_gate_accepts_valid(deploy_gate: Any, target: str, project: str, 
 def test_deploy_gate_rejects_mismatches(deploy_gate: Any, target: str, project: str, experiment: bool) -> None:
     with pytest.raises(argparse.ArgumentTypeError):
         deploy_gate.validate_deployment(target, project, experiment)
+
+
+@pytest.fixture
+def proof_script(monkeypatch: pytest.MonkeyPatch) -> Any:
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    spec = importlib.util.spec_from_file_location("proof_broken_release", ROOT / "scripts/prove_broken_release.py")
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_scan_validator_accepts_clean_matching_report(proof_script: Any) -> None:
+    report = {
+        "ArtifactType": "container_image",
+        "ArtifactName": LOCAL_ID,
+        "Results": [{"Vulnerabilities": [{"Severity": "LOW"}, {"Severity": "MEDIUM"}]}],
+    }
+    assert proof_script.validate_image_scan_report(report, LOCAL_ID) == {
+        "artifact_name": LOCAL_ID,
+        "high": 0,
+        "critical": 0,
+        "total_findings": 2,
+    }
+
+
+@pytest.mark.parametrize(
+    "report,message",
+    [
+        (
+            {"ArtifactType": "container_image", "ArtifactName": "sha256:" + "b" * 64, "Results": []},
+            "ArtifactName",
+        ),
+        (
+            {"ArtifactType": "filesystem", "ArtifactName": LOCAL_ID, "Results": []},
+            "container image scan",
+        ),
+        (
+            {
+                "ArtifactType": "container_image",
+                "ArtifactName": LOCAL_ID,
+                "Results": [{"Vulnerabilities": [{"Severity": "HIGH"}]}],
+            },
+            "1 HIGH",
+        ),
+        (
+            {
+                "ArtifactType": "container_image",
+                "ArtifactName": LOCAL_ID,
+                "Results": [{"Vulnerabilities": [{"Severity": "CRITICAL"}]}],
+            },
+            "1 CRITICAL",
+        ),
+    ],
+)
+def test_scan_validator_rejects_invalid_report(proof_script: Any, report: dict[str, Any], message: str) -> None:
+    with pytest.raises(AssertionError, match=message):
+        proof_script.validate_image_scan_report(report, LOCAL_ID)

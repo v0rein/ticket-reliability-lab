@@ -8,6 +8,7 @@ Issues and specs live as Markdown files under `.scratch/`.
 - Specs: `.scratch/<feature-slug>/spec.md`.
 - Implementation tickets: `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01`, one file per ticket.
 - Record triage state in a `Status:` line near the top of each issue. Use the strings in `triage-labels.md`.
+- Keep triage `Status:` for triage only. After implementation, add `**Implemented:** \`<short sha>\`` near the top and record validation notes or follow-up fixes under `## Comments`.
 - Append conversation under `## Comments` at the bottom of the issue.
 
 ## Publishing and fetching

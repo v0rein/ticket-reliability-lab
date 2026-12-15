@@ -23,6 +23,36 @@ REVISION = re.compile(r"[0-9a-fA-F]{40}")
 BROKEN_ID = re.compile(r"sha256:[0-9a-f]{64}")
 
 
+def validate_image_scan_report(parsed: Any, expected_image: str) -> dict[str, Any]:
+    assert isinstance(parsed, dict), "Trivy report is not a JSON object"
+    assert parsed.get("ArtifactType") == "container_image", "Trivy report is not a container image scan"
+    artifact_name: Any = parsed.get("ArtifactName")
+    assert artifact_name == expected_image, (
+        f"Trivy report ArtifactName {artifact_name!r} does not match --broken-image {expected_image}"
+    )
+    results_any: Any = parsed.get("Results")
+    assert isinstance(results_any, list), "Trivy report missing Results list; refusing broken-release proof"
+    high = 0
+    critical = 0
+    total = 0
+    for result_any in results_any:
+        assert isinstance(result_any, dict)
+        vulns_any: Any = result_any.get("Vulnerabilities") or []
+        assert isinstance(vulns_any, list)
+        for vuln_any in vulns_any:
+            assert isinstance(vuln_any, dict)
+            total += 1
+            severity: Any = vuln_any.get("Severity")
+            if severity == "HIGH":
+                high += 1
+            elif severity == "CRITICAL":
+                critical += 1
+    assert high == 0 and critical == 0, (
+        f"Trivy image scan has {high} HIGH and {critical} CRITICAL findings; refusing broken-release proof"
+    )
+    return {"artifact_name": artifact_name, "high": high, "critical": critical, "total_findings": total}
+
+
 def now() -> str:
     return datetime.now(UTC).isoformat()
 
@@ -249,35 +279,9 @@ class Experiment:
         scan_path = self.image_scan if self.image_scan.is_absolute() else ROOT / self.image_scan
         data = scan_path.read_bytes()
         parsed: Any = json.loads(data)
-        assert isinstance(parsed, dict), "Trivy report is not a JSON object"
-        assert parsed.get("ArtifactType") == "container_image", "Trivy report is not a container image scan"
-        artifact_name: Any = parsed.get("ArtifactName")
-        assert artifact_name == self.broken_image, (
-            f"Trivy report ArtifactName {artifact_name!r} does not match --broken-image {self.broken_image}"
-        )
-        results_any: Any = parsed.get("Results")
-        assert isinstance(results_any, list), "Trivy report missing Results list; refusing broken-release proof"
-        high = 0
-        critical = 0
-        total = 0
-        for result_any in results_any:
-            assert isinstance(result_any, dict)
-            vulns_any: Any = result_any.get("Vulnerabilities") or []
-            assert isinstance(vulns_any, list)
-            for vuln_any in vulns_any:
-                assert isinstance(vuln_any, dict)
-                total += 1
-                severity: Any = vuln_any.get("Severity")
-                if severity == "HIGH":
-                    high += 1
-                elif severity == "CRITICAL":
-                    critical += 1
-        assert high == 0 and critical == 0, (
-            f"Trivy image scan has {high} HIGH and {critical} CRITICAL findings; refusing broken-release proof"
-        )
+        summary = validate_image_scan_report(parsed, self.broken_image)
         self.report["image_scan"] = {
-            "path": str(self.image_scan), "sha256": hashlib.sha256(data).hexdigest(),
-            "artifact_name": artifact_name, "high": 0, "critical": 0, "total_findings": total,
+            "path": str(self.image_scan), "sha256": hashlib.sha256(data).hexdigest(), **summary,
         }
 
     def inspect_images(self) -> None:

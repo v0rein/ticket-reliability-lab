@@ -34,6 +34,7 @@ Read `README.md` before starting or stopping containers, especially its data-del
 - Install host tooling: `uv sync --frozen`.
 - Typecheck: `uv run --frozen mypy`.
 - Lint: `uv run --frozen ruff check src scripts tests`.
+- Check documentation links: `uv run --frozen python scripts/check_docs.py`.
 - Build test image: `docker compose -f compose.test.yaml build tests`.
 - Test: `docker compose -f compose.test.yaml run --rm tests`.
 - Focus one test file: append `uv run --frozen pytest -q tests/test_acara.py` to the test command instead of its default command.
@@ -96,3 +97,5 @@ Release proof runs on the host through the public deploy CLI and HTTP, not insid
 Database outage experiments must freeze targets before stopping the owned database, restore that same container on failure paths, and retain client transport errors in workload denominators. Successful recovery requires old Pesanan/replay correctness, bounded healthy traffic, and cleared Prometheus/Alertmanager alerts, not just a running database.
 
 Broken-release experiments must use the labelled local experiment image and Trivy report bound to that image ID, freeze targets/rules before fault, and record failure/detection/rollback/healthy/data checks without hiding failed outcomes. Demo recordings are captured from real runs; label controlled faults as experiment behavior, not normal application failures. Preserve historical evidence before rerunning a proof that overwrites a report path.
+
+Code review requires actual Standards and Spec reports. Treat a reviewer with no output as not run: narrow the scope, rerun once, and report the missing verdict; never record PASS without both reports.
