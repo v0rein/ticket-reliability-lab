@@ -5,7 +5,7 @@
 **Blocked by:** 04: Validasi perubahan dan hasilkan image rilis; 06: Pulihkan layanan setelah database terputus; 07: Deteksi rilis rusak dan buktikan pemulihan lewat rollback.
 
 **Status:** ready-for-agent
-**Implemented:** `b1cf98f`
+**Implemented:** `4905e3b`
 
 - [ ] Panduan menjelaskan tujuan proyek, arsitektur/aliran data, prasyarat dan versi tooling, setup, build, test, serta demo menggunakan perintah yang benar-benar diverifikasi.
 - [ ] Reviewer dapat mengakses bukti CI normal lulus serta penolakan fixture secret palsu dan dependency rentan secara terpisah; tidak ada kredensial nyata pada artefak yang diterbitkan.

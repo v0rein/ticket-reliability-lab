@@ -5,7 +5,7 @@
 **Blocked by:** 02: Pesan Tiket secara atomik dan idempoten; 03: Ukur dampak pengguna dan tetapkan baseline.
 
 **Status:** ready-for-agent
-**Implemented:** `a9e9740`, `c14dde3`
+**Implemented:** `a9e9740`, `9528a1c`
 
 - [ ] Eksperimen terisolasi memiliki prasyarat, traffic uji, langkah putus/pulihkan akses PostgreSQL, serta langkah cleanup yang jelas dan dapat diulang.
 - [ ] Selama gangguan, API tidak menyatakan Pesanan berhasil tanpa commit; kegagalan dan perubahan kesiapan dapat diamati dari luar.

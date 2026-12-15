@@ -5,7 +5,7 @@
 **Blocked by:** 03: Ukur dampak pengguna dan tetapkan baseline; 05: Deploy dan rollback API tanpa kehilangan Pesanan.
 
 **Status:** ready-for-agent
-**Implemented:** `ce2ba71`, `0102589`
+**Implemented:** `db882ed`, `113798e`
 
 - [ ] Eksperimen memiliki image baik dan image rusak terkontrol yang dapat dibedakan melalui identitas tetap; kerusakan terjadi pada jalur HTTP yang benar-benar diuji.
 - [ ] Image rusak hanya digunakan pada lingkungan eksperimen, diberi identitas jelas, dan tidak memerlukan penonaktifan gerbang keamanan atau pemalsuan keberhasilan CI.
