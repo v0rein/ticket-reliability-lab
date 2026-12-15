@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Ticket Reliability Lab is a local DevSecOps/SRE portfolio project. Implemented scope: atomic idempotent Acara/Pesanan API, readiness, HTTP metrics, JSON logs, local monitoring/baseline, and gated GitHub Actions/GHCR releases. Full deployment/rollback experiments belong to subsequent tickets.
+Ticket Reliability Lab is a local DevSecOps/SRE portfolio project. Implemented scope: atomic idempotent Acara/Pesanan API, readiness, HTTP metrics, JSON logs, local monitoring/baseline, gated GitHub Actions/GHCR releases, and explicit API deployment/rollback preserving PostgreSQL data. Full broken-release incident experiments belong to subsequent tickets.
 
 ## Architecture & Data Flow
 
@@ -16,7 +16,7 @@ A one-shot Compose bootstrap initializes the table and seeds a stable sample ID 
 
 - `src/ticket_lab/`: HTTP application and database CLI.
 - `tests/`: HTTP integration tests against real, isolated PostgreSQL.
-- `scripts/`: bounded workload CLI; strict typing applies here as well.
+- `scripts/`: bounded workload and host-side release/proof CLIs; strict typing applies here as well.
 - `monitoring/`: Prometheus scrape/alert rules, Alertmanager, native Grafana provisioning.
 - `reports/`: observed local baseline, frozen experiment targets, environment metadata, and alert proof. Never invent values.
 - `.scratch/ticket-reliability-lab/`: approved specification and numbered local tickets.
@@ -34,6 +34,7 @@ Read `README.md` before starting or stopping containers, especially its data-del
 - Build test image: `docker compose -f compose.test.yaml build tests`.
 - Test: `docker compose -f compose.test.yaml run --rm tests`.
 - Focus one test file: append `uv run --frozen pytest -q tests/test_acara.py` to the test command instead of its default command.
+- Deploy/rollback: follow `docs/deployment.md`, then run `uv run --frozen python scripts/deploy.py "$API_IMAGE"`. The same command with the previous healthy digest performs rollback; no database lifecycle commands run inside it.
 
 ## Code Conventions & Common Patterns
 
@@ -52,6 +53,10 @@ There is no service-layer abstraction, custom DI container, async database stack
 - `src/ticket_lab/db.py`: connection policy and explicit `init`/`seed` CLI.
 - `compose.yaml`: persistent local runtime, bootstrap, loopback-only API port.
 - `compose.test.yaml`: isolated PostgreSQL and test runner.
+- `compose.release.yaml`: isolated persistent release stack; no source build or monitoring dependency.
+- `scripts/deploy.py`: API-only image replacement, readiness and actual before/after JSONL audit.
+- `scripts/prove_deployment.py`: host Docker/HTTP self-check for image swaps, schema compatibility, Pesanan persistence, and failure recovery.
+- `docs/deployment.md`: operator prerequisites, explicit rollback, data checks, and limits.
 - `Dockerfile`: non-root runtime and development/test build targets.
 - `pyproject.toml`, `uv.lock`: Python dependencies and static/test tooling.
 - `.github/workflows/ci.yml`: read-only quality/security gates, isolated rejection fixtures, trusted-main image publishing.
@@ -75,6 +80,8 @@ Telemetry labels use route templates, bounded methods and fixed outcomes, never 
 Validate dashboard queries against real Prometheus data and look at the rendered Grafana surface. Keep no-data distinguishable from healthy zero errors. Freeze baseline-derived targets before fault injection; preserve failed results and restore the environment in all failure paths.
 
 Verify startup, restart persistence, database outage/recovery, and safe shutdown when changing Compose or bootstrap. Never delete the runtime volume to make a test pass. There is no numeric coverage target.
+
+Release proof runs on the host through the public deploy CLI and HTTP, not inside the regular test container, because it needs Docker CLI access and real CI images. It creates its own project, compares PostgreSQL container/volume and schema identity across swaps, and checks Pesanan/replay through HTTP. Never point it at a user project or delete retained data to repair a deployment. Mutable tags are not release identities; OCI labels are not cryptographic attestations.
 
 ## Agent skills
 

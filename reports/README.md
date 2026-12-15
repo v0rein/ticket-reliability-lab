@@ -96,3 +96,9 @@ Traffic proof mencatat 242 respons sukses dan 20 error server, tanpa timeout, ko
 6. Bandingkan hasil dengan target yang sudah dibekukan, lalu periksa kedua API alert sampai clear, maksimal 30 detik. Recovery memerlukan traffic sehat dan alert resolved, bukan sekadar database hidup atau traffic berhenti. Simpan hasil gagal apa adanya.
 
 Waktu deteksi/pemulihan pengulangan boleh berbeda. Proof ini menguji jalur alert singkat; investigasi database dan rollback rilis yang lengkap tetap berada pada tiket 06 dan 07.
+
+## Proof deployment dan rollback API
+
+`deployment-proof.json` adalah output self-check host `scripts/prove_deployment.py`. Laporan mencatat image/revisi aktual, hasil HTTP Pesanan dan retry, identitas PostgreSQL/volume, hash skema, serta penolakan image dan deployment tidak sehat. Perintah pengulangan terdapat di [runbook deployment](../docs/deployment.md).
+
+Proof memakai dua image CI dengan kode API/skema yang sama. Ini membuktikan pergantian image dan persistensi pada skema tersebut, bukan keamanan rollback untuk migrasi yang memutus kompatibilitas. Proyek proof terpisah dari baseline/monitoring; volume proof dipertahankan setelah penghentian dan namanya dicatat di laporan.

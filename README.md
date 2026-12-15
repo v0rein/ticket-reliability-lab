@@ -1,6 +1,6 @@
 # Ticket Reliability Lab
 
-API pemesanan tiket untuk eksperimen DevSecOps/SRE lokal. Implementasi mencakup Acara/Pesanan yang atomik dan idempoten, observability/baseline lokal, serta workflow CI keamanan dan penerbitan image rilis. Deployment dan rollback lengkap berada pada tiket berikutnya.
+API pemesanan tiket untuk eksperimen DevSecOps/SRE lokal. Implementasi mencakup Acara/Pesanan yang atomik dan idempoten, observability/baseline lokal, CI keamanan, serta deployment dan rollback API dengan image rilis beridentitas tetap. Eksperimen insiden rilis rusak lengkap berada pada tiket berikutnya.
 
 ## Prasyarat
 
@@ -150,6 +150,18 @@ Untuk mengulang proof singkat: pastikan baseline/target sudah tersimpan dan atur
 Kode publik: [v0rein/ticket-reliability-lab](https://github.com/v0rein/ticket-reliability-lab). [Workflow CI](https://github.com/v0rein/ticket-reliability-lab/actions/workflows/ci.yml) memisahkan quality, pemindaian keamanan, dan penerbitan image. PR tidak mendapat izin publikasi; hanya main tanpa fixture yang dapat menerbitkan setelah seluruh gerbang lulus.
 
 Lihat [panduan CI keamanan](docs/security-ci.md) untuk kebijakan secret/dependency, dua eksperimen penolakan yang terisolasi, versi scanner/database dalam job summary, serta cara mengambil dan memverifikasi image berdasarkan digest. Penerbitan ke registry tidak melakukan deployment otomatis ke mesin lokal.
+
+## Deploy dan rollback API
+
+[Runbook deployment](docs/deployment.md) memakai stack rilis terpisah dari development, image CI berdasarkan digest, dan catatan versi sebelum/sesudah. Satu perintah mengganti hanya API; rollback eksplisit memilih digest baik sebelumnya. PostgreSQL dan volume datanya tidak dihapus atau dibuat ulang oleh perintah deployment.
+
+Ikuti prasyarat dan bootstrap runbook sebelum menjalankan:
+
+```sh
+uv run --frozen python scripts/deploy.py "$API_IMAGE"
+```
+
+Proof host dengan Docker nyata menjalankan pergantian image, pembacaan/retry Pesanan, pemeriksaan skema/volume, dan kasus kegagalan. Perintah lengkap serta batas kompatibilitas terdapat di runbook; rollback API bukan pemulihan database.
 
 ## Test HTTP dengan PostgreSQL terisolasi
 

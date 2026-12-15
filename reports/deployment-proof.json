@@ -1,0 +1,3076 @@
+{
+  "started_at": "2026-12-15T06:44:13.679021+00:00",
+  "success": true,
+  "project": "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+  "port": 58886,
+  "before_image": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+  "candidate_image": "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+  "commands": [
+    {
+      "started_at": "2026-12-15T06:44:13.679237+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet"
+      ],
+      "completed_at": "2026-12-15T06:44:14.003478+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:14.003520+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "up",
+        "-d",
+        "--wait",
+        "--wait-timeout",
+        "60",
+        "postgres"
+      ],
+      "completed_at": "2026-12-15T06:44:19.506212+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:19.506285+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "api"
+      ],
+      "completed_at": "2026-12-15T06:44:19.810365+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:19.810405+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "postgres"
+      ],
+      "completed_at": "2026-12-15T06:44:20.138782+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:20.138823+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11"
+      ],
+      "completed_at": "2026-12-15T06:44:20.254966+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:20.255164+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+      ],
+      "completed_at": "2026-12-15T06:44:20.484815+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:20.485258+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "run",
+        "--rm",
+        "--no-deps",
+        "bootstrap"
+      ],
+      "completed_at": "2026-12-15T06:44:23.728732+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:23.728761+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "exec",
+        "-T",
+        "postgres",
+        "pg_dump",
+        "-U",
+        "ticket_lab",
+        "-d",
+        "ticket_lab",
+        "--schema-only",
+        "--no-owner",
+        "--no-privileges"
+      ],
+      "completed_at": "2026-12-15T06:44:24.211032+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:24.211633+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "api"
+      ],
+      "completed_at": "2026-12-15T06:44:24.443933+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:24.443965+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "postgres"
+      ],
+      "completed_at": "2026-12-15T06:44:24.725147+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:24.725177+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11"
+      ],
+      "completed_at": "2026-12-15T06:44:24.827117+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:24.827427+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+      ],
+      "completed_at": "2026-12-15T06:44:24.985451+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:24.985626+00:00",
+      "argv": [
+        "C:\\Users\\dioni\\miniconda3\\python.exe",
+        "D:\\Portofolio\\DevSecOps\\scripts\\deploy.py",
+        "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+        "--project",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "--port",
+        "58886",
+        "--wait-timeout",
+        "45"
+      ],
+      "completed_at": "2026-12-15T06:44:32.081898+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:32.081979+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "api"
+      ],
+      "completed_at": "2026-12-15T06:44:32.417279+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:32.417318+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "9cb98b598f998f1982a2cef2b311fc4b12ec0080e76cdb84f98f76d52f276f2a"
+      ],
+      "completed_at": "2026-12-15T06:44:32.514752+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:32.514925+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f"
+      ],
+      "completed_at": "2026-12-15T06:44:32.643309+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:32.643480+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "postgres"
+      ],
+      "completed_at": "2026-12-15T06:44:32.925332+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:32.925407+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11"
+      ],
+      "completed_at": "2026-12-15T06:44:33.029119+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:33.029335+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+      ],
+      "completed_at": "2026-12-15T06:44:33.196053+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:33.208022+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "exec",
+        "-T",
+        "postgres",
+        "pg_dump",
+        "-U",
+        "ticket_lab",
+        "-d",
+        "ticket_lab",
+        "--schema-only",
+        "--no-owner",
+        "--no-privileges"
+      ],
+      "completed_at": "2026-12-15T06:44:33.598941+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:33.599046+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "exec",
+        "-T",
+        "postgres",
+        "psql",
+        "-U",
+        "ticket_lab",
+        "-d",
+        "ticket_lab",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-c",
+        "INSERT INTO acara (id, nama, kapasitas_tiket) VALUES (900005, 'Deployment Proof', 2)"
+      ],
+      "completed_at": "2026-12-15T06:44:33.993201+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:34.121900+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "api"
+      ],
+      "completed_at": "2026-12-15T06:44:34.400482+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:34.400564+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "9cb98b598f998f1982a2cef2b311fc4b12ec0080e76cdb84f98f76d52f276f2a"
+      ],
+      "completed_at": "2026-12-15T06:44:34.481812+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:34.481946+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f"
+      ],
+      "completed_at": "2026-12-15T06:44:34.613112+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:34.613245+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "postgres"
+      ],
+      "completed_at": "2026-12-15T06:44:34.859661+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:34.859686+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11"
+      ],
+      "completed_at": "2026-12-15T06:44:34.939773+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:34.939953+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+      ],
+      "completed_at": "2026-12-15T06:44:35.074220+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:35.074450+00:00",
+      "argv": [
+        "C:\\Users\\dioni\\miniconda3\\python.exe",
+        "D:\\Portofolio\\DevSecOps\\scripts\\deploy.py",
+        "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+        "--project",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "--port",
+        "58886",
+        "--wait-timeout",
+        "45"
+      ],
+      "completed_at": "2026-12-15T06:44:43.114852+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:43.114886+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "api"
+      ],
+      "completed_at": "2026-12-15T06:44:43.327854+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:43.327900+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "569404ded3b42c5d81010d08296211977c1546466867c3187281bf7eaa470fdc"
+      ],
+      "completed_at": "2026-12-15T06:44:43.441039+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:43.441261+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450"
+      ],
+      "completed_at": "2026-12-15T06:44:43.547984+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:43.548092+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "postgres"
+      ],
+      "completed_at": "2026-12-15T06:44:43.793678+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:43.793700+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11"
+      ],
+      "completed_at": "2026-12-15T06:44:43.886301+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:43.886441+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+      ],
+      "completed_at": "2026-12-15T06:44:44.023851+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:44.036046+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "exec",
+        "-T",
+        "postgres",
+        "pg_dump",
+        "-U",
+        "ticket_lab",
+        "-d",
+        "ticket_lab",
+        "--schema-only",
+        "--no-owner",
+        "--no-privileges"
+      ],
+      "completed_at": "2026-12-15T06:44:44.586187+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:44.835762+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "api"
+      ],
+      "completed_at": "2026-12-15T06:44:45.173222+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:45.173319+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "569404ded3b42c5d81010d08296211977c1546466867c3187281bf7eaa470fdc"
+      ],
+      "completed_at": "2026-12-15T06:44:45.278840+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:45.279017+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450"
+      ],
+      "completed_at": "2026-12-15T06:44:45.455065+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:45.455507+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "postgres"
+      ],
+      "completed_at": "2026-12-15T06:44:45.855505+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:45.855539+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11"
+      ],
+      "completed_at": "2026-12-15T06:44:46.032474+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:46.032727+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+      ],
+      "completed_at": "2026-12-15T06:44:46.247166+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:46.247329+00:00",
+      "argv": [
+        "C:\\Users\\dioni\\miniconda3\\python.exe",
+        "D:\\Portofolio\\DevSecOps\\scripts\\deploy.py",
+        "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+        "--project",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "--port",
+        "58886",
+        "--wait-timeout",
+        "45"
+      ],
+      "completed_at": "2026-12-15T06:44:54.179284+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:54.179331+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "api"
+      ],
+      "completed_at": "2026-12-15T06:44:54.434228+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:54.434255+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "807f0236c00b24e7cb36829e0b50ff90bfca70432dc091132e1360d182ae54b5"
+      ],
+      "completed_at": "2026-12-15T06:44:54.514210+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:54.514356+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f"
+      ],
+      "completed_at": "2026-12-15T06:44:54.633130+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:54.633242+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "postgres"
+      ],
+      "completed_at": "2026-12-15T06:44:54.891152+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:54.891234+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11"
+      ],
+      "completed_at": "2026-12-15T06:44:54.990048+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:54.990185+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+      ],
+      "completed_at": "2026-12-15T06:44:55.162264+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:55.177030+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "exec",
+        "-T",
+        "postgres",
+        "pg_dump",
+        "-U",
+        "ticket_lab",
+        "-d",
+        "ticket_lab",
+        "--schema-only",
+        "--no-owner",
+        "--no-privileges"
+      ],
+      "completed_at": "2026-12-15T06:44:55.584696+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:55.700285+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "api"
+      ],
+      "completed_at": "2026-12-15T06:44:55.946492+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:55.946530+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "807f0236c00b24e7cb36829e0b50ff90bfca70432dc091132e1360d182ae54b5"
+      ],
+      "completed_at": "2026-12-15T06:44:56.039343+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:56.039608+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f"
+      ],
+      "completed_at": "2026-12-15T06:44:56.155268+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:56.155405+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "postgres"
+      ],
+      "completed_at": "2026-12-15T06:44:56.425680+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:56.425714+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11"
+      ],
+      "completed_at": "2026-12-15T06:44:56.543640+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:56.544095+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+      ],
+      "completed_at": "2026-12-15T06:44:56.697430+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:56.697595+00:00",
+      "argv": [
+        "C:\\Users\\dioni\\miniconda3\\python.exe",
+        "D:\\Portofolio\\DevSecOps\\scripts\\deploy.py",
+        "ghcr.io/v0rein/ticket-reliability-lab:latest",
+        "--project",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "--port",
+        "58886",
+        "--wait-timeout",
+        "45"
+      ],
+      "completed_at": "2026-12-15T06:44:56.922057+00:00",
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "usage: deploy.py [-h] [--project PROJECT] [--port PORT]\n                 [--wait-timeout WAIT_TIMEOUT]\n                 image\ndeploy.py: error: argument image: IMAGE must be the canonical GHCR repository with a sha256 digest\n"
+    },
+    {
+      "started_at": "2026-12-15T06:44:56.922185+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "api"
+      ],
+      "completed_at": "2026-12-15T06:44:57.208375+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:57.208467+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "807f0236c00b24e7cb36829e0b50ff90bfca70432dc091132e1360d182ae54b5"
+      ],
+      "completed_at": "2026-12-15T06:44:57.311089+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:57.311381+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f"
+      ],
+      "completed_at": "2026-12-15T06:44:57.420587+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:57.420728+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "postgres"
+      ],
+      "completed_at": "2026-12-15T06:44:57.674242+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:57.674276+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11"
+      ],
+      "completed_at": "2026-12-15T06:44:57.765099+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:57.765250+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+      ],
+      "completed_at": "2026-12-15T06:44:57.910036+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:58.052192+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "exec",
+        "-T",
+        "postgres",
+        "pg_dump",
+        "-U",
+        "ticket_lab",
+        "-d",
+        "ticket_lab",
+        "--schema-only",
+        "--no-owner",
+        "--no-privileges"
+      ],
+      "completed_at": "2026-12-15T06:44:58.415480+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:58.415619+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "api"
+      ],
+      "completed_at": "2026-12-15T06:44:58.643149+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:58.643176+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "807f0236c00b24e7cb36829e0b50ff90bfca70432dc091132e1360d182ae54b5"
+      ],
+      "completed_at": "2026-12-15T06:44:58.734362+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:58.734497+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f"
+      ],
+      "completed_at": "2026-12-15T06:44:58.828972+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:58.829072+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "postgres"
+      ],
+      "completed_at": "2026-12-15T06:44:59.167432+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:59.167477+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11"
+      ],
+      "completed_at": "2026-12-15T06:44:59.290847+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:59.291102+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+      ],
+      "completed_at": "2026-12-15T06:44:59.486665+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:44:59.486891+00:00",
+      "argv": [
+        "C:\\Users\\dioni\\miniconda3\\python.exe",
+        "D:\\Portofolio\\DevSecOps\\scripts\\deploy.py",
+        "ghcr.io/v0rein/ticket-reliability-lab@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "--project",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "--port",
+        "58886",
+        "--wait-timeout",
+        "45"
+      ],
+      "completed_at": "2026-12-15T06:45:01.679692+00:00",
+      "returncode": 1,
+      "stdout": "{\"event\": \"completed\", \"attempt_id\": \"a6a30c12-2bcd-4908-8e70-4a97c6ef4343\", \"started_at\": \"2026-12-15T06:44:59.686243+00:00\", \"target\": \"ghcr.io/v0rein/ticket-reliability-lab@sha256:0000000000000000000000000000000000000000000000000000000000000000\", \"project\": \"ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d\", \"port\": 58886, \"before\": {\"container_id\": \"807f0236c00b24e7cb36829e0b50ff90bfca70432dc091132e1360d182ae54b5\", \"image\": \"ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f\", \"image_id\": \"sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f\", \"revision\": \"d21bca4e203fd6bba0c7b031576c31b2ccacdea9\", \"running\": true, \"health\": \"healthy\"}, \"after\": {\"container_id\": \"807f0236c00b24e7cb36829e0b50ff90bfca70432dc091132e1360d182ae54b5\", \"image\": \"ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f\", \"image_id\": \"sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f\", \"revision\": \"d21bca4e203fd6bba0c7b031576c31b2ccacdea9\", \"running\": true, \"health\": \"healthy\"}, \"result\": \"failure\", \"failure_phase\": \"pull\", \"error\": \"Docker command failed with exit status 1\", \"journal\": \"D:\\\\Portofolio\\\\DevSecOps\\\\.scratch\\\\ticket-reliability-lab\\\\deployments\\\\ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d.jsonl\", \"completed_at\": \"2026-12-15T06:45:01.661579+00:00\"}\n",
+      "stderr": "Error response from daemon: failed to resolve reference \"ghcr.io/v0rein/ticket-reliability-lab@sha256:0000000000000000000000000000000000000000000000000000000000000000\": ghcr.io/v0rein/ticket-reliability-lab@sha256:0000000000000000000000000000000000000000000000000000000000000000: not found\n"
+    },
+    {
+      "started_at": "2026-12-15T06:45:01.679913+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "api"
+      ],
+      "completed_at": "2026-12-15T06:45:01.942474+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:01.942502+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "807f0236c00b24e7cb36829e0b50ff90bfca70432dc091132e1360d182ae54b5"
+      ],
+      "completed_at": "2026-12-15T06:45:02.047844+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:02.048147+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f"
+      ],
+      "completed_at": "2026-12-15T06:45:02.171327+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:02.171422+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "postgres"
+      ],
+      "completed_at": "2026-12-15T06:45:02.464913+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:02.464994+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11"
+      ],
+      "completed_at": "2026-12-15T06:45:02.566706+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:02.566870+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+      ],
+      "completed_at": "2026-12-15T06:45:02.814637+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:03.041235+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "exec",
+        "-T",
+        "postgres",
+        "pg_dump",
+        "-U",
+        "ticket_lab",
+        "-d",
+        "ticket_lab",
+        "--schema-only",
+        "--no-owner",
+        "--no-privileges"
+      ],
+      "completed_at": "2026-12-15T06:45:03.717251+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:03.717497+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "stop",
+        "postgres"
+      ],
+      "completed_at": "2026-12-15T06:45:04.429293+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:04.429333+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "api"
+      ],
+      "completed_at": "2026-12-15T06:45:04.616197+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:04.616218+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "807f0236c00b24e7cb36829e0b50ff90bfca70432dc091132e1360d182ae54b5"
+      ],
+      "completed_at": "2026-12-15T06:45:04.697443+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:04.697572+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f"
+      ],
+      "completed_at": "2026-12-15T06:45:04.777983+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:04.778077+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "postgres"
+      ],
+      "completed_at": "2026-12-15T06:45:04.948232+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:04.948261+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11"
+      ],
+      "completed_at": "2026-12-15T06:45:05.009028+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:05.009142+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+      ],
+      "completed_at": "2026-12-15T06:45:05.123798+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:09.100052+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "api"
+      ],
+      "completed_at": "2026-12-15T06:45:09.310573+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:09.310683+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "807f0236c00b24e7cb36829e0b50ff90bfca70432dc091132e1360d182ae54b5"
+      ],
+      "completed_at": "2026-12-15T06:45:09.467748+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:09.468008+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f"
+      ],
+      "completed_at": "2026-12-15T06:45:09.648089+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:09.648265+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "postgres"
+      ],
+      "completed_at": "2026-12-15T06:45:10.061499+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:10.061533+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11"
+      ],
+      "completed_at": "2026-12-15T06:45:10.185397+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:10.185681+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+      ],
+      "completed_at": "2026-12-15T06:45:10.354495+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:10.354659+00:00",
+      "argv": [
+        "C:\\Users\\dioni\\miniconda3\\python.exe",
+        "D:\\Portofolio\\DevSecOps\\scripts\\deploy.py",
+        "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+        "--project",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "--port",
+        "58886",
+        "--wait-timeout",
+        "5"
+      ],
+      "completed_at": "2026-12-15T06:45:22.987570+00:00",
+      "returncode": 1,
+      "stdout": "{\"event\": \"completed\", \"attempt_id\": \"e1c446c9-cf44-4fca-b686-4f3138905949\", \"started_at\": \"2026-12-15T06:45:10.612905+00:00\", \"target\": \"ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450\", \"project\": \"ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d\", \"port\": 58886, \"before\": {\"container_id\": \"807f0236c00b24e7cb36829e0b50ff90bfca70432dc091132e1360d182ae54b5\", \"image\": \"ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f\", \"image_id\": \"sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f\", \"revision\": \"d21bca4e203fd6bba0c7b031576c31b2ccacdea9\", \"running\": true, \"health\": \"healthy\"}, \"after\": {\"container_id\": \"39c3fcb91521ac1e29a3457a65280247c86c6b368a3a9c8126ec1cae780fb6ec\", \"image\": \"ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450\", \"image_id\": \"sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450\", \"revision\": \"fede5e153e1ed606456fdd9a8be5d296ec36e447\", \"running\": true, \"health\": \"starting\"}, \"result\": \"failure\", \"failure_phase\": \"replace\", \"error\": \"Docker command failed with exit status 1\", \"journal\": \"D:\\\\Portofolio\\\\DevSecOps\\\\.scratch\\\\ticket-reliability-lab\\\\deployments\\\\ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d.jsonl\", \"completed_at\": \"2026-12-15T06:45:22.969551+00:00\"}\n",
+      "stderr": "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450: Pulling from v0rein/ticket-reliability-lab\nDigest: sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450\nStatus: Image is up to date for ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450\nghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450\n Container ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d-api-1 Recreate \n Container ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d-api-1 Recreated \n Container ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d-api-1 Starting \n Container ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d-api-1 Started \n Container ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d-api-1 Waiting \napplication not healthy after 5s\n"
+    },
+    {
+      "started_at": "2026-12-15T06:45:22.987665+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "api"
+      ],
+      "completed_at": "2026-12-15T06:45:23.241067+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:23.241090+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "39c3fcb91521ac1e29a3457a65280247c86c6b368a3a9c8126ec1cae780fb6ec"
+      ],
+      "completed_at": "2026-12-15T06:45:23.321165+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:23.321309+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450"
+      ],
+      "completed_at": "2026-12-15T06:45:23.433867+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:23.433983+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "postgres"
+      ],
+      "completed_at": "2026-12-15T06:45:23.723759+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:23.723784+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11"
+      ],
+      "completed_at": "2026-12-15T06:45:23.807778+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:23.807943+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+      ],
+      "completed_at": "2026-12-15T06:45:23.970219+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:27.113764+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "start",
+        "--wait",
+        "--wait-timeout",
+        "60",
+        "postgres"
+      ],
+      "completed_at": "2026-12-15T06:45:30.508021+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:30.508056+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "api"
+      ],
+      "completed_at": "2026-12-15T06:45:30.738788+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:30.738844+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "39c3fcb91521ac1e29a3457a65280247c86c6b368a3a9c8126ec1cae780fb6ec"
+      ],
+      "completed_at": "2026-12-15T06:45:30.834922+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:30.835046+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450"
+      ],
+      "completed_at": "2026-12-15T06:45:30.965827+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:30.965958+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "postgres"
+      ],
+      "completed_at": "2026-12-15T06:45:31.415775+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:31.415916+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11"
+      ],
+      "completed_at": "2026-12-15T06:45:31.556113+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:31.556390+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+      ],
+      "completed_at": "2026-12-15T06:45:31.700183+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:31.700270+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "api"
+      ],
+      "completed_at": "2026-12-15T06:45:31.865665+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:31.865688+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "39c3fcb91521ac1e29a3457a65280247c86c6b368a3a9c8126ec1cae780fb6ec"
+      ],
+      "completed_at": "2026-12-15T06:45:31.933008+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:31.933154+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450"
+      ],
+      "completed_at": "2026-12-15T06:45:32.007717+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:32.007811+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "postgres"
+      ],
+      "completed_at": "2026-12-15T06:45:32.399261+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:32.399408+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11"
+      ],
+      "completed_at": "2026-12-15T06:45:32.575362+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:32.575813+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+      ],
+      "completed_at": "2026-12-15T06:45:32.812757+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:32.812980+00:00",
+      "argv": [
+        "C:\\Users\\dioni\\miniconda3\\python.exe",
+        "D:\\Portofolio\\DevSecOps\\scripts\\deploy.py",
+        "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+        "--project",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "--port",
+        "58886",
+        "--wait-timeout",
+        "45"
+      ],
+      "completed_at": "2026-12-15T06:45:41.070642+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:41.070676+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "api"
+      ],
+      "completed_at": "2026-12-15T06:45:41.508509+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:41.508547+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "677e67fc13bb23c7f78e644ee21e59623736ee620f4ca52e104f84a145040ad1"
+      ],
+      "completed_at": "2026-12-15T06:45:41.638749+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:41.639011+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f"
+      ],
+      "completed_at": "2026-12-15T06:45:41.785270+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:41.785435+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "ps",
+        "--all",
+        "--quiet",
+        "postgres"
+      ],
+      "completed_at": "2026-12-15T06:45:42.087417+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:42.087474+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11"
+      ],
+      "completed_at": "2026-12-15T06:45:42.186576+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:42.186808+00:00",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+      ],
+      "completed_at": "2026-12-15T06:45:42.341427+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:42.353683+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "exec",
+        "-T",
+        "postgres",
+        "pg_dump",
+        "-U",
+        "ticket_lab",
+        "-d",
+        "ticket_lab",
+        "--schema-only",
+        "--no-owner",
+        "--no-privileges"
+      ],
+      "completed_at": "2026-12-15T06:45:42.765288+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:42.897353+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "exec",
+        "-T",
+        "postgres",
+        "pg_dump",
+        "-U",
+        "ticket_lab",
+        "-d",
+        "ticket_lab",
+        "--schema-only",
+        "--no-owner",
+        "--no-privileges"
+      ],
+      "completed_at": "2026-12-15T06:45:43.304195+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:43.304422+00:00",
+      "argv": [
+        "docker",
+        "volume",
+        "ls",
+        "--quiet",
+        "--filter",
+        "label=com.docker.compose.project=ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d"
+      ],
+      "completed_at": "2026-12-15T06:45:43.403142+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:43.403166+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "-f",
+        "D:\\Portofolio\\DevSecOps\\compose.release.yaml",
+        "down"
+      ],
+      "completed_at": "2026-12-15T06:45:45.224418+00:00",
+      "returncode": 0
+    },
+    {
+      "started_at": "2026-12-15T06:45:45.224455+00:00",
+      "argv": [
+        "docker",
+        "volume",
+        "inspect",
+        "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d_postgres_data"
+      ],
+      "completed_at": "2026-12-15T06:45:45.317201+00:00",
+      "returncode": 0
+    }
+  ],
+  "deployments": [
+    {
+      "label": "initial-A",
+      "returncode": 0,
+      "result": {
+        "event": "completed",
+        "attempt_id": "2c9727bb-7fda-49f6-8044-bece1b77ee89",
+        "started_at": "2026-12-15T06:44:25.211309+00:00",
+        "target": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+        "project": "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "port": 58886,
+        "before": null,
+        "after": {
+          "container_id": "9cb98b598f998f1982a2cef2b311fc4b12ec0080e76cdb84f98f76d52f276f2a",
+          "image": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+          "image_id": "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+          "revision": "d21bca4e203fd6bba0c7b031576c31b2ccacdea9",
+          "running": true,
+          "health": "healthy"
+        },
+        "result": "success",
+        "failure_phase": null,
+        "error": null,
+        "journal": "D:\\Portofolio\\DevSecOps\\.scratch\\ticket-reliability-lab\\deployments\\ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d.jsonl",
+        "completed_at": "2026-12-15T06:44:32.041102+00:00"
+      },
+      "journal_records": [
+        {
+          "event": "start",
+          "attempt_id": "2c9727bb-7fda-49f6-8044-bece1b77ee89",
+          "started_at": "2026-12-15T06:44:25.211309+00:00",
+          "target": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+          "project": "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+          "port": 58886,
+          "before": null,
+          "after": null,
+          "result": null,
+          "failure_phase": null,
+          "error": null,
+          "journal": "D:\\Portofolio\\DevSecOps\\.scratch\\ticket-reliability-lab\\deployments\\ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d.jsonl"
+        },
+        {
+          "event": "completed",
+          "attempt_id": "2c9727bb-7fda-49f6-8044-bece1b77ee89",
+          "started_at": "2026-12-15T06:44:25.211309+00:00",
+          "target": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+          "project": "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+          "port": 58886,
+          "before": null,
+          "after": {
+            "container_id": "9cb98b598f998f1982a2cef2b311fc4b12ec0080e76cdb84f98f76d52f276f2a",
+            "image": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+            "image_id": "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+            "revision": "d21bca4e203fd6bba0c7b031576c31b2ccacdea9",
+            "running": true,
+            "health": "healthy"
+          },
+          "result": "success",
+          "failure_phase": null,
+          "error": null,
+          "journal": "D:\\Portofolio\\DevSecOps\\.scratch\\ticket-reliability-lab\\deployments\\ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d.jsonl",
+          "completed_at": "2026-12-15T06:44:32.041102+00:00"
+        }
+      ]
+    },
+    {
+      "label": "deploy-B",
+      "returncode": 0,
+      "result": {
+        "event": "completed",
+        "attempt_id": "530a9440-1990-4c59-beb9-02d81acb46a2",
+        "started_at": "2026-12-15T06:44:35.285716+00:00",
+        "target": "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+        "project": "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "port": 58886,
+        "before": {
+          "container_id": "9cb98b598f998f1982a2cef2b311fc4b12ec0080e76cdb84f98f76d52f276f2a",
+          "image": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+          "image_id": "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+          "revision": "d21bca4e203fd6bba0c7b031576c31b2ccacdea9",
+          "running": true,
+          "health": "healthy"
+        },
+        "after": {
+          "container_id": "569404ded3b42c5d81010d08296211977c1546466867c3187281bf7eaa470fdc",
+          "image": "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+          "image_id": "sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+          "revision": "fede5e153e1ed606456fdd9a8be5d296ec36e447",
+          "running": true,
+          "health": "healthy"
+        },
+        "result": "success",
+        "failure_phase": null,
+        "error": null,
+        "journal": "D:\\Portofolio\\DevSecOps\\.scratch\\ticket-reliability-lab\\deployments\\ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d.jsonl",
+        "completed_at": "2026-12-15T06:44:43.098254+00:00"
+      },
+      "journal_records": [
+        {
+          "event": "start",
+          "attempt_id": "530a9440-1990-4c59-beb9-02d81acb46a2",
+          "started_at": "2026-12-15T06:44:35.285716+00:00",
+          "target": "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+          "project": "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+          "port": 58886,
+          "before": {
+            "container_id": "9cb98b598f998f1982a2cef2b311fc4b12ec0080e76cdb84f98f76d52f276f2a",
+            "image": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+            "image_id": "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+            "revision": "d21bca4e203fd6bba0c7b031576c31b2ccacdea9",
+            "running": true,
+            "health": "healthy"
+          },
+          "after": null,
+          "result": null,
+          "failure_phase": null,
+          "error": null,
+          "journal": "D:\\Portofolio\\DevSecOps\\.scratch\\ticket-reliability-lab\\deployments\\ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d.jsonl"
+        },
+        {
+          "event": "completed",
+          "attempt_id": "530a9440-1990-4c59-beb9-02d81acb46a2",
+          "started_at": "2026-12-15T06:44:35.285716+00:00",
+          "target": "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+          "project": "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+          "port": 58886,
+          "before": {
+            "container_id": "9cb98b598f998f1982a2cef2b311fc4b12ec0080e76cdb84f98f76d52f276f2a",
+            "image": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+            "image_id": "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+            "revision": "d21bca4e203fd6bba0c7b031576c31b2ccacdea9",
+            "running": true,
+            "health": "healthy"
+          },
+          "after": {
+            "container_id": "569404ded3b42c5d81010d08296211977c1546466867c3187281bf7eaa470fdc",
+            "image": "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+            "image_id": "sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+            "revision": "fede5e153e1ed606456fdd9a8be5d296ec36e447",
+            "running": true,
+            "health": "healthy"
+          },
+          "result": "success",
+          "failure_phase": null,
+          "error": null,
+          "journal": "D:\\Portofolio\\DevSecOps\\.scratch\\ticket-reliability-lab\\deployments\\ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d.jsonl",
+          "completed_at": "2026-12-15T06:44:43.098254+00:00"
+        }
+      ]
+    },
+    {
+      "label": "explicit-rollback-A",
+      "returncode": 0,
+      "result": {
+        "event": "completed",
+        "attempt_id": "a7880f77-1dbf-43cb-a9be-7967c51f216a",
+        "started_at": "2026-12-15T06:44:46.480881+00:00",
+        "target": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+        "project": "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "port": 58886,
+        "before": {
+          "container_id": "569404ded3b42c5d81010d08296211977c1546466867c3187281bf7eaa470fdc",
+          "image": "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+          "image_id": "sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+          "revision": "fede5e153e1ed606456fdd9a8be5d296ec36e447",
+          "running": true,
+          "health": "healthy"
+        },
+        "after": {
+          "container_id": "807f0236c00b24e7cb36829e0b50ff90bfca70432dc091132e1360d182ae54b5",
+          "image": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+          "image_id": "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+          "revision": "d21bca4e203fd6bba0c7b031576c31b2ccacdea9",
+          "running": true,
+          "health": "healthy"
+        },
+        "result": "success",
+        "failure_phase": null,
+        "error": null,
+        "journal": "D:\\Portofolio\\DevSecOps\\.scratch\\ticket-reliability-lab\\deployments\\ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d.jsonl",
+        "completed_at": "2026-12-15T06:44:54.159171+00:00"
+      },
+      "journal_records": [
+        {
+          "event": "start",
+          "attempt_id": "a7880f77-1dbf-43cb-a9be-7967c51f216a",
+          "started_at": "2026-12-15T06:44:46.480881+00:00",
+          "target": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+          "project": "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+          "port": 58886,
+          "before": {
+            "container_id": "569404ded3b42c5d81010d08296211977c1546466867c3187281bf7eaa470fdc",
+            "image": "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+            "image_id": "sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+            "revision": "fede5e153e1ed606456fdd9a8be5d296ec36e447",
+            "running": true,
+            "health": "healthy"
+          },
+          "after": null,
+          "result": null,
+          "failure_phase": null,
+          "error": null,
+          "journal": "D:\\Portofolio\\DevSecOps\\.scratch\\ticket-reliability-lab\\deployments\\ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d.jsonl"
+        },
+        {
+          "event": "completed",
+          "attempt_id": "a7880f77-1dbf-43cb-a9be-7967c51f216a",
+          "started_at": "2026-12-15T06:44:46.480881+00:00",
+          "target": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+          "project": "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+          "port": 58886,
+          "before": {
+            "container_id": "569404ded3b42c5d81010d08296211977c1546466867c3187281bf7eaa470fdc",
+            "image": "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+            "image_id": "sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+            "revision": "fede5e153e1ed606456fdd9a8be5d296ec36e447",
+            "running": true,
+            "health": "healthy"
+          },
+          "after": {
+            "container_id": "807f0236c00b24e7cb36829e0b50ff90bfca70432dc091132e1360d182ae54b5",
+            "image": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+            "image_id": "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+            "revision": "d21bca4e203fd6bba0c7b031576c31b2ccacdea9",
+            "running": true,
+            "health": "healthy"
+          },
+          "result": "success",
+          "failure_phase": null,
+          "error": null,
+          "journal": "D:\\Portofolio\\DevSecOps\\.scratch\\ticket-reliability-lab\\deployments\\ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d.jsonl",
+          "completed_at": "2026-12-15T06:44:54.159171+00:00"
+        }
+      ]
+    },
+    {
+      "label": "reject-tag",
+      "returncode": 2
+    },
+    {
+      "label": "reject-missing-digest",
+      "returncode": 1,
+      "result": {
+        "event": "completed",
+        "attempt_id": "a6a30c12-2bcd-4908-8e70-4a97c6ef4343",
+        "started_at": "2026-12-15T06:44:59.686243+00:00",
+        "target": "ghcr.io/v0rein/ticket-reliability-lab@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "project": "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "port": 58886,
+        "before": {
+          "container_id": "807f0236c00b24e7cb36829e0b50ff90bfca70432dc091132e1360d182ae54b5",
+          "image": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+          "image_id": "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+          "revision": "d21bca4e203fd6bba0c7b031576c31b2ccacdea9",
+          "running": true,
+          "health": "healthy"
+        },
+        "after": {
+          "container_id": "807f0236c00b24e7cb36829e0b50ff90bfca70432dc091132e1360d182ae54b5",
+          "image": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+          "image_id": "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+          "revision": "d21bca4e203fd6bba0c7b031576c31b2ccacdea9",
+          "running": true,
+          "health": "healthy"
+        },
+        "result": "failure",
+        "failure_phase": "pull",
+        "error": "Docker command failed with exit status 1",
+        "journal": "D:\\Portofolio\\DevSecOps\\.scratch\\ticket-reliability-lab\\deployments\\ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d.jsonl",
+        "completed_at": "2026-12-15T06:45:01.661579+00:00"
+      },
+      "journal_records": [
+        {
+          "event": "start",
+          "attempt_id": "a6a30c12-2bcd-4908-8e70-4a97c6ef4343",
+          "started_at": "2026-12-15T06:44:59.686243+00:00",
+          "target": "ghcr.io/v0rein/ticket-reliability-lab@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "project": "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+          "port": 58886,
+          "before": {
+            "container_id": "807f0236c00b24e7cb36829e0b50ff90bfca70432dc091132e1360d182ae54b5",
+            "image": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+            "image_id": "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+            "revision": "d21bca4e203fd6bba0c7b031576c31b2ccacdea9",
+            "running": true,
+            "health": "healthy"
+          },
+          "after": null,
+          "result": null,
+          "failure_phase": null,
+          "error": null,
+          "journal": "D:\\Portofolio\\DevSecOps\\.scratch\\ticket-reliability-lab\\deployments\\ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d.jsonl"
+        },
+        {
+          "event": "completed",
+          "attempt_id": "a6a30c12-2bcd-4908-8e70-4a97c6ef4343",
+          "started_at": "2026-12-15T06:44:59.686243+00:00",
+          "target": "ghcr.io/v0rein/ticket-reliability-lab@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "project": "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+          "port": 58886,
+          "before": {
+            "container_id": "807f0236c00b24e7cb36829e0b50ff90bfca70432dc091132e1360d182ae54b5",
+            "image": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+            "image_id": "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+            "revision": "d21bca4e203fd6bba0c7b031576c31b2ccacdea9",
+            "running": true,
+            "health": "healthy"
+          },
+          "after": {
+            "container_id": "807f0236c00b24e7cb36829e0b50ff90bfca70432dc091132e1360d182ae54b5",
+            "image": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+            "image_id": "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+            "revision": "d21bca4e203fd6bba0c7b031576c31b2ccacdea9",
+            "running": true,
+            "health": "healthy"
+          },
+          "result": "failure",
+          "failure_phase": "pull",
+          "error": "Docker command failed with exit status 1",
+          "journal": "D:\\Portofolio\\DevSecOps\\.scratch\\ticket-reliability-lab\\deployments\\ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d.jsonl",
+          "completed_at": "2026-12-15T06:45:01.661579+00:00"
+        }
+      ]
+    },
+    {
+      "label": "unhealthy-B",
+      "returncode": 1,
+      "result": {
+        "event": "completed",
+        "attempt_id": "e1c446c9-cf44-4fca-b686-4f3138905949",
+        "started_at": "2026-12-15T06:45:10.612905+00:00",
+        "target": "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+        "project": "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "port": 58886,
+        "before": {
+          "container_id": "807f0236c00b24e7cb36829e0b50ff90bfca70432dc091132e1360d182ae54b5",
+          "image": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+          "image_id": "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+          "revision": "d21bca4e203fd6bba0c7b031576c31b2ccacdea9",
+          "running": true,
+          "health": "healthy"
+        },
+        "after": {
+          "container_id": "39c3fcb91521ac1e29a3457a65280247c86c6b368a3a9c8126ec1cae780fb6ec",
+          "image": "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+          "image_id": "sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+          "revision": "fede5e153e1ed606456fdd9a8be5d296ec36e447",
+          "running": true,
+          "health": "starting"
+        },
+        "result": "failure",
+        "failure_phase": "replace",
+        "error": "Docker command failed with exit status 1",
+        "journal": "D:\\Portofolio\\DevSecOps\\.scratch\\ticket-reliability-lab\\deployments\\ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d.jsonl",
+        "completed_at": "2026-12-15T06:45:22.969551+00:00"
+      },
+      "journal_records": [
+        {
+          "event": "start",
+          "attempt_id": "e1c446c9-cf44-4fca-b686-4f3138905949",
+          "started_at": "2026-12-15T06:45:10.612905+00:00",
+          "target": "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+          "project": "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+          "port": 58886,
+          "before": {
+            "container_id": "807f0236c00b24e7cb36829e0b50ff90bfca70432dc091132e1360d182ae54b5",
+            "image": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+            "image_id": "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+            "revision": "d21bca4e203fd6bba0c7b031576c31b2ccacdea9",
+            "running": true,
+            "health": "healthy"
+          },
+          "after": null,
+          "result": null,
+          "failure_phase": null,
+          "error": null,
+          "journal": "D:\\Portofolio\\DevSecOps\\.scratch\\ticket-reliability-lab\\deployments\\ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d.jsonl"
+        },
+        {
+          "event": "completed",
+          "attempt_id": "e1c446c9-cf44-4fca-b686-4f3138905949",
+          "started_at": "2026-12-15T06:45:10.612905+00:00",
+          "target": "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+          "project": "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+          "port": 58886,
+          "before": {
+            "container_id": "807f0236c00b24e7cb36829e0b50ff90bfca70432dc091132e1360d182ae54b5",
+            "image": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+            "image_id": "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+            "revision": "d21bca4e203fd6bba0c7b031576c31b2ccacdea9",
+            "running": true,
+            "health": "healthy"
+          },
+          "after": {
+            "container_id": "39c3fcb91521ac1e29a3457a65280247c86c6b368a3a9c8126ec1cae780fb6ec",
+            "image": "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+            "image_id": "sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+            "revision": "fede5e153e1ed606456fdd9a8be5d296ec36e447",
+            "running": true,
+            "health": "starting"
+          },
+          "result": "failure",
+          "failure_phase": "replace",
+          "error": "Docker command failed with exit status 1",
+          "journal": "D:\\Portofolio\\DevSecOps\\.scratch\\ticket-reliability-lab\\deployments\\ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d.jsonl",
+          "completed_at": "2026-12-15T06:45:22.969551+00:00"
+        }
+      ]
+    },
+    {
+      "label": "explicit-recovery-rollback-A",
+      "returncode": 0,
+      "result": {
+        "event": "completed",
+        "attempt_id": "812f6e91-0fb9-4e6d-8c8a-4694d7892519",
+        "started_at": "2026-12-15T06:45:33.204293+00:00",
+        "target": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+        "project": "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+        "port": 58886,
+        "before": {
+          "container_id": "39c3fcb91521ac1e29a3457a65280247c86c6b368a3a9c8126ec1cae780fb6ec",
+          "image": "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+          "image_id": "sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+          "revision": "fede5e153e1ed606456fdd9a8be5d296ec36e447",
+          "running": true,
+          "health": "healthy"
+        },
+        "after": {
+          "container_id": "677e67fc13bb23c7f78e644ee21e59623736ee620f4ca52e104f84a145040ad1",
+          "image": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+          "image_id": "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+          "revision": "d21bca4e203fd6bba0c7b031576c31b2ccacdea9",
+          "running": true,
+          "health": "healthy"
+        },
+        "result": "success",
+        "failure_phase": null,
+        "error": null,
+        "journal": "D:\\Portofolio\\DevSecOps\\.scratch\\ticket-reliability-lab\\deployments\\ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d.jsonl",
+        "completed_at": "2026-12-15T06:45:41.045705+00:00"
+      },
+      "journal_records": [
+        {
+          "event": "start",
+          "attempt_id": "812f6e91-0fb9-4e6d-8c8a-4694d7892519",
+          "started_at": "2026-12-15T06:45:33.204293+00:00",
+          "target": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+          "project": "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+          "port": 58886,
+          "before": {
+            "container_id": "39c3fcb91521ac1e29a3457a65280247c86c6b368a3a9c8126ec1cae780fb6ec",
+            "image": "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+            "image_id": "sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+            "revision": "fede5e153e1ed606456fdd9a8be5d296ec36e447",
+            "running": true,
+            "health": "healthy"
+          },
+          "after": null,
+          "result": null,
+          "failure_phase": null,
+          "error": null,
+          "journal": "D:\\Portofolio\\DevSecOps\\.scratch\\ticket-reliability-lab\\deployments\\ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d.jsonl"
+        },
+        {
+          "event": "completed",
+          "attempt_id": "812f6e91-0fb9-4e6d-8c8a-4694d7892519",
+          "started_at": "2026-12-15T06:45:33.204293+00:00",
+          "target": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+          "project": "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d",
+          "port": 58886,
+          "before": {
+            "container_id": "39c3fcb91521ac1e29a3457a65280247c86c6b368a3a9c8126ec1cae780fb6ec",
+            "image": "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+            "image_id": "sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+            "revision": "fede5e153e1ed606456fdd9a8be5d296ec36e447",
+            "running": true,
+            "health": "healthy"
+          },
+          "after": {
+            "container_id": "677e67fc13bb23c7f78e644ee21e59623736ee620f4ca52e104f84a145040ad1",
+            "image": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+            "image_id": "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+            "revision": "d21bca4e203fd6bba0c7b031576c31b2ccacdea9",
+            "running": true,
+            "health": "healthy"
+          },
+          "result": "success",
+          "failure_phase": null,
+          "error": null,
+          "journal": "D:\\Portofolio\\DevSecOps\\.scratch\\ticket-reliability-lab\\deployments\\ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d.jsonl",
+          "completed_at": "2026-12-15T06:45:41.045705+00:00"
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "label": "isolated-postgres",
+      "at": "2026-12-15T06:44:19.506271+00:00",
+      "api": null,
+      "postgres": {
+        "container_id": "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11",
+        "image_reference": "postgres:17",
+        "image_id": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+        "revision": null,
+        "running": true,
+        "health": "healthy",
+        "repo_digests": [
+          "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+        ],
+        "volumes": [
+          "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d_postgres_data"
+        ]
+      }
+    },
+    {
+      "label": "initial-A-before",
+      "at": "2026-12-15T06:44:24.211625+00:00",
+      "api": null,
+      "postgres": {
+        "container_id": "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11",
+        "image_reference": "postgres:17",
+        "image_id": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+        "revision": null,
+        "running": true,
+        "health": "healthy",
+        "repo_digests": [
+          "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+        ],
+        "volumes": [
+          "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d_postgres_data"
+        ]
+      }
+    },
+    {
+      "label": "initial-A",
+      "at": "2026-12-15T06:44:32.081968+00:00",
+      "api": {
+        "container_id": "9cb98b598f998f1982a2cef2b311fc4b12ec0080e76cdb84f98f76d52f276f2a",
+        "image_reference": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+        "image_id": "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+        "revision": "d21bca4e203fd6bba0c7b031576c31b2ccacdea9",
+        "running": true,
+        "health": "healthy",
+        "repo_digests": [
+          "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f"
+        ],
+        "volumes": []
+      },
+      "postgres": {
+        "container_id": "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11",
+        "image_reference": "postgres:17",
+        "image_id": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+        "revision": null,
+        "running": true,
+        "health": "healthy",
+        "repo_digests": [
+          "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+        ],
+        "volumes": [
+          "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d_postgres_data"
+        ]
+      }
+    },
+    {
+      "label": "deploy-B-before",
+      "at": "2026-12-15T06:44:34.121883+00:00",
+      "api": {
+        "container_id": "9cb98b598f998f1982a2cef2b311fc4b12ec0080e76cdb84f98f76d52f276f2a",
+        "image_reference": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+        "image_id": "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+        "revision": "d21bca4e203fd6bba0c7b031576c31b2ccacdea9",
+        "running": true,
+        "health": "healthy",
+        "repo_digests": [
+          "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f"
+        ],
+        "volumes": []
+      },
+      "postgres": {
+        "container_id": "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11",
+        "image_reference": "postgres:17",
+        "image_id": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+        "revision": null,
+        "running": true,
+        "health": "healthy",
+        "repo_digests": [
+          "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+        ],
+        "volumes": [
+          "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d_postgres_data"
+        ]
+      }
+    },
+    {
+      "label": "deploy-B",
+      "at": "2026-12-15T06:44:43.114879+00:00",
+      "api": {
+        "container_id": "569404ded3b42c5d81010d08296211977c1546466867c3187281bf7eaa470fdc",
+        "image_reference": "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+        "image_id": "sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+        "revision": "fede5e153e1ed606456fdd9a8be5d296ec36e447",
+        "running": true,
+        "health": "healthy",
+        "repo_digests": [
+          "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450"
+        ],
+        "volumes": []
+      },
+      "postgres": {
+        "container_id": "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11",
+        "image_reference": "postgres:17",
+        "image_id": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+        "revision": null,
+        "running": true,
+        "health": "healthy",
+        "repo_digests": [
+          "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+        ],
+        "volumes": [
+          "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d_postgres_data"
+        ]
+      }
+    },
+    {
+      "label": "explicit-rollback-A-before",
+      "at": "2026-12-15T06:44:44.835734+00:00",
+      "api": {
+        "container_id": "569404ded3b42c5d81010d08296211977c1546466867c3187281bf7eaa470fdc",
+        "image_reference": "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+        "image_id": "sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+        "revision": "fede5e153e1ed606456fdd9a8be5d296ec36e447",
+        "running": true,
+        "health": "healthy",
+        "repo_digests": [
+          "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450"
+        ],
+        "volumes": []
+      },
+      "postgres": {
+        "container_id": "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11",
+        "image_reference": "postgres:17",
+        "image_id": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+        "revision": null,
+        "running": true,
+        "health": "healthy",
+        "repo_digests": [
+          "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+        ],
+        "volumes": [
+          "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d_postgres_data"
+        ]
+      }
+    },
+    {
+      "label": "explicit-rollback-A",
+      "at": "2026-12-15T06:44:54.179324+00:00",
+      "api": {
+        "container_id": "807f0236c00b24e7cb36829e0b50ff90bfca70432dc091132e1360d182ae54b5",
+        "image_reference": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+        "image_id": "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+        "revision": "d21bca4e203fd6bba0c7b031576c31b2ccacdea9",
+        "running": true,
+        "health": "healthy",
+        "repo_digests": [
+          "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f"
+        ],
+        "volumes": []
+      },
+      "postgres": {
+        "container_id": "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11",
+        "image_reference": "postgres:17",
+        "image_id": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+        "revision": null,
+        "running": true,
+        "health": "healthy",
+        "repo_digests": [
+          "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+        ],
+        "volumes": [
+          "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d_postgres_data"
+        ]
+      }
+    },
+    {
+      "label": "reject-tag-before",
+      "at": "2026-12-15T06:44:55.700267+00:00",
+      "api": {
+        "container_id": "807f0236c00b24e7cb36829e0b50ff90bfca70432dc091132e1360d182ae54b5",
+        "image_reference": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+        "image_id": "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+        "revision": "d21bca4e203fd6bba0c7b031576c31b2ccacdea9",
+        "running": true,
+        "health": "healthy",
+        "repo_digests": [
+          "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f"
+        ],
+        "volumes": []
+      },
+      "postgres": {
+        "container_id": "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11",
+        "image_reference": "postgres:17",
+        "image_id": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+        "revision": null,
+        "running": true,
+        "health": "healthy",
+        "repo_digests": [
+          "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+        ],
+        "volumes": [
+          "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d_postgres_data"
+        ]
+      }
+    },
+    {
+      "label": "reject-tag",
+      "at": "2026-12-15T06:44:56.922176+00:00",
+      "api": {
+        "container_id": "807f0236c00b24e7cb36829e0b50ff90bfca70432dc091132e1360d182ae54b5",
+        "image_reference": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+        "image_id": "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+        "revision": "d21bca4e203fd6bba0c7b031576c31b2ccacdea9",
+        "running": true,
+        "health": "healthy",
+        "repo_digests": [
+          "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f"
+        ],
+        "volumes": []
+      },
+      "postgres": {
+        "container_id": "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11",
+        "image_reference": "postgres:17",
+        "image_id": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+        "revision": null,
+        "running": true,
+        "health": "healthy",
+        "repo_digests": [
+          "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+        ],
+        "volumes": [
+          "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d_postgres_data"
+        ]
+      }
+    },
+    {
+      "label": "reject-missing-digest-before",
+      "at": "2026-12-15T06:44:58.415611+00:00",
+      "api": {
+        "container_id": "807f0236c00b24e7cb36829e0b50ff90bfca70432dc091132e1360d182ae54b5",
+        "image_reference": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+        "image_id": "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+        "revision": "d21bca4e203fd6bba0c7b031576c31b2ccacdea9",
+        "running": true,
+        "health": "healthy",
+        "repo_digests": [
+          "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f"
+        ],
+        "volumes": []
+      },
+      "postgres": {
+        "container_id": "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11",
+        "image_reference": "postgres:17",
+        "image_id": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+        "revision": null,
+        "running": true,
+        "health": "healthy",
+        "repo_digests": [
+          "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+        ],
+        "volumes": [
+          "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d_postgres_data"
+        ]
+      }
+    },
+    {
+      "label": "reject-missing-digest",
+      "at": "2026-12-15T06:45:01.679894+00:00",
+      "api": {
+        "container_id": "807f0236c00b24e7cb36829e0b50ff90bfca70432dc091132e1360d182ae54b5",
+        "image_reference": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+        "image_id": "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+        "revision": "d21bca4e203fd6bba0c7b031576c31b2ccacdea9",
+        "running": true,
+        "health": "healthy",
+        "repo_digests": [
+          "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f"
+        ],
+        "volumes": []
+      },
+      "postgres": {
+        "container_id": "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11",
+        "image_reference": "postgres:17",
+        "image_id": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+        "revision": null,
+        "running": true,
+        "health": "healthy",
+        "repo_digests": [
+          "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+        ],
+        "volumes": [
+          "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d_postgres_data"
+        ]
+      }
+    },
+    {
+      "label": "postgres-stopped",
+      "at": "2026-12-15T06:45:04.429324+00:00",
+      "api": {
+        "container_id": "807f0236c00b24e7cb36829e0b50ff90bfca70432dc091132e1360d182ae54b5",
+        "image_reference": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+        "image_id": "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+        "revision": "d21bca4e203fd6bba0c7b031576c31b2ccacdea9",
+        "running": true,
+        "health": "healthy",
+        "repo_digests": [
+          "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f"
+        ],
+        "volumes": []
+      },
+      "postgres": {
+        "container_id": "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11",
+        "image_reference": "postgres:17",
+        "image_id": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+        "revision": null,
+        "running": false,
+        "health": "unhealthy",
+        "repo_digests": [
+          "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+        ],
+        "volumes": [
+          "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d_postgres_data"
+        ]
+      }
+    },
+    {
+      "label": "unhealthy-B-before",
+      "at": "2026-12-15T06:45:09.100040+00:00",
+      "api": {
+        "container_id": "807f0236c00b24e7cb36829e0b50ff90bfca70432dc091132e1360d182ae54b5",
+        "image_reference": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+        "image_id": "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+        "revision": "d21bca4e203fd6bba0c7b031576c31b2ccacdea9",
+        "running": true,
+        "health": "healthy",
+        "repo_digests": [
+          "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f"
+        ],
+        "volumes": []
+      },
+      "postgres": {
+        "container_id": "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11",
+        "image_reference": "postgres:17",
+        "image_id": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+        "revision": null,
+        "running": false,
+        "health": "unhealthy",
+        "repo_digests": [
+          "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+        ],
+        "volumes": [
+          "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d_postgres_data"
+        ]
+      }
+    },
+    {
+      "label": "unhealthy-B",
+      "at": "2026-12-15T06:45:22.987652+00:00",
+      "api": {
+        "container_id": "39c3fcb91521ac1e29a3457a65280247c86c6b368a3a9c8126ec1cae780fb6ec",
+        "image_reference": "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+        "image_id": "sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+        "revision": "fede5e153e1ed606456fdd9a8be5d296ec36e447",
+        "running": true,
+        "health": "starting",
+        "repo_digests": [
+          "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450"
+        ],
+        "volumes": []
+      },
+      "postgres": {
+        "container_id": "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11",
+        "image_reference": "postgres:17",
+        "image_id": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+        "revision": null,
+        "running": false,
+        "health": "unhealthy",
+        "repo_digests": [
+          "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+        ],
+        "volumes": [
+          "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d_postgres_data"
+        ]
+      }
+    },
+    {
+      "label": "same-postgres-recovered",
+      "at": "2026-12-15T06:45:30.508047+00:00",
+      "api": {
+        "container_id": "39c3fcb91521ac1e29a3457a65280247c86c6b368a3a9c8126ec1cae780fb6ec",
+        "image_reference": "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+        "image_id": "sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+        "revision": "fede5e153e1ed606456fdd9a8be5d296ec36e447",
+        "running": true,
+        "health": "healthy",
+        "repo_digests": [
+          "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450"
+        ],
+        "volumes": []
+      },
+      "postgres": {
+        "container_id": "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11",
+        "image_reference": "postgres:17",
+        "image_id": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+        "revision": null,
+        "running": true,
+        "health": "healthy",
+        "repo_digests": [
+          "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+        ],
+        "volumes": [
+          "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d_postgres_data"
+        ]
+      }
+    },
+    {
+      "label": "explicit-recovery-rollback-A-before",
+      "at": "2026-12-15T06:45:31.700266+00:00",
+      "api": {
+        "container_id": "39c3fcb91521ac1e29a3457a65280247c86c6b368a3a9c8126ec1cae780fb6ec",
+        "image_reference": "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+        "image_id": "sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450",
+        "revision": "fede5e153e1ed606456fdd9a8be5d296ec36e447",
+        "running": true,
+        "health": "healthy",
+        "repo_digests": [
+          "ghcr.io/v0rein/ticket-reliability-lab@sha256:84abb90f1b709aa60a368a60aca5723d809fb23264259cb1c2128a0b6466f450"
+        ],
+        "volumes": []
+      },
+      "postgres": {
+        "container_id": "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11",
+        "image_reference": "postgres:17",
+        "image_id": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+        "revision": null,
+        "running": true,
+        "health": "healthy",
+        "repo_digests": [
+          "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+        ],
+        "volumes": [
+          "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d_postgres_data"
+        ]
+      }
+    },
+    {
+      "label": "explicit-recovery-rollback-A",
+      "at": "2026-12-15T06:45:41.070668+00:00",
+      "api": {
+        "container_id": "677e67fc13bb23c7f78e644ee21e59623736ee620f4ca52e104f84a145040ad1",
+        "image_reference": "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+        "image_id": "sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f",
+        "revision": "d21bca4e203fd6bba0c7b031576c31b2ccacdea9",
+        "running": true,
+        "health": "healthy",
+        "repo_digests": [
+          "ghcr.io/v0rein/ticket-reliability-lab@sha256:632b613d8038a1f6fde2b447b356c5b234e09e625c0b3e93bd85a46df112bb8f"
+        ],
+        "volumes": []
+      },
+      "postgres": {
+        "container_id": "a74e4e1e13ce3dcf752df85ed9c366b66678110b67141b1ed2ea7a0eff594a11",
+        "image_reference": "postgres:17",
+        "image_id": "sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+        "revision": null,
+        "running": true,
+        "health": "healthy",
+        "repo_digests": [
+          "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9"
+        ],
+        "volumes": [
+          "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d_postgres_data"
+        ]
+      }
+    }
+  ],
+  "http": [
+    {
+      "label": "create-A",
+      "at": "2026-12-15T06:44:33.993646+00:00",
+      "method": "POST",
+      "path": "/pesanan",
+      "key": "keyA",
+      "status": 201,
+      "body": "{\"id\":\"352f4859-6538-42bd-8f00-fb57cc25769c\",\"acara_id\":900005}"
+    },
+    {
+      "label": "initial-A",
+      "at": "2026-12-15T06:44:34.073138+00:00",
+      "method": "GET",
+      "path": "/readyz",
+      "key": null,
+      "status": 200,
+      "body": "{\"status\":\"ready\"}"
+    },
+    {
+      "label": "initial-A",
+      "at": "2026-12-15T06:44:34.087681+00:00",
+      "method": "GET",
+      "path": "/pesanan/352f4859-6538-42bd-8f00-fb57cc25769c",
+      "key": null,
+      "status": 200,
+      "body": "{\"id\":\"352f4859-6538-42bd-8f00-fb57cc25769c\",\"acara_id\":900005}"
+    },
+    {
+      "label": "initial-A",
+      "at": "2026-12-15T06:44:34.102287+00:00",
+      "method": "POST",
+      "path": "/pesanan",
+      "key": "keyA",
+      "status": 200,
+      "body": "{\"id\":\"352f4859-6538-42bd-8f00-fb57cc25769c\",\"acara_id\":900005}"
+    },
+    {
+      "label": "after-B",
+      "at": "2026-12-15T06:44:44.586931+00:00",
+      "method": "GET",
+      "path": "/readyz",
+      "key": null,
+      "status": 200,
+      "body": "{\"status\":\"ready\"}"
+    },
+    {
+      "label": "after-B",
+      "at": "2026-12-15T06:44:44.679408+00:00",
+      "method": "GET",
+      "path": "/pesanan/352f4859-6538-42bd-8f00-fb57cc25769c",
+      "key": null,
+      "status": 200,
+      "body": "{\"id\":\"352f4859-6538-42bd-8f00-fb57cc25769c\",\"acara_id\":900005}"
+    },
+    {
+      "label": "after-B",
+      "at": "2026-12-15T06:44:44.757100+00:00",
+      "method": "POST",
+      "path": "/pesanan",
+      "key": "keyA",
+      "status": 200,
+      "body": "{\"id\":\"352f4859-6538-42bd-8f00-fb57cc25769c\",\"acara_id\":900005}"
+    },
+    {
+      "label": "create-B",
+      "at": "2026-12-15T06:44:44.803388+00:00",
+      "method": "POST",
+      "path": "/pesanan",
+      "key": "keyB",
+      "status": 201,
+      "body": "{\"id\":\"47aba101-0d7e-480a-8088-c238cb4904a4\",\"acara_id\":900005}"
+    },
+    {
+      "label": "after-rollback",
+      "at": "2026-12-15T06:44:55.584849+00:00",
+      "method": "GET",
+      "path": "/readyz",
+      "key": null,
+      "status": 200,
+      "body": "{\"status\":\"ready\"}"
+    },
+    {
+      "label": "after-rollback",
+      "at": "2026-12-15T06:44:55.605285+00:00",
+      "method": "GET",
+      "path": "/pesanan/352f4859-6538-42bd-8f00-fb57cc25769c",
+      "key": null,
+      "status": 200,
+      "body": "{\"id\":\"352f4859-6538-42bd-8f00-fb57cc25769c\",\"acara_id\":900005}"
+    },
+    {
+      "label": "after-rollback",
+      "at": "2026-12-15T06:44:55.625416+00:00",
+      "method": "POST",
+      "path": "/pesanan",
+      "key": "keyA",
+      "status": 200,
+      "body": "{\"id\":\"352f4859-6538-42bd-8f00-fb57cc25769c\",\"acara_id\":900005}"
+    },
+    {
+      "label": "after-rollback",
+      "at": "2026-12-15T06:44:55.648847+00:00",
+      "method": "GET",
+      "path": "/pesanan/47aba101-0d7e-480a-8088-c238cb4904a4",
+      "key": null,
+      "status": 200,
+      "body": "{\"id\":\"47aba101-0d7e-480a-8088-c238cb4904a4\",\"acara_id\":900005}"
+    },
+    {
+      "label": "after-rollback",
+      "at": "2026-12-15T06:44:55.665297+00:00",
+      "method": "POST",
+      "path": "/pesanan",
+      "key": "keyB",
+      "status": 200,
+      "body": "{\"id\":\"47aba101-0d7e-480a-8088-c238cb4904a4\",\"acara_id\":900005}"
+    },
+    {
+      "label": "after-rollback",
+      "at": "2026-12-15T06:44:55.683161+00:00",
+      "method": "POST",
+      "path": "/pesanan",
+      "key": "key-third",
+      "status": 409,
+      "body": "{\"detail\":\"kapasitas_habis\"}"
+    },
+    {
+      "label": "reject-tag",
+      "at": "2026-12-15T06:44:57.910262+00:00",
+      "method": "GET",
+      "path": "/readyz",
+      "key": null,
+      "status": 200,
+      "body": "{\"status\":\"ready\"}"
+    },
+    {
+      "label": "reject-tag",
+      "at": "2026-12-15T06:44:57.927717+00:00",
+      "method": "GET",
+      "path": "/pesanan/352f4859-6538-42bd-8f00-fb57cc25769c",
+      "key": null,
+      "status": 200,
+      "body": "{\"id\":\"352f4859-6538-42bd-8f00-fb57cc25769c\",\"acara_id\":900005}"
+    },
+    {
+      "label": "reject-tag",
+      "at": "2026-12-15T06:44:57.960406+00:00",
+      "method": "POST",
+      "path": "/pesanan",
+      "key": "keyA",
+      "status": 200,
+      "body": "{\"id\":\"352f4859-6538-42bd-8f00-fb57cc25769c\",\"acara_id\":900005}"
+    },
+    {
+      "label": "reject-tag",
+      "at": "2026-12-15T06:44:57.977142+00:00",
+      "method": "GET",
+      "path": "/pesanan/47aba101-0d7e-480a-8088-c238cb4904a4",
+      "key": null,
+      "status": 200,
+      "body": "{\"id\":\"47aba101-0d7e-480a-8088-c238cb4904a4\",\"acara_id\":900005}"
+    },
+    {
+      "label": "reject-tag",
+      "at": "2026-12-15T06:44:58.004325+00:00",
+      "method": "POST",
+      "path": "/pesanan",
+      "key": "keyB",
+      "status": 200,
+      "body": "{\"id\":\"47aba101-0d7e-480a-8088-c238cb4904a4\",\"acara_id\":900005}"
+    },
+    {
+      "label": "reject-tag",
+      "at": "2026-12-15T06:44:58.019396+00:00",
+      "method": "POST",
+      "path": "/pesanan",
+      "key": "key-third",
+      "status": 409,
+      "body": "{\"detail\":\"kapasitas_habis\"}"
+    },
+    {
+      "label": "reject-missing-digest",
+      "at": "2026-12-15T06:45:02.847767+00:00",
+      "method": "GET",
+      "path": "/readyz",
+      "key": null,
+      "status": 200,
+      "body": "{\"status\":\"ready\"}"
+    },
+    {
+      "label": "reject-missing-digest",
+      "at": "2026-12-15T06:45:02.895310+00:00",
+      "method": "GET",
+      "path": "/pesanan/352f4859-6538-42bd-8f00-fb57cc25769c",
+      "key": null,
+      "status": 200,
+      "body": "{\"id\":\"352f4859-6538-42bd-8f00-fb57cc25769c\",\"acara_id\":900005}"
+    },
+    {
+      "label": "reject-missing-digest",
+      "at": "2026-12-15T06:45:02.954931+00:00",
+      "method": "POST",
+      "path": "/pesanan",
+      "key": "keyA",
+      "status": 200,
+      "body": "{\"id\":\"352f4859-6538-42bd-8f00-fb57cc25769c\",\"acara_id\":900005}"
+    },
+    {
+      "label": "reject-missing-digest",
+      "at": "2026-12-15T06:45:02.979408+00:00",
+      "method": "GET",
+      "path": "/pesanan/47aba101-0d7e-480a-8088-c238cb4904a4",
+      "key": null,
+      "status": 200,
+      "body": "{\"id\":\"47aba101-0d7e-480a-8088-c238cb4904a4\",\"acara_id\":900005}"
+    },
+    {
+      "label": "reject-missing-digest",
+      "at": "2026-12-15T06:45:02.997807+00:00",
+      "method": "POST",
+      "path": "/pesanan",
+      "key": "keyB",
+      "status": 200,
+      "body": "{\"id\":\"47aba101-0d7e-480a-8088-c238cb4904a4\",\"acara_id\":900005}"
+    },
+    {
+      "label": "reject-missing-digest",
+      "at": "2026-12-15T06:45:03.018503+00:00",
+      "method": "POST",
+      "path": "/pesanan",
+      "key": "key-third",
+      "status": 409,
+      "body": "{\"detail\":\"kapasitas_habis\"}"
+    },
+    {
+      "label": "postgres-stopped",
+      "at": "2026-12-15T06:45:05.123911+00:00",
+      "method": "GET",
+      "path": "/readyz",
+      "key": null,
+      "status": 503,
+      "body": "{\"status\":\"not_ready\"}"
+    },
+    {
+      "label": "unhealthy-B",
+      "at": "2026-12-15T06:45:23.983404+00:00",
+      "method": "GET",
+      "path": "/readyz",
+      "key": null,
+      "status": 503,
+      "body": "{\"status\":\"not_ready\"}"
+    },
+    {
+      "label": "recovered-A",
+      "at": "2026-12-15T06:45:42.765450+00:00",
+      "method": "GET",
+      "path": "/readyz",
+      "key": null,
+      "status": 200,
+      "body": "{\"status\":\"ready\"}"
+    },
+    {
+      "label": "recovered-A",
+      "at": "2026-12-15T06:45:42.782561+00:00",
+      "method": "GET",
+      "path": "/pesanan/352f4859-6538-42bd-8f00-fb57cc25769c",
+      "key": null,
+      "status": 200,
+      "body": "{\"id\":\"352f4859-6538-42bd-8f00-fb57cc25769c\",\"acara_id\":900005}"
+    },
+    {
+      "label": "recovered-A",
+      "at": "2026-12-15T06:45:42.804524+00:00",
+      "method": "POST",
+      "path": "/pesanan",
+      "key": "keyA",
+      "status": 200,
+      "body": "{\"id\":\"352f4859-6538-42bd-8f00-fb57cc25769c\",\"acara_id\":900005}"
+    },
+    {
+      "label": "recovered-A",
+      "at": "2026-12-15T06:45:42.821898+00:00",
+      "method": "GET",
+      "path": "/pesanan/47aba101-0d7e-480a-8088-c238cb4904a4",
+      "key": null,
+      "status": 200,
+      "body": "{\"id\":\"47aba101-0d7e-480a-8088-c238cb4904a4\",\"acara_id\":900005}"
+    },
+    {
+      "label": "recovered-A",
+      "at": "2026-12-15T06:45:42.837088+00:00",
+      "method": "POST",
+      "path": "/pesanan",
+      "key": "keyB",
+      "status": 200,
+      "body": "{\"id\":\"47aba101-0d7e-480a-8088-c238cb4904a4\",\"acara_id\":900005}"
+    },
+    {
+      "label": "recovered-A",
+      "at": "2026-12-15T06:45:42.852829+00:00",
+      "method": "POST",
+      "path": "/pesanan",
+      "key": "key-third",
+      "status": 409,
+      "body": "{\"detail\":\"kapasitas_habis\"}"
+    }
+  ],
+  "schema": [
+    {
+      "label": "bootstrap-A",
+      "at": "2026-12-15T06:44:24.211604+00:00",
+      "sha256": "6643bc1901e5d22ed5ebdbf67d15922a93928247b66ba76298befea687924394",
+      "method": "pg_dump --schema-only --no-owner --no-privileges; restrict/unrestrict lines excluded"
+    },
+    {
+      "label": "initial-A",
+      "at": "2026-12-15T06:44:33.599031+00:00",
+      "sha256": "6643bc1901e5d22ed5ebdbf67d15922a93928247b66ba76298befea687924394",
+      "method": "pg_dump --schema-only --no-owner --no-privileges; restrict/unrestrict lines excluded"
+    },
+    {
+      "label": "deploy-B",
+      "at": "2026-12-15T06:44:44.586593+00:00",
+      "sha256": "6643bc1901e5d22ed5ebdbf67d15922a93928247b66ba76298befea687924394",
+      "method": "pg_dump --schema-only --no-owner --no-privileges; restrict/unrestrict lines excluded"
+    },
+    {
+      "label": "explicit-rollback-A",
+      "at": "2026-12-15T06:44:55.584790+00:00",
+      "sha256": "6643bc1901e5d22ed5ebdbf67d15922a93928247b66ba76298befea687924394",
+      "method": "pg_dump --schema-only --no-owner --no-privileges; restrict/unrestrict lines excluded"
+    },
+    {
+      "label": "reject-tag",
+      "at": "2026-12-15T06:44:58.415594+00:00",
+      "sha256": "6643bc1901e5d22ed5ebdbf67d15922a93928247b66ba76298befea687924394",
+      "method": "pg_dump --schema-only --no-owner --no-privileges; restrict/unrestrict lines excluded"
+    },
+    {
+      "label": "reject-missing-digest",
+      "at": "2026-12-15T06:45:03.717480+00:00",
+      "sha256": "6643bc1901e5d22ed5ebdbf67d15922a93928247b66ba76298befea687924394",
+      "method": "pg_dump --schema-only --no-owner --no-privileges; restrict/unrestrict lines excluded"
+    },
+    {
+      "label": "explicit-recovery-rollback-A",
+      "at": "2026-12-15T06:45:42.765376+00:00",
+      "sha256": "6643bc1901e5d22ed5ebdbf67d15922a93928247b66ba76298befea687924394",
+      "method": "pg_dump --schema-only --no-owner --no-privileges; restrict/unrestrict lines excluded"
+    },
+    {
+      "label": "final",
+      "at": "2026-12-15T06:45:43.304373+00:00",
+      "sha256": "6643bc1901e5d22ed5ebdbf67d15922a93928247b66ba76298befea687924394",
+      "method": "pg_dump --schema-only --no-owner --no-privileges; restrict/unrestrict lines excluded"
+    }
+  ],
+  "scope": "Local isolated API rollback with observed schema; no breaking migration tested",
+  "initial_schema_definition": "--\n-- PostgreSQL database dump\n--\n\n\n-- Dumped from database version 17.12 (Debian 17.12-1.pgdg13+1)\n-- Dumped by pg_dump version 17.12 (Debian 17.12-1.pgdg13+1)\n\nSET statement_timeout = 0;\nSET lock_timeout = 0;\nSET idle_in_transaction_session_timeout = 0;\nSET transaction_timeout = 0;\nSET client_encoding = 'UTF8';\nSET standard_conforming_strings = on;\nSELECT pg_catalog.set_config('search_path', '', false);\nSET check_function_bodies = false;\nSET xmloption = content;\nSET client_min_messages = warning;\nSET row_security = off;\n\nSET default_tablespace = '';\n\nSET default_table_access_method = heap;\n\n--\n-- Name: acara; Type: TABLE; Schema: public; Owner: -\n--\n\nCREATE TABLE public.acara (\n    id bigint NOT NULL,\n    nama text NOT NULL,\n    kapasitas_tiket integer NOT NULL,\n    tiket_terjual integer DEFAULT 0 NOT NULL,\n    CONSTRAINT acara_check CHECK (((tiket_terjual >= 0) AND (tiket_terjual <= kapasitas_tiket))),\n    CONSTRAINT acara_kapasitas_tiket_check CHECK ((kapasitas_tiket > 0))\n);\n\n\n--\n-- Name: pesanan; Type: TABLE; Schema: public; Owner: -\n--\n\nCREATE TABLE public.pesanan (\n    id uuid NOT NULL,\n    acara_id bigint NOT NULL,\n    kunci_idempotensi character varying(128) NOT NULL\n);\n\n\n--\n-- Name: acara acara_pkey; Type: CONSTRAINT; Schema: public; Owner: -\n--\n\nALTER TABLE ONLY public.acara\n    ADD CONSTRAINT acara_pkey PRIMARY KEY (id);\n\n\n--\n-- Name: pesanan pesanan_kunci_idempotensi_key; Type: CONSTRAINT; Schema: public; Owner: -\n--\n\nALTER TABLE ONLY public.pesanan\n    ADD CONSTRAINT pesanan_kunci_idempotensi_key UNIQUE (kunci_idempotensi);\n\n\n--\n-- Name: pesanan pesanan_pkey; Type: CONSTRAINT; Schema: public; Owner: -\n--\n\nALTER TABLE ONLY public.pesanan\n    ADD CONSTRAINT pesanan_pkey PRIMARY KEY (id);\n\n\n--\n-- Name: pesanan pesanan_acara_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -\n--\n\nALTER TABLE ONLY public.pesanan\n    ADD CONSTRAINT pesanan_acara_id_fkey FOREIGN KEY (acara_id) REFERENCES public.acara(id);\n\n\n--\n-- PostgreSQL database dump complete\n--\n\n\n",
+  "cleanup": {
+    "started_at": "2026-12-15T06:45:43.304406+00:00",
+    "success": true,
+    "retained_volumes": [
+      "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d_postgres_data"
+    ],
+    "volume_names_before_down": [
+      "ticket-lab-release-proof-2fa7555d-7548-4128-b37d-4c05442c504d_postgres_data"
+    ],
+    "returncode": 0,
+    "completed_at": "2026-12-15T06:45:45.317299+00:00"
+  },
+  "completed_at": "2026-12-15T06:45:45.317317+00:00"
+}
