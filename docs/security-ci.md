@@ -66,13 +66,17 @@ Visibilitas package GHCR tidak otomatis mengikuti repository. Pada penerbitan pe
    ```
 
 3. Pastikan digest cocok dengan summary dan label revision cocok dengan full commit SHA run itu. Tag `sha-COMMIT` membantu pencarian tetapi digest adalah identitas image yang dipakai untuk deployment; tag dapat dipindahkan oleh pihak yang memiliki izin registry.
-4. Untuk smoke lokal tanpa mengganti layanan development, pastikan PostgreSQL lab sudah siap dan port 8001 tersedia:
+4. Untuk smoke lokal tanpa mengganti layanan development, pastikan PostgreSQL lab sudah siap dan port 8001 tersedia. Hanya readiness saat startup yang memakai retry terbatas; kegagalan tetap menghasilkan status nonzero dan container dibersihkan:
 
    ```sh
-   docker run --detach --rm --name ticket-lab-ci-image --network ticket-lab_default -e DATABASE_URL=postgresql://ticket_lab:ticket_lab_local_only@postgres:5432/ticket_lab -p 127.0.0.1:8001:8000 "$IMAGE"
-   curl --fail http://127.0.0.1:8001/readyz
-   curl --fail http://127.0.0.1:8001/acara
-   docker stop ticket-lab-ci-image
+   docker run --detach --rm --name ticket-lab-ci-image --network ticket-lab_default -e DATABASE_URL=postgresql://ticket_lab:ticket_lab_local_only@postgres:5432/ticket_lab -p 127.0.0.1:8001:8000 "$IMAGE" &&
+   (
+     status=0
+     curl --fail --retry 10 --retry-all-errors --retry-delay 1 --retry-max-time 15 --connect-timeout 1 --max-time 2 http://127.0.0.1:8001/readyz &&
+       curl --fail --connect-timeout 1 --max-time 2 http://127.0.0.1:8001/acara || status=$?
+     docker stop ticket-lab-ci-image &&
+       exit "$status"
+   )
    ```
 
 Kredensial contoh hanya milik lab lokal. Smoke membaca data yang sudah ada tanpa menghapus volume atau melakukan deployment otomatis dari GitHub. Kesesuaian label sumber bukan attestation atau tanda tangan kriptografis; keduanya tidak diklaim oleh tiket ini.
